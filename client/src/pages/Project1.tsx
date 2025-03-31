@@ -636,6 +636,11 @@ def main():
             src="/images/discord_community.png" 
             alt="Discord community preview showing bot features"
             style={{ maxWidth: '100%', height: 'auto' }}
+            onError={(e) => {
+              const target = e.target as HTMLImageElement;
+              target.onerror = null;
+              target.src = "/images/discord_screenshot_raw.png";
+            }}
           />
           <DiscordImageCaption>
             See the bot in action with commands like !t2i for image generation, !clear to reset context, 
