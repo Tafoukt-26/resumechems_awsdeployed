@@ -121,7 +121,7 @@ const Home = () => {
         <Title>Welcome to My Portfolio</Title>
         <Subtitle>Explore my projects through an interactive retro game experience</Subtitle>
         <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <GameButton to="/game">Start Adventure</GameButton>
+          <GameButton to="/game">PLAY</GameButton>
           <GameButton to="/about" style={{ backgroundColor: '#bd93f9' }}>About Me</GameButton>
         </div>
       </Hero>
