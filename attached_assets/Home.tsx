@@ -1,0 +1,132 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import styled from 'styled-components';
+
+const HomeContainer = styled.div`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+`;
+
+const Hero = styled.div`
+  text-align: center;
+  margin-bottom: 60px;
+`;
+
+const Title = styled.h1`
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  color: #50fa7b;
+  font-weight: 600;
+  letter-spacing: 1px;
+`;
+
+const Subtitle = styled.p`
+  font-size: 1.2rem;
+  color: #bd93f9;
+  margin-bottom: 30px;
+`;
+
+const GameButton = styled(Link)`
+  display: inline-block;
+  background-color: #ff79c6;
+  color: #282a36;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border-radius: 4px;
+  transition: all 0.3s;
+  font-family: 'Press Start 2P', cursive;
+  
+  &:hover {
+    background-color: #bd93f9;
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+`;
+
+const ProjectsSection = styled.section`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+  margin-top: 60px;
+`;
+
+const ProjectCard = styled.div`
+  background-color: #282a36;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s;
+  
+  &:hover {
+    transform: translateY(-10px);
+  }
+`;
+
+const ProjectImage = styled.div`
+  height: 200px;
+  background-position: center;
+  background-size: cover;
+`;
+
+const ProjectContent = styled.div`
+  padding: 20px;
+`;
+
+const ProjectTitle = styled.h3`
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #50fa7b;
+`;
+
+const ProjectDescription = styled.p`
+  color: #f8f8f2;
+  margin-bottom: 20px;
+`;
+
+const ProjectLink = styled(Link)`
+  color: #8be9fd;
+  font-weight: bold;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+const Home = () => {
+  return (
+    <HomeContainer>
+      <Hero>
+        <Title>Welcome to My Portfolio</Title>
+        <Subtitle>Explore my projects through an interactive retro game experience</Subtitle>
+        <GameButton to="/game">Start Adventure</GameButton>
+      </Hero>
+      
+      <ProjectsSection>
+        <ProjectCard>
+          <ProjectImage style={{ backgroundColor: '#4d4dff' }} />
+          <ProjectContent>
+            <ProjectTitle>Discord Bot Using LLM API</ProjectTitle>
+            <ProjectDescription>
+              A Discord bot leveraging GPT-3.5/GPT-4 API with image generation, math reasoning, and OCR capabilities.
+            </ProjectDescription>
+            <ProjectLink to="/project1">Learn more</ProjectLink>
+          </ProjectContent>
+        </ProjectCard>
+        
+        <ProjectCard>
+          <ProjectImage style={{ backgroundColor: '#00cc99' }} />
+          <ProjectContent>
+            <ProjectTitle>Zone AI – Social Media for Students</ProjectTitle>
+            <ProjectDescription>
+              A social media platform for students with integrated AI tools for study assistance.
+            </ProjectDescription>
+            <ProjectLink to="/project2">Learn more</ProjectLink>
+          </ProjectContent>
+        </ProjectCard>
+      </ProjectsSection>
+    </HomeContainer>
+  );
+};
+
+export default Home; 
