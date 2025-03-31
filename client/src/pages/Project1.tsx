@@ -633,8 +633,9 @@ def main():
         
         <DiscordImageWrapper>
           <DiscordImage 
-            src="/attached_assets/image_1743452421508.png" 
-            alt="Discord bot processing a chemical equation" 
+            src="/images/discord_bot_demo.png" 
+            alt="Discord bot processing a chemical equation"
+            style={{ maxWidth: '100%', height: 'auto' }}
           />
           <DiscordImageCaption>
             The AI bot analyzing a chemical equation and providing a detailed explanation with balanced formula
