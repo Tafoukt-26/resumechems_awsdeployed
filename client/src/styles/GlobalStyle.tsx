@@ -13,6 +13,9 @@ const GlobalStyle = createGlobalStyle`
     --color-link: #8D77AB;
     --color-button: #8D77AB;
     --color-button-hover: #A58FC0;
+    --color-purple-dark: #4D55CC;  /* Adding the new color */
+    --color-bg-light: #D4EBF8;     /* Light background */
+    --color-bg-medium: #C4E1F6;    /* Medium background */
     --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.05);
     --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.1);
   }

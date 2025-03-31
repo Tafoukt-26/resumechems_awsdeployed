@@ -10,7 +10,7 @@ const GameContainer = styled.div`
   justify-content: center;
   min-height: 80vh;
   padding: 20px;
-  background-color: var(--color-background);
+  background: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg-medium));
 `;
 
 const GameTitle = styled.h1`
@@ -58,7 +58,7 @@ const GameInstructionsPanel = styled.div`
 `;
 
 const GameCanvasContainer = styled.div`
-  border: 4px solid var(--color-primary);
+  border: 4px solid var(--color-purple-dark);
   border-radius: 8px;
   overflow: hidden;
   margin-left: 20px;
@@ -80,11 +80,11 @@ const ControlsContainer = styled.div`
 `;
 
 const ControlBox = styled.div`
-  background-color: var(--color-accent);
+  background-color: var(--color-bg-light);
   padding: 16px;
   border-radius: 8px;
   box-shadow: var(--shadow-soft);
-  border-left: 3px solid var(--color-primary);
+  border-left: 3px solid var(--color-purple-dark);
 `;
 
 const ControlTitle = styled.h3`
@@ -102,7 +102,7 @@ const ControlsGrid = styled.div`
 `;
 
 const ControlButton = styled.div`
-  background-color: var(--color-background);
+  background-color: var(--color-bg-medium);
   padding: 8px;
   border-radius: 4px;
   color: var(--color-purple-dark);
@@ -120,12 +120,12 @@ const FeaturesContainer = styled.div`
 `;
 
 const FeatureBox = styled.div`
-  background-color: var(--color-accent);
+  background-color: var(--color-bg-light);
   padding: 12px;
   border-radius: 6px;
   text-align: center;
   box-shadow: var(--shadow-soft);
-  border-top: 2px solid var(--color-primary);
+  border-top: 2px solid var(--color-purple-dark);
   transition: transform 0.3s ease;
   
   &:hover {
@@ -135,7 +135,7 @@ const FeatureBox = styled.div`
 `;
 
 const FeatureIcon = styled.div`
-  color: var(--color-primary);
+  color: var(--color-purple-dark);
   font-size: 1.2rem;
   margin-bottom: 8px;
 `;
