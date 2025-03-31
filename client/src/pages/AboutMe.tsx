@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
+import profilePicture from '../assets/images/profile_picture.png';
 
 const AboutContainer = styled.div`
   max-width: 1000px;
@@ -24,14 +25,15 @@ const ProfileAvatar = styled.div`
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  background-color: #44475a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  color: #50fa7b;
+  overflow: hidden;
   margin-bottom: 20px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   
   @media (min-width: 768px) {
     margin-right: 40px;
@@ -210,17 +212,31 @@ const HobbyCard = styled.div`
 
 const SocialLinks = styled.div`
   display: flex;
-  gap: 15px;
-  margin-top: 10px;
+  margin-top: 15px;
 `;
 
-const SocialLink = styled.a`
-  color: #8be9fd;
-  font-size: 1.5rem;
-  transition: color 0.3s;
+const LinkedInButton = styled.a`
+  display: flex;
+  align-items: center;
+  background-color: #0077B5;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  
+  i {
+    font-size: 1.3rem;
+    margin-right: 10px;
+  }
   
   &:hover {
-    color: #50fa7b;
+    background-color: #005fa3;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 119, 181, 0.4);
+    color: white;
+    text-decoration: none;
   }
 `;
 
@@ -248,7 +264,7 @@ const AboutMe: React.FC = () => {
     <AboutContainer>
       <ProfileSection>
         <ProfileAvatar>
-          <i className="fas fa-user"></i>
+          <img src={profilePicture} alt="Chems-Eddoha Ennajari" />
         </ProfileAvatar>
         <ProfileInfo>
           <PageTitle>CHEMS-EDDOHA ENNAJARI</PageTitle>
@@ -271,12 +287,10 @@ const AboutMe: React.FC = () => {
             </ContactItem>
           </ContactInfo>
           <SocialLinks>
-            <SocialLink href="https://www.linkedin.com/in/chems-eddoha-ennajari-250260208" target="_blank" rel="noopener noreferrer">
+            <LinkedInButton href="https://www.linkedin.com/in/chems-eddoha-ennajari-250260208" target="_blank" rel="noopener noreferrer">
               <i className="fab fa-linkedin"></i>
-            </SocialLink>
-            <SocialLink href="https://github.com/" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-github"></i>
-            </SocialLink>
+              Connect on LinkedIn
+            </LinkedInButton>
           </SocialLinks>
         </ProfileInfo>
       </ProfileSection>
