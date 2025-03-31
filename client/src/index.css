@@ -4,19 +4,19 @@
 
 :root {
   /* Base colors */
-  --color-primary: #8D77AB;
-  --color-primary-light: #9D89B9;
-  --color-secondary: #BAD8B6;
-  --color-accent: #E1EACD;
+  --color-primary: #574964;
+  --color-primary-light: #675A74;
+  --color-secondary: #A5B68D;
+  --color-accent: #818C78;
   --color-background: #F9F6E6;
   --color-text: #333333;
   
   /* Additional color palette */
-  --color-purple-dark: #8174A0;
-  --color-purple-light: #A888B5;
+  --color-purple-dark: #574964;
+  --color-purple-light: #7A5B93;
   --color-pink: #EFB6C8;
   --color-pale-rose: #E6B2BA;
-  --color-peach: #FFD2A0;
+  --color-peach: #DEAA79;
   
   /* Shadows */
   --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.1);

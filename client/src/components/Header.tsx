@@ -49,6 +49,18 @@ const NavLink = styled(Link)<{ $active?: boolean }>`
     background-color: var(--color-purple-dark);
     text-decoration: none;
   }
+  
+  &[href="/about"] {
+    background-color: ${props => props.$active ? 'var(--color-peach)' : 'var(--color-accent)'};
+    color: var(--color-purple-dark);
+    font-weight: bold;
+    
+    &:hover {
+      background-color: var(--color-peach);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+  }
 `;
 
 const Header = () => {

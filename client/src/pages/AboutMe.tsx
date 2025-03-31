@@ -57,6 +57,21 @@ const PageTitle = styled.h1`
   font-size: 2.5rem;
   color: var(--color-primary);
   margin-bottom: 10px;
+  font-family: 'Trebuchet MS', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, var(--color-primary), var(--color-peach));
+  }
 `;
 
 const ProfileDesc = styled.p`
@@ -64,6 +79,10 @@ const ProfileDesc = styled.p`
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 20px;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.3px;
 `;
 
 const ContactInfo = styled.div`
@@ -97,15 +116,23 @@ const SectionTitle = styled.h2`
   margin: 40px 0 20px;
   position: relative;
   padding-bottom: 10px;
+  display: inline-block;
+  font-family: 'Trebuchet MS', sans-serif;
+  
+  &::before {
+    content: '⊹';
+    margin-right: 8px;
+    color: var(--color-peach);
+  }
   
   &::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 60px;
+    width: 100%;
     height: 3px;
-    background-color: var(--color-primary);
+    background: linear-gradient(to right, var(--color-primary), transparent);
   }
 `;
 
