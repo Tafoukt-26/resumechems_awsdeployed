@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  /* Base colors */
   --color-primary: #8D77AB;
   --color-primary-light: #9D89B9;
   --color-secondary: #BAD8B6;
@@ -10,6 +11,13 @@
   --color-background: #F9F6E6;
   --color-text: #333333;
   
+  /* Additional color palette */
+  --color-purple-dark: #8174A0;
+  --color-purple-light: #A888B5;
+  --color-pink: #EFB6C8;
+  --color-peach: #FFD2A0;
+  
+  /* Shadows */
   --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.1);
   --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.15);
   --shadow-hard: 0 12px 28px rgba(0, 0, 0, 0.25);
