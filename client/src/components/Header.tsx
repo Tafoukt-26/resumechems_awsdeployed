@@ -37,7 +37,7 @@ const Nav = styled.nav`
 `;
 
 const NavLink = styled(Link)<{ $active?: boolean }>`
-  color: ${props => props.$active ? 'var(--color-accent)' : 'white'};
+  color: ${props => props.$active ? 'var(--color-peach)' : 'var(--color-accent)'};
   font-size: 16px;
   padding: 8px 12px;
   border-radius: 4px;
@@ -46,7 +46,7 @@ const NavLink = styled(Link)<{ $active?: boolean }>`
   font-weight: ${props => props.$active ? 'bold' : 'normal'};
 
   &:hover {
-    background-color: var(--color-primary-light);
+    background-color: var(--color-purple-dark);
     text-decoration: none;
   }
 `;

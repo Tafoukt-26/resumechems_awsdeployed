@@ -187,7 +187,11 @@ const LanguageLevel = styled.div`
 const LanguageFill = styled.div<{ percent: number }>`
   height: 100%;
   width: ${props => props.percent}%;
-  background-color: var(--color-secondary);
+  background-color: ${props => 
+    props.percent > 80 ? 'var(--color-purple-dark)' :
+    props.percent > 50 ? 'var(--color-purple-light)' : 
+    props.percent > 30 ? 'var(--color-pink)' : 'var(--color-peach)'
+  };
 `;
 
 const LevelLabel = styled.p`
@@ -215,17 +219,22 @@ const HobbyCard = styled.div`
   text-align: center;
   box-shadow: var(--shadow-soft);
   transition: all 0.3s ease;
+  border-top-width: 3px;
+  border-top-style: solid;
   
   &:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-medium);
-    background-color: var(--color-secondary);
+    background-color: var(--color-background);
   }
   
   i {
     font-size: 2rem;
-    color: var(--color-primary);
     margin-bottom: 15px;
+  }
+  
+  p {
+    font-weight: 500;
   }
 `;
 
@@ -238,7 +247,7 @@ const LinkedInButton = styled.a`
   display: flex;
   align-items: center;
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-accent);
   padding: 10px 15px;
   border-radius: 6px;
   font-weight: 500;
@@ -251,10 +260,10 @@ const LinkedInButton = styled.a`
   }
   
   &:hover {
-    background-color: var(--color-primary-light);
+    background-color: var(--color-purple-dark);
     transform: translateY(-3px);
     box-shadow: var(--shadow-medium);
-    color: white;
+    color: var(--color-peach);
     text-decoration: none;
   }
 `;
@@ -264,15 +273,16 @@ const BackToHome = styled(Link)`
   margin-top: 40px;
   padding: 10px 20px;
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-accent);
   border-radius: 4px;
   transition: all 0.3s;
   
   &:hover {
-    background-color: var(--color-primary-light);
+    background-color: var(--color-purple-dark);
     text-decoration: none;
     transform: translateY(-2px);
     box-shadow: var(--shadow-soft);
+    color: var(--color-peach);
   }
   
   i {
@@ -406,28 +416,28 @@ const AboutMe: React.FC = () => {
       
       <SectionTitle>Hobbies & Interests</SectionTitle>
       <HobbyContainer>
-        <HobbyCard>
-          <i className="fas fa-laptop-code"></i>
+        <HobbyCard style={{ borderTop: '3px solid var(--color-purple-dark)' }}>
+          <i className="fas fa-laptop-code" style={{ color: 'var(--color-purple-dark)' }}></i>
           <p>Programming</p>
         </HobbyCard>
         
-        <HobbyCard>
-          <i className="fas fa-book"></i>
+        <HobbyCard style={{ borderTop: '3px solid var(--color-purple-light)' }}>
+          <i className="fas fa-book" style={{ color: 'var(--color-purple-light)' }}></i>
           <p>Reading</p>
         </HobbyCard>
         
-        <HobbyCard>
-          <i className="fas fa-gamepad"></i>
+        <HobbyCard style={{ borderTop: '3px solid var(--color-pink)' }}>
+          <i className="fas fa-gamepad" style={{ color: 'var(--color-pink)' }}></i>
           <p>Gaming</p>
         </HobbyCard>
         
-        <HobbyCard>
-          <i className="fas fa-brain"></i>
+        <HobbyCard style={{ borderTop: '3px solid var(--color-primary)' }}>
+          <i className="fas fa-brain" style={{ color: 'var(--color-primary)' }}></i>
           <p>AI Research</p>
         </HobbyCard>
         
-        <HobbyCard>
-          <i className="fas fa-language"></i>
+        <HobbyCard style={{ borderTop: '3px solid var(--color-peach)' }}>
+          <i className="fas fa-language" style={{ color: 'var(--color-peach)' }}></i>
           <p>Language Learning</p>
         </HobbyCard>
       </HobbyContainer>

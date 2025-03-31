@@ -34,7 +34,7 @@ const Subtitle = styled.p`
 const GameButton = styled(Link)`
   display: inline-block;
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-accent);
   padding: 15px 30px;
   font-size: 1.2rem;
   border-radius: 4px;
@@ -43,7 +43,8 @@ const GameButton = styled(Link)`
   text-decoration: none;
   
   &:hover {
-    background-color: var(--color-primary-light);
+    background-color: var(--color-purple-dark);
+    color: var(--color-peach);
     text-decoration: none;
     transform: translateY(-3px);
     box-shadow: var(--shadow-medium);
@@ -136,7 +137,7 @@ const Home = () => {
       
       <ProjectsSection>
         <ProjectCard>
-          <ProjectImage style={{ backgroundColor: '#4d4dff' }}>
+          <ProjectImage style={{ backgroundColor: 'var(--color-purple-dark)' }}>
             <ProjectOverlay style={{ backgroundImage: `url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` }} />
             <ProjectIcon className="fab fa-discord" />
           </ProjectImage>
@@ -150,7 +151,7 @@ const Home = () => {
         </ProjectCard>
         
         <ProjectCard>
-          <ProjectImage style={{ backgroundColor: '#00cc99' }}>
+          <ProjectImage style={{ backgroundColor: 'var(--color-pink)' }}>
             <ProjectOverlay style={{ backgroundImage: `url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` }} />
             <ProjectIcon className="fas fa-users" />
           </ProjectImage>
