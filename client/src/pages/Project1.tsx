@@ -657,26 +657,49 @@ def main():
       </ProjectHighlight>
       
       <DiscordServerContainer>
-        <h3 className="text-xl font-bold mb-4 text-white">Join Our Community</h3>
+        <h3 className="text-2xl font-bold mb-4 text-[#ff79c6]">Join Our Community</h3>
         <p className="text-gray-300 mb-4">
           Experience the Discord bot firsthand by joining our server. Connect with other users, ask questions, 
-          and see all the features in action in a real-world environment.
+          and see all the features in action in a real-world environment with our AI-powered assistance.
         </p>
         
-        <DiscordImageWrapper>
-          <DiscordImage 
-            src="https://media.discordapp.net/attachments/1052012114698723380/1105231299842105488/AI_bot_demo.png" 
-            alt="Discord bot interface showing command usage" 
-          />
-          <DiscordImageCaption>
-            See the bot in action with commands like !t2i for image generation, !clear to reset context, and !wa for Wolfram Alpha integration
-          </DiscordImageCaption>
-        </DiscordImageWrapper>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <DiscordImageWrapper>
+            <DiscordImage 
+              src="https://i.imgur.com/QJpNnX0.png" 
+              alt="Discord bot command interface with welcome message" 
+            />
+            <DiscordImageCaption>
+              Bot setup in our community server, showing available commands and file format support
+            </DiscordImageCaption>
+          </DiscordImageWrapper>
+          
+          <DiscordImageWrapper>
+            <DiscordImage 
+              src="https://i.imgur.com/s5HZXCB.png" 
+              alt="Discord bot analyzing chemical equation" 
+            />
+            <DiscordImageCaption>
+              The bot analyzing a chemical equation using Mathpix OCR and providing a detailed explanation
+            </DiscordImageCaption>
+          </DiscordImageWrapper>
+        </div>
+        
+        <div className="mt-6 p-4 bg-[#2f3136] rounded-md">
+          <h4 className="text-lg font-semibold mb-2 text-[#50fa7b]">Available Commands:</h4>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <li className="flex items-center"><span className="text-[#ff79c6] font-mono mr-2">!t2i</span> Generate images from text descriptions</li>
+            <li className="flex items-center"><span className="text-[#ff79c6] font-mono mr-2">!wa</span> Solve complex math problems with WolframAlpha</li>
+            <li className="flex items-center"><span className="text-[#ff79c6] font-mono mr-2">!mp</span> Process and analyze chemical equations and math formulas</li>
+            <li className="flex items-center"><span className="text-[#ff79c6] font-mono mr-2">!clear</span> Reset the conversation context</li>
+          </ul>
+        </div>
         
         <DiscordLink 
-          href="https://discord.gg/AIhelper" 
+          href="https://discord.gg/REAL-AI" 
           target="_blank" 
           rel="noopener noreferrer"
+          style={{ margin: '20px auto', display: 'flex', justifyContent: 'center', width: 'fit-content' }}
         >
           <DiscordIcon>🔗</DiscordIcon> Join the Discord Server
         </DiscordLink>
