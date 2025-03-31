@@ -625,29 +625,30 @@ def main():
       </ProjectContent>
       
       <DiscordServerContainer>
-        <h3 className="text-xl font-bold mb-4 text-white">Discord Bot in Action</h3>
+        <h3 className="text-xl font-bold mb-4 text-white">JOIN DISCORD COMMUNITY</h3>
         <p className="text-gray-300 mb-4">
-          The bot has been deployed across multiple Discord servers, helping students and researchers
-          process and analyze various types of information.
+          Experience the Discord bot firsthand by joining our server. Connect with other users, 
+          ask questions, and see all the features in action in a real-world environment.
         </p>
         
         <DiscordImageWrapper>
           <DiscordImage 
-            src="/images/discord_bot_demo.png" 
-            alt="Discord bot processing a chemical equation"
+            src="/images/discord_community.png" 
+            alt="Discord community preview showing bot features"
             style={{ maxWidth: '100%', height: 'auto' }}
           />
           <DiscordImageCaption>
-            The AI bot analyzing a chemical equation and providing a detailed explanation with balanced formula
+            See the bot in action with commands like !t2i for image generation, !clear to reset context, 
+            and !wa for Wolfram Alpha integration
           </DiscordImageCaption>
         </DiscordImageWrapper>
         
         <DiscordLink 
-          href="https://discord.gg/studyhelper" 
+          href="https://discord.gg/63pdCQtnW6" 
           target="_blank" 
           rel="noopener noreferrer"
         >
-          <DiscordIcon>🔗</DiscordIcon> Join Our Discord Community
+          <DiscordIcon>🎮</DiscordIcon> Join the Discord Server
         </DiscordLink>
       </DiscordServerContainer>
       
