@@ -158,6 +158,8 @@ const CVTitle = styled.h3`
   font-size: 1.5rem;
   margin-bottom: 15px;
   text-align: center;
+  font-family: 'Trebuchet MS', sans-serif;
+  letter-spacing: 0.5px;
 `;
 
 const CVThumbnail = styled.div`
@@ -172,6 +174,7 @@ const CVThumbnail = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
   
   &:hover {
     transform: translateY(-5px);
@@ -181,7 +184,23 @@ const CVThumbnail = styled.div`
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+  }
+  
+  &::after {
+    content: '📄';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
   }
 `;
 
@@ -190,6 +209,7 @@ const CVPreviewText = styled.div`
   margin-top: 10px;
   color: var(--color-purple-dark);
   font-weight: bold;
+  font-family: 'Georgia', serif;
 `;
 
 const ModalBackdrop = styled.div`
@@ -211,8 +231,7 @@ const ModalContent = styled.div`
   border-radius: 8px;
   max-width: 800px;
   width: 90%;
-  max-height: 90%;
-  overflow: auto;
+  height: 90%;
   position: relative;
   padding: 20px;
 `;
@@ -232,31 +251,49 @@ const CloseButton = styled.button`
   align-items: center;
   cursor: pointer;
   transition: background-color 0.3s;
+  z-index: 10;
   
   &:hover {
     background-color: var(--color-purple-dark);
   }
 `;
 
-const PDFContainer = styled.div`
-  .react-pdf__Page {
-    margin: 10px 0;
-    
-    canvas {
-      max-width: 100%;
-      height: auto !important;
-      box-shadow: var(--shadow-soft);
-    }
+const PDFEmbed = styled.iframe`
+  width: 100%;
+  height: 100%;
+  border: none;
+`;
+
+const DownloadButton = styled.a`
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  z-index: 10;
+  
+  &:hover {
+    background-color: var(--color-purple-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  
+  i {
+    margin-right: 8px;
   }
 `;
 
 const Home = () => {
   const [showCVModal, setShowCVModal] = useState(false);
-  const [numPages, setNumPages] = useState<number | null>(null);
-
-  function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
-    setNumPages(numPages);
-  }
 
   return (
     <HomeContainer>
@@ -303,9 +340,23 @@ const Home = () => {
         <CVSection>
           <CVTitle>My Curriculum Vitae</CVTitle>
           <CVThumbnail onClick={() => setShowCVModal(true)}>
-            <Document file={cvFile} onLoadSuccess={onDocumentLoadSuccess}>
-              <Page pageNumber={1} renderTextLayer={false} renderAnnotationLayer={false} width={250} />
-            </Document>
+            <div style={{ padding: '15px', backgroundColor: 'white', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <div style={{ textAlign: 'center', marginBottom: '15px', fontFamily: 'Arial', fontWeight: 'bold', fontSize: '16px', color: 'var(--color-primary)' }}>
+                CHEMS-EDDOHA ENNAJARI
+              </div>
+              <div style={{ fontSize: '12px', marginBottom: '10px', color: '#555' }}>
+                Computer Science Student
+              </div>
+              <div style={{ fontSize: '12px', marginBottom: '10px', color: '#555' }}>
+                University of Montreal
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '11px', color: '#666' }}>
+                <div>• Python, C, Java, JavaScript</div>
+                <div>• AI Research, Data Manipulation</div>
+                <div>• Discord Bot Development</div>
+                <div>• Social Media for Students</div>
+              </div>
+            </div>
           </CVThumbnail>
           <CVPreviewText>Click to view my full CV</CVPreviewText>
         </CVSection>
@@ -315,18 +366,10 @@ const Home = () => {
         <ModalBackdrop onClick={() => setShowCVModal(false)}>
           <ModalContent onClick={(e) => e.stopPropagation()}>
             <CloseButton onClick={() => setShowCVModal(false)}>×</CloseButton>
-            <PDFContainer>
-              <Document file={cvFile} onLoadSuccess={onDocumentLoadSuccess}>
-                {Array.from(new Array(numPages), (_, index) => (
-                  <Page 
-                    key={`page_${index + 1}`} 
-                    pageNumber={index + 1} 
-                    renderTextLayer={false}
-                    renderAnnotationLayer={false}
-                  />
-                ))}
-              </Document>
-            </PDFContainer>
+            <PDFEmbed src={cvFile} title="CV" />
+            <DownloadButton href={cvFile} download="cv_chems_ennajari.pdf">
+              <i className="fas fa-download"></i> Download CV
+            </DownloadButton>
           </ModalContent>
         </ModalBackdrop>
       )}
