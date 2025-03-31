@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import cvFile from '../assets/files/cv_chems_ennajari.pdf';
+import cvThumbnail from '../assets/images/cv_thumbnail.png';
 
 const HomeContainer = styled.div`
   max-width: 1200px;
@@ -340,23 +341,7 @@ const Home = () => {
         <CVSection>
           <CVTitle>My Curriculum Vitae</CVTitle>
           <CVThumbnail onClick={() => setShowCVModal(true)}>
-            <div style={{ padding: '15px', backgroundColor: 'white', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <div style={{ textAlign: 'center', marginBottom: '15px', fontFamily: 'Arial', fontWeight: 'bold', fontSize: '16px', color: 'var(--color-primary)' }}>
-                CHEMS-EDDOHA ENNAJARI
-              </div>
-              <div style={{ fontSize: '12px', marginBottom: '10px', color: '#555' }}>
-                Computer Science Student
-              </div>
-              <div style={{ fontSize: '12px', marginBottom: '10px', color: '#555' }}>
-                University of Montreal
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '11px', color: '#666' }}>
-                <div>• Python, C, Java, JavaScript</div>
-                <div>• AI Research, Data Manipulation</div>
-                <div>• Discord Bot Development</div>
-                <div>• Social Media for Students</div>
-              </div>
-            </div>
+            <img src={cvThumbnail} alt="CV Preview" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </CVThumbnail>
           <CVPreviewText>Click to view my full CV</CVPreviewText>
         </CVSection>
