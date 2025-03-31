@@ -566,35 +566,36 @@ def main():
   return (
     <ProjectContainer>
       <ProjectHeader>
-        <ProjectTitle>Discord AI Assistant Bot</ProjectTitle>
-        <ProjectSubtitle>A multi-functional Discord bot powered by OpenAI and other AI services</ProjectSubtitle>
+        <ProjectTitle>Discord Bot Using LLM API</ProjectTitle>
+        <ProjectSubtitle>Winter 2023</ProjectSubtitle>
       </ProjectHeader>
       
       <ProjectContent>
         <ProjectDescription>
           <p>
-            I designed and built a comprehensive AI assistant for Discord that leverages multiple AI services to provide
-            a wide range of capabilities. The bot can process different file types, extract information, and maintain
-            conversational context with users.
+            I developed a sophisticated Discord bot that leverages the power of OpenAI's GPT-3.5 and GPT-4 APIs 
+            to provide intelligent responses and assistance to users within Discord communities.
           </p>
           <p>
-            What started as a personal project quickly gained traction in academic communities, where it's now
-            helping students and researchers process information across various formats including scientific papers,
-            data sets, and mathematical problems.
+            The bot includes fine-tuning and deployment of language models, capable of processing various
+            file formats including images, PDFs, audio files, Excel spreadsheets, and all UTF-8 encoded files.
+          </p>
+          <p>
+            The project gained significant traction with over 2 million views and received thousands of
+            requests from students wanting to utilize the bot for educational purposes, particularly for
+            homework assistance and study help.
           </p>
           
           <TechStack>
-            <TechTitle>Technology Stack</TechTitle>
+            <TechTitle>Technologies Used</TechTitle>
             <TechTags>
               <TechTag>Python</TechTag>
-              <TechTag>Discord.py</TechTag>
+              <TechTag>Discord API</TechTag>
               <TechTag>OpenAI API</TechTag>
-              <TechTag>Google Cloud Vision</TechTag>
-              <TechTag>Mathpix</TechTag>
-              <TechTag>Wolfram Alpha</TechTag>
-              <TechTag>PyPDF2</TechTag>
-              <TechTag>Pandas</TechTag>
-              <TechTag>Multiprocessing</TechTag>
+              <TechTag>GPT-3.5/GPT-4</TechTag>
+              <TechTag>WolframAlpha API</TechTag>
+              <TechTag>Mathpix API</TechTag>
+              <TechTag>Google OCR API</TechTag>
             </TechTags>
           </TechStack>
         </ProjectDescription>
@@ -603,63 +604,37 @@ def main():
           <h3 className="text-xl font-bold mb-4">Key Features</h3>
           <FeatureList>
             <FeatureItem>
-              <span className="font-medium">Multi-model support:</span> Uses different AI models (GPT-4o, Claude) for different channels and purposes
+              <span className="font-medium">!t2i Command:</span> Image generation capabilities through text-to-image conversion.
             </FeatureItem>
             <FeatureItem>
-              <span className="font-medium">Advanced file handling:</span> Processes PDFs, images, audio files, Excel spreadsheets, and CSV data
+              <span className="font-medium">!wa Command:</span> Integration with WolframAlpha API for enhanced mathematical reasoning.
             </FeatureItem>
             <FeatureItem>
-              <span className="font-medium">OCR capabilities:</span> Extracts and processes text from images using Google Cloud Vision
+              <span className="font-medium">!mp Command:</span> Integration with Mathpix API for improved recognition of chemical structures and mathematical equations through OCR.
             </FeatureItem>
             <FeatureItem>
-              <span className="font-medium">Mathematical problem-solving:</span> Processes and solves equations using Mathpix and Wolfram Alpha
+              <span className="font-medium">!clear Command:</span> Clears conversation context to start fresh interactions with the bot.
             </FeatureItem>
             <FeatureItem>
-              <span className="font-medium">Conversational context management:</span> Maintains context across message threads
+              <span className="font-medium">Multi-format Support:</span> Processing capability for images, PDFs, audio files, Excel, and UTF-8 files.
             </FeatureItem>
             <FeatureItem>
-              <span className="font-medium">Scalable architecture:</span> Uses multiprocessing to handle multiple bot instances simultaneously
+              <span className="font-medium">Multi-instance Architecture:</span> Runs multiple bot instances with different AI models across channels.
             </FeatureItem>
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
       
-      <DiscordServerContainer>
-        <h3 className="text-xl font-bold mb-4 text-white">Discord Bot in Action</h3>
-        <p className="text-gray-300 mb-4">
-          The bot has been deployed across multiple Discord servers, helping students and researchers
-          process and analyze various types of information.
-        </p>
-        
-        <DiscordImageWrapper>
-          <DiscordImage 
-            src="https://media.discordapp.net/attachments/1052012114698723380/1105231299842105488/AI_bot_demo.png" 
-            alt="Discord bot processing a PDF research paper" 
-          />
-          <DiscordImageCaption>
-            The bot processing and summarizing a research paper PDF uploaded by a user
-          </DiscordImageCaption>
-        </DiscordImageWrapper>
-        
-        <DiscordLink 
-          href="https://discord.gg/studyhelper" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >
-          <DiscordIcon>🔗</DiscordIcon> Join Our Discord Community
-        </DiscordLink>
-      </DiscordServerContainer>
-      
       <ViralPostContainer>
-        <h3 className="text-xl font-bold mb-4">Community Recognition</h3>
+        <h3 className="text-xl font-bold mb-4">Viral Reddit Post</h3>
         <p className="mb-4">
-          The project gained significant traction when I shared it on Reddit, where many students and educators 
-          showed interest in using the bot for educational purposes.
+          My Discord bot gained massive popularity when I shared it on Reddit. The post went viral, showcasing 
+          the bot's capabilities and generating thousands of requests from students eager to use it for their studies.
         </p>
         
         <StatsContainer>
-          <StatItem>👥 500+ Upvotes</StatItem>
-          <StatItem>💬 120+ Comments</StatItem>
+          <StatItem>👥 2M+ Views</StatItem>
+          <StatItem>💬 Thousands of Comments</StatItem>
           <StatItem>🚀 Viral Community Response</StatItem>
         </StatsContainer>
         <RedditLink 
@@ -670,6 +645,42 @@ def main():
           <RedditIcon>🔗</RedditIcon> View the Original Reddit Post
         </RedditLink>
       </ViralPostContainer>
+      
+      <ProjectHighlight style={{ marginTop: '40px' }}>
+        <h3 className="text-xl font-bold mb-4 text-[#ff79c6]">Project Impact</h3>
+        <p className="text-gray-300 mb-4">
+          The Discord bot gained remarkable popularity with 2 million views and was featured on Reddit, 
+          where it received thousands of requests from students eager to use it for academic assistance. 
+          This project demonstrated my ability to integrate multiple APIs and create practical AI-powered 
+          tools that solve real problems for users.
+        </p>
+      </ProjectHighlight>
+      
+      <DiscordServerContainer>
+        <h3 className="text-xl font-bold mb-4 text-white">Join Our Community</h3>
+        <p className="text-gray-300 mb-4">
+          Experience the Discord bot firsthand by joining our server. Connect with other users, ask questions, 
+          and see all the features in action in a real-world environment.
+        </p>
+        
+        <DiscordImageWrapper>
+          <DiscordImage 
+            src="https://media.discordapp.net/attachments/1052012114698723380/1105231299842105488/AI_bot_demo.png" 
+            alt="Discord bot interface showing command usage" 
+          />
+          <DiscordImageCaption>
+            See the bot in action with commands like !t2i for image generation, !clear to reset context, and !wa for Wolfram Alpha integration
+          </DiscordImageCaption>
+        </DiscordImageWrapper>
+        
+        <DiscordLink 
+          href="https://discord.gg/AIhelper" 
+          target="_blank" 
+          rel="noopener noreferrer"
+        >
+          <DiscordIcon>🔗</DiscordIcon> Join the Discord Server
+        </DiscordLink>
+      </DiscordServerContainer>
       
       <CodeShowcaseContainer>
         <HighlightTitle style={{ margin: '15px 20px' }}>Source Code</HighlightTitle>
