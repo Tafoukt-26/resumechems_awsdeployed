@@ -2,19 +2,19 @@ import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    --color-primary: #27548A;
-    --color-primary-light: #27548A;
-    --color-secondary: #183B4E;
-    --color-accent: #DDA853;
-    --color-background: #F5EEDC;
-    --color-text: #183B4E;
-    --color-text-light: #27548A;
-    --color-heading: #27548A;
-    --color-link: #27548A;
-    --color-button: #27548A;
-    --color-button-hover: #183B4E;
-    --shadow-soft: 0 4px 6px rgba(24, 59, 78, 0.1);
-    --shadow-medium: 0 8px 15px rgba(24, 59, 78, 0.15);
+    --color-primary: #8D77AB;
+    --color-primary-light: #A58FC0;
+    --color-secondary: #BAD8B6;
+    --color-accent: #E1EACD;
+    --color-background: #F9F6E6;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-heading: #8D77AB;
+    --color-link: #8D77AB;
+    --color-button: #8D77AB;
+    --color-button-hover: #A58FC0;
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.1);
   }
 
   * {
@@ -81,8 +81,8 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @keyframes glow {
-    0% { box-shadow: 0 0 5px rgba(39, 84, 138, 0.5); }
-    100% { box-shadow: 0 0 20px rgba(39, 84, 138, 0.9); }
+    0% { box-shadow: 0 0 5px rgba(141, 119, 171, 0.5); }
+    100% { box-shadow: 0 0 20px rgba(141, 119, 171, 0.9); }
   }
 
   .animate-float {
