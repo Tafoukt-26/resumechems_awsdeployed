@@ -633,11 +633,11 @@ def main():
         
         <DiscordImageWrapper>
           <DiscordImage 
-            src="https://media.discordapp.net/attachments/1052012114698723380/1105231299842105488/AI_bot_demo.png" 
-            alt="Discord bot processing a PDF research paper" 
+            src="/attached_assets/image_1743452421508.png" 
+            alt="Discord bot processing a chemical equation" 
           />
           <DiscordImageCaption>
-            The bot processing and summarizing a research paper PDF uploaded by a user
+            The AI bot analyzing a chemical equation and providing a detailed explanation with balanced formula
           </DiscordImageCaption>
         </DiscordImageWrapper>
         
