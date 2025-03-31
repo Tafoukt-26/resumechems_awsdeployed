@@ -7,6 +7,9 @@ const AboutContainer = styled.div`
   max-width: 1000px;
   margin: 0 auto;
   padding: 40px 20px;
+  background-color: var(--color-pale-rose);
+  color: var(--color-purple-dark);
+  border-radius: 10px;
 `;
 
 const ProfileSection = styled.div`
@@ -57,7 +60,7 @@ const PageTitle = styled.h1`
 `;
 
 const ProfileDesc = styled.p`
-  color: var(--color-text);
+  color: var(--color-purple-dark);
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 20px;
@@ -140,7 +143,7 @@ const SkillItem = styled.li`
   margin-bottom: 10px;
   display: flex;
   align-items: center;
-  color: var(--color-text);
+  color: var(--color-purple-dark);
   
   &::before {
     content: '▹';
@@ -196,7 +199,7 @@ const LanguageFill = styled.div<{ percent: number }>`
 
 const LevelLabel = styled.p`
   font-size: 0.9rem;
-  color: var(--color-text);
+  color: var(--color-purple-dark);
   margin-top: 5px;
 `;
 
@@ -334,10 +337,10 @@ const AboutMe: React.FC = () => {
         boxShadow: 'var(--shadow-soft)'
       }}>
         <h3 style={{ color: 'var(--color-primary)' }}>Bachelor of Computer Science</h3>
-        <p style={{ marginBottom: '15px' }}>University of Montreal | Expected May 2024</p>
+        <p style={{ marginBottom: '15px', color: 'var(--color-purple-dark)' }}>University of Montreal | Expected May 2024</p>
         
         <h3 style={{ marginTop: '20px', color: 'var(--color-primary)' }}>Baccalaureate: Math-Computer Science</h3>
-        <p>CNED, France | Obtained June 2021</p>
+        <p style={{ color: 'var(--color-purple-dark)' }}>CNED, France | Obtained June 2021</p>
       </div>
       
       <SectionTitle>Technical Skills</SectionTitle>
