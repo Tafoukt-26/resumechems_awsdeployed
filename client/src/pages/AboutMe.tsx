@@ -112,7 +112,7 @@ const ContactItem = styled.div`
 
 const SectionTitle = styled.h2`
   font-size: 1.8rem;
-  color: var(--color-primary);
+  color: black;
   margin: 40px 0 20px;
   position: relative;
   padding-bottom: 10px;
