@@ -36,8 +36,8 @@ const Nav = styled.nav`
   }
 `;
 
-const NavLink = styled(Link)<{ active?: boolean }>`
-  color: ${props => props.active ? '#50fa7b' : '#f8f8f2'};
+const NavLink = styled(Link)<{ $active?: boolean }>`
+  color: ${props => props.$active ? '#50fa7b' : '#f8f8f2'};
   font-size: 16px;
   padding: 8px 12px;
   border-radius: 4px;
@@ -60,10 +60,11 @@ const Header = () => {
         </Link>
       </Logo>
       <Nav>
-        <NavLink to="/" active={location.pathname === '/'}>Home</NavLink>
-        <NavLink to="/game" active={location.pathname === '/game'}>Play Game</NavLink>
-        <NavLink to="/project1" active={location.pathname === '/project1'}>Discord Bot</NavLink>
-        <NavLink to="/project2" active={location.pathname === '/project2'}>Zone AI</NavLink>
+        <NavLink to="/" $active={location.pathname === '/'}>Home</NavLink>
+        <NavLink to="/game" $active={location.pathname === '/game'}>Play Game</NavLink>
+        <NavLink to="/project1" $active={location.pathname === '/project1'}>Discord Bot</NavLink>
+        <NavLink to="/project2" $active={location.pathname === '/project2'}>Zone AI</NavLink>
+        <NavLink to="/about" $active={location.pathname === '/about'}>About Me</NavLink>
       </Nav>
     </HeaderContainer>
   );

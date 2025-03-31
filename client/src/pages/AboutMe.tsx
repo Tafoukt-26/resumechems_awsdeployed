@@ -1,0 +1,402 @@
+import React from 'react';
+import styled from 'styled-components';
+import { Link } from 'react-router-dom';
+
+const AboutContainer = styled.div`
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+`;
+
+const ProfileSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60px;
+  
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+`;
+
+const ProfileAvatar = styled.div`
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: #44475a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: #50fa7b;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  
+  @media (min-width: 768px) {
+    margin-right: 40px;
+    margin-bottom: 0;
+  }
+`;
+
+const ProfileInfo = styled.div`
+  flex: 1;
+`;
+
+const PageTitle = styled.h1`
+  font-size: 2.5rem;
+  color: #50fa7b;
+  margin-bottom: 10px;
+`;
+
+const ProfileDesc = styled.p`
+  color: #f8f8f2;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+`;
+
+const ContactInfo = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+`;
+
+const ContactItem = styled.div`
+  display: flex;
+  align-items: center;
+  background-color: #282a36;
+  padding: 10px 15px;
+  border-radius: 6px;
+  
+  i {
+    margin-right: 10px;
+    color: #bd93f9;
+  }
+`;
+
+const SectionTitle = styled.h2`
+  font-size: 1.8rem;
+  color: #ff79c6;
+  margin: 40px 0 20px;
+  position: relative;
+  padding-bottom: 10px;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #ff79c6;
+  }
+`;
+
+const SkillGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+`;
+
+const SkillCategory = styled.div`
+  background-color: #282a36;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+`;
+
+const CategoryTitle = styled.h3`
+  font-size: 1.3rem;
+  color: #8be9fd;
+  margin-bottom: 15px;
+`;
+
+const SkillList = styled.ul`
+  list-style-type: none;
+`;
+
+const SkillItem = styled.li`
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  
+  &::before {
+    content: '▹';
+    color: #50fa7b;
+    margin-right: 10px;
+  }
+`;
+
+const LanguageContainer = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+`;
+
+const LanguageCard = styled.div`
+  background-color: #282a36;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+`;
+
+const LanguageName = styled.h3`
+  font-size: 1.2rem;
+  color: #8be9fd;
+  margin-bottom: 10px;
+`;
+
+const LanguageLevel = styled.div`
+  background-color: #44475a;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 10px;
+`;
+
+const LanguageFill = styled.div<{ percent: number }>`
+  height: 100%;
+  width: ${props => props.percent}%;
+  background-color: #50fa7b;
+`;
+
+const LevelLabel = styled.p`
+  font-size: 0.9rem;
+  color: #bd93f9;
+  margin-top: 5px;
+`;
+
+const HobbySection = styled.div`
+  margin-top: 40px;
+`;
+
+const HobbyContainer = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+`;
+
+const HobbyCard = styled.div`
+  background-color: #282a36;
+  border-radius: 8px;
+  padding: 20px;
+  width: 150px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    background-color: #44475a;
+  }
+  
+  i {
+    font-size: 2rem;
+    color: #ff79c6;
+    margin-bottom: 15px;
+  }
+`;
+
+const SocialLinks = styled.div`
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+`;
+
+const SocialLink = styled.a`
+  color: #8be9fd;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+  
+  &:hover {
+    color: #50fa7b;
+  }
+`;
+
+const BackToHome = styled(Link)`
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 20px;
+  background-color: #282a36;
+  color: #f8f8f2;
+  border-radius: 4px;
+  transition: all 0.3s;
+  
+  &:hover {
+    background-color: #44475a;
+    text-decoration: none;
+  }
+  
+  i {
+    margin-right: 8px;
+  }
+`;
+
+const AboutMe: React.FC = () => {
+  return (
+    <AboutContainer>
+      <ProfileSection>
+        <ProfileAvatar>
+          <i className="fas fa-user"></i>
+        </ProfileAvatar>
+        <ProfileInfo>
+          <PageTitle>CHEMS-EDDOHA ENNAJARI</PageTitle>
+          <ProfileDesc>
+            Computer Science student at the University of Montreal with expertise in programming and AI technologies.
+            Passionate about creating intelligent applications and solving complex problems with code.
+          </ProfileDesc>
+          <ContactInfo>
+            <ContactItem>
+              <i className="fas fa-envelope"></i>
+              chems.ennajari@gmail.com
+            </ContactItem>
+            <ContactItem>
+              <i className="fas fa-phone"></i>
+              514-699-6205
+            </ContactItem>
+            <ContactItem>
+              <i className="fas fa-map-marker-alt"></i>
+              Montreal, Canada
+            </ContactItem>
+          </ContactInfo>
+          <SocialLinks>
+            <SocialLink href="https://www.linkedin.com/in/chems-eddoha-ennajari-250260208" target="_blank" rel="noopener noreferrer">
+              <i className="fab fa-linkedin"></i>
+            </SocialLink>
+            <SocialLink href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i className="fab fa-github"></i>
+            </SocialLink>
+          </SocialLinks>
+        </ProfileInfo>
+      </ProfileSection>
+      
+      <SectionTitle>Education</SectionTitle>
+      <div>
+        <h3>Bachelor of Computer Science</h3>
+        <p>University of Montreal | Expected May 2024</p>
+        
+        <h3 style={{ marginTop: '20px' }}>Baccalaureate: Math-Computer Science</h3>
+        <p>CNED, France | Obtained June 2021</p>
+      </div>
+      
+      <SectionTitle>Technical Skills</SectionTitle>
+      <SkillGrid>
+        <SkillCategory>
+          <CategoryTitle>Programming Languages</CategoryTitle>
+          <SkillList>
+            <SkillItem>Python</SkillItem>
+            <SkillItem>C</SkillItem>
+            <SkillItem>Java</SkillItem>
+            <SkillItem>JavaScript</SkillItem>
+            <SkillItem>HTML/CSS</SkillItem>
+            <SkillItem>SQL/NoSQL</SkillItem>
+            <SkillItem>R</SkillItem>
+            <SkillItem>Haskell</SkillItem>
+          </SkillList>
+        </SkillCategory>
+        
+        <SkillCategory>
+          <CategoryTitle>Technologies & Tools</CategoryTitle>
+          <SkillList>
+            <SkillItem>Visual Studio</SkillItem>
+            <SkillItem>Linux</SkillItem>
+            <SkillItem>SQL</SkillItem>
+            <SkillItem>GIT</SkillItem>
+            <SkillItem>Office 360 Suite</SkillItem>
+          </SkillList>
+        </SkillCategory>
+        
+        <SkillCategory>
+          <CategoryTitle>Other Skills</CategoryTitle>
+          <SkillList>
+            <SkillItem>Algorithms</SkillItem>
+            <SkillItem>Data Manipulation</SkillItem>
+            <SkillItem>Model Refinement and Deployment</SkillItem>
+            <SkillItem>Open source LLM models</SkillItem>
+            <SkillItem>RAG (Retrieval-Augmented Generation)</SkillItem>
+          </SkillList>
+        </SkillCategory>
+      </SkillGrid>
+      
+      <SectionTitle>Languages</SectionTitle>
+      <LanguageContainer>
+        <LanguageCard>
+          <LanguageName>French</LanguageName>
+          <LanguageLevel>
+            <LanguageFill percent={100} />
+          </LanguageLevel>
+          <LevelLabel>Fluent (C2)</LevelLabel>
+        </LanguageCard>
+        
+        <LanguageCard>
+          <LanguageName>English</LanguageName>
+          <LanguageLevel>
+            <LanguageFill percent={90} />
+          </LanguageLevel>
+          <LevelLabel>Advanced (C1)</LevelLabel>
+        </LanguageCard>
+        
+        <LanguageCard>
+          <LanguageName>Arabic</LanguageName>
+          <LanguageLevel>
+            <LanguageFill percent={100} />
+          </LanguageLevel>
+          <LevelLabel>Fluent (C2)</LevelLabel>
+        </LanguageCard>
+        
+        <LanguageCard>
+          <LanguageName>Korean</LanguageName>
+          <LanguageLevel>
+            <LanguageFill percent={20} />
+          </LanguageLevel>
+          <LevelLabel>Beginner (A1)</LevelLabel>
+        </LanguageCard>
+      </LanguageContainer>
+      
+      <SectionTitle>Hobbies & Interests</SectionTitle>
+      <HobbyContainer>
+        <HobbyCard>
+          <i className="fas fa-laptop-code"></i>
+          <p>Programming</p>
+        </HobbyCard>
+        
+        <HobbyCard>
+          <i className="fas fa-book"></i>
+          <p>Reading</p>
+        </HobbyCard>
+        
+        <HobbyCard>
+          <i className="fas fa-gamepad"></i>
+          <p>Gaming</p>
+        </HobbyCard>
+        
+        <HobbyCard>
+          <i className="fas fa-brain"></i>
+          <p>AI Research</p>
+        </HobbyCard>
+        
+        <HobbyCard>
+          <i className="fas fa-language"></i>
+          <p>Language Learning</p>
+        </HobbyCard>
+      </HobbyContainer>
+      
+      <BackToHome to="/">
+        <i className="fas fa-arrow-left"></i> Back to Home
+      </BackToHome>
+    </AboutContainer>
+  );
+};
+
+export default AboutMe;
