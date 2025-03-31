@@ -7,7 +7,7 @@ const AboutContainer = styled.div`
   max-width: 1000px;
   margin: 0 auto;
   padding: 40px 20px;
-  background-color: var(--color-pale-rose);
+  background-color: var(--color-purple-light);
   color: var(--color-purple-dark);
   border-radius: 10px;
 `;
