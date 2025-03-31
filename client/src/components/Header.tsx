@@ -7,14 +7,14 @@ const HeaderContainer = styled.header`
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  background-color: #282a36;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-medium);
 `;
 
 const Logo = styled.div`
   font-size: 24px;
   font-weight: bold;
-  color: #ff79c6;
+  color: var(--color-background);
 
   a {
     color: inherit;
@@ -22,7 +22,7 @@ const Logo = styled.div`
     transition: color 0.3s;
 
     &:hover {
-      color: #50fa7b;
+      color: var(--color-accent);
     }
   }
 `;
@@ -37,15 +37,17 @@ const Nav = styled.nav`
 `;
 
 const NavLink = styled(Link)<{ $active?: boolean }>`
-  color: ${props => props.$active ? '#50fa7b' : '#f8f8f2'};
+  color: ${props => props.$active ? 'var(--color-accent)' : 'white'};
   font-size: 16px;
   padding: 8px 12px;
   border-radius: 4px;
-  transition: background-color 0.3s, color 0.3s;
+  transition: all 0.3s;
   text-decoration: none;
+  font-weight: ${props => props.$active ? 'bold' : 'normal'};
 
   &:hover {
-    background-color: #44475a;
+    background-color: var(--color-primary-light);
+    text-decoration: none;
   }
 `;
 

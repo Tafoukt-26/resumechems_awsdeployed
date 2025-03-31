@@ -14,6 +14,10 @@ const ProfileSection = styled.div`
   flex-direction: column;
   align-items: center;
   margin-bottom: 60px;
+  padding: 30px;
+  background-color: var(--color-accent);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
   
   @media (min-width: 768px) {
     flex-direction: row;
@@ -27,7 +31,8 @@ const ProfileAvatar = styled.div`
   border-radius: 50%;
   overflow: hidden;
   margin-bottom: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border: 4px solid var(--color-primary);
+  box-shadow: var(--shadow-medium);
   
   img {
     width: 100%;
@@ -47,12 +52,12 @@ const ProfileInfo = styled.div`
 
 const PageTitle = styled.h1`
   font-size: 2.5rem;
-  color: #50fa7b;
+  color: var(--color-primary);
   margin-bottom: 10px;
 `;
 
 const ProfileDesc = styled.p`
-  color: #f8f8f2;
+  color: var(--color-text);
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 20px;
@@ -68,19 +73,24 @@ const ContactInfo = styled.div`
 const ContactItem = styled.div`
   display: flex;
   align-items: center;
-  background-color: #282a36;
+  background-color: var(--color-secondary);
   padding: 10px 15px;
   border-radius: 6px;
+  transition: transform 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
   
   i {
     margin-right: 10px;
-    color: #bd93f9;
+    color: var(--color-primary);
   }
 `;
 
 const SectionTitle = styled.h2`
   font-size: 1.8rem;
-  color: #ff79c6;
+  color: var(--color-primary);
   margin: 40px 0 20px;
   position: relative;
   padding-bottom: 10px;
@@ -92,7 +102,7 @@ const SectionTitle = styled.h2`
     left: 0;
     width: 60px;
     height: 3px;
-    background-color: #ff79c6;
+    background-color: var(--color-primary);
   }
 `;
 
@@ -104,15 +114,21 @@ const SkillGrid = styled.div`
 `;
 
 const SkillCategory = styled.div`
-  background-color: #282a36;
+  background-color: var(--color-accent);
   border-radius: 8px;
   padding: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s, box-shadow 0.3s;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+  }
 `;
 
 const CategoryTitle = styled.h3`
   font-size: 1.3rem;
-  color: #8be9fd;
+  color: var(--color-primary);
   margin-bottom: 15px;
 `;
 
@@ -124,10 +140,11 @@ const SkillItem = styled.li`
   margin-bottom: 10px;
   display: flex;
   align-items: center;
+  color: var(--color-text);
   
   &::before {
     content: '▹';
-    color: #50fa7b;
+    color: var(--color-secondary);
     margin-right: 10px;
   }
 `;
@@ -140,26 +157,27 @@ const LanguageContainer = styled.div`
 `;
 
 const LanguageCard = styled.div`
-  background-color: #282a36;
+  background-color: var(--color-accent);
   border-radius: 8px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s;
   
   &:hover {
     transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
   }
 `;
 
 const LanguageName = styled.h3`
   font-size: 1.2rem;
-  color: #8be9fd;
+  color: var(--color-primary);
   margin-bottom: 10px;
 `;
 
 const LanguageLevel = styled.div`
-  background-color: #44475a;
+  background-color: var(--color-background);
   height: 10px;
   border-radius: 5px;
   overflow: hidden;
@@ -169,12 +187,12 @@ const LanguageLevel = styled.div`
 const LanguageFill = styled.div<{ percent: number }>`
   height: 100%;
   width: ${props => props.percent}%;
-  background-color: #50fa7b;
+  background-color: var(--color-secondary);
 `;
 
 const LevelLabel = styled.p`
   font-size: 0.9rem;
-  color: #bd93f9;
+  color: var(--color-text);
   margin-top: 5px;
 `;
 
@@ -190,22 +208,23 @@ const HobbyContainer = styled.div`
 `;
 
 const HobbyCard = styled.div`
-  background-color: #282a36;
+  background-color: var(--color-accent);
   border-radius: 8px;
   padding: 20px;
   width: 150px;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
   transition: all 0.3s ease;
   
   &:hover {
     transform: translateY(-5px);
-    background-color: #44475a;
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-secondary);
   }
   
   i {
     font-size: 2rem;
-    color: #ff79c6;
+    color: var(--color-primary);
     margin-bottom: 15px;
   }
 `;
@@ -218,7 +237,7 @@ const SocialLinks = styled.div`
 const LinkedInButton = styled.a`
   display: flex;
   align-items: center;
-  background-color: #0077B5;
+  background-color: var(--color-primary);
   color: white;
   padding: 10px 15px;
   border-radius: 6px;
@@ -232,9 +251,9 @@ const LinkedInButton = styled.a`
   }
   
   &:hover {
-    background-color: #005fa3;
+    background-color: var(--color-primary-light);
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 119, 181, 0.4);
+    box-shadow: var(--shadow-medium);
     color: white;
     text-decoration: none;
   }
@@ -244,14 +263,16 @@ const BackToHome = styled(Link)`
   display: inline-block;
   margin-top: 40px;
   padding: 10px 20px;
-  background-color: #282a36;
-  color: #f8f8f2;
+  background-color: var(--color-primary);
+  color: white;
   border-radius: 4px;
   transition: all 0.3s;
   
   &:hover {
-    background-color: #44475a;
+    background-color: var(--color-primary-light);
     text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
   }
   
   i {
@@ -296,11 +317,16 @@ const AboutMe: React.FC = () => {
       </ProfileSection>
       
       <SectionTitle>Education</SectionTitle>
-      <div>
-        <h3>Bachelor of Computer Science</h3>
-        <p>University of Montreal | Expected May 2024</p>
+      <div style={{ 
+        backgroundColor: 'var(--color-accent)', 
+        padding: '20px',
+        borderRadius: '8px',
+        boxShadow: 'var(--shadow-soft)'
+      }}>
+        <h3 style={{ color: 'var(--color-primary)' }}>Bachelor of Computer Science</h3>
+        <p style={{ marginBottom: '15px' }}>University of Montreal | Expected May 2024</p>
         
-        <h3 style={{ marginTop: '20px' }}>Baccalaureate: Math-Computer Science</h3>
+        <h3 style={{ marginTop: '20px', color: 'var(--color-primary)' }}>Baccalaureate: Math-Computer Science</h3>
         <p>CNED, France | Obtained June 2021</p>
       </div>
       

@@ -1,6 +1,22 @@
 import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyle = createGlobalStyle`
+  :root {
+    --color-primary: #8D77AB;
+    --color-primary-light: #A58FC0;
+    --color-secondary: #BAD8B6;
+    --color-accent: #E1EACD;
+    --color-background: #F9F6E6;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-heading: #8D77AB;
+    --color-link: #8D77AB;
+    --color-button: #8D77AB;
+    --color-button-hover: #A58FC0;
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.1);
+  }
+
   * {
     box-sizing: border-box;
     margin: 0;
@@ -9,14 +25,15 @@ const GlobalStyle = createGlobalStyle`
 
   body {
     font-family: 'Outfit', sans-serif;
-    background-color: #121212;
-    color: #f8f8f2;
+    background-color: var(--color-background);
+    color: var(--color-text);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
+    color: var(--color-heading);
     margin-bottom: 0.5rem;
     line-height: 1.2;
   }
@@ -26,7 +43,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   a {
-    color: #8be9fd;
+    color: var(--color-link);
     text-decoration: none;
   }
 
@@ -45,6 +62,16 @@ const GlobalStyle = createGlobalStyle`
 
   button {
     cursor: pointer;
+    background-color: var(--color-button);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: var(--color-button-hover);
+    }
   }
   
   /* Animation keyframes */
@@ -54,8 +81,8 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @keyframes glow {
-    0% { box-shadow: 0 0 5px rgba(80, 250, 123, 0.5); }
-    100% { box-shadow: 0 0 20px rgba(80, 250, 123, 0.9); }
+    0% { box-shadow: 0 0 5px rgba(141, 119, 171, 0.5); }
+    100% { box-shadow: 0 0 20px rgba(141, 119, 171, 0.9); }
   }
 
   .animate-float {
@@ -72,16 +99,16 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::-webkit-scrollbar-track {
-    background: #282a36;
+    background: var(--color-accent);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #44475a;
+    background: var(--color-primary);
     border-radius: 5px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #6272a4;
+    background: var(--color-primary-light);
   }
 `;
 

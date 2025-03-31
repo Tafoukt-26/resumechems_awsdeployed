@@ -11,38 +11,42 @@ const HomeContainer = styled.div`
 const Hero = styled.div`
   text-align: center;
   margin-bottom: 60px;
+  padding: 40px;
+  background-color: var(--color-secondary);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
 `;
 
 const Title = styled.h1`
   font-size: 2.8rem;
   margin-bottom: 20px;
-  color: #50fa7b;
+  color: var(--color-primary);
   font-weight: 600;
   letter-spacing: 1px;
 `;
 
 const Subtitle = styled.p`
   font-size: 1.2rem;
-  color: #bd93f9;
+  color: var(--color-text);
   margin-bottom: 30px;
 `;
 
 const GameButton = styled(Link)`
   display: inline-block;
-  background-color: #ff79c6;
-  color: #282a36;
+  background-color: var(--color-primary);
+  color: white;
   padding: 15px 30px;
   font-size: 1.2rem;
   border-radius: 4px;
   transition: all 0.3s;
-  font-family: 'Press Start 2P', cursive;
+  font-weight: bold;
   text-decoration: none;
   
   &:hover {
-    background-color: #bd93f9;
+    background-color: var(--color-primary-light);
     text-decoration: none;
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-medium);
   }
 `;
 
@@ -54,13 +58,15 @@ const ProjectsSection = styled.section`
 `;
 
 const ProjectCard = styled.div`
-  background-color: #282a36;
+  background-color: var(--color-accent);
   border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow-soft);
   
   &:hover {
     transform: translateY(-10px);
+    box-shadow: var(--shadow-medium);
   }
 `;
 
@@ -73,6 +79,7 @@ const ProjectImage = styled.div`
   justify-content: center;
   position: relative;
   overflow: hidden;
+  background-color: var(--color-secondary);
 `;
 
 const ProjectOverlay = styled.div`
@@ -85,7 +92,7 @@ const ProjectOverlay = styled.div`
 
 const ProjectIcon = styled.i`
   font-size: 3rem;
-  color: white;
+  color: var(--color-primary);
   z-index: 1;
 `;
 
@@ -96,21 +103,22 @@ const ProjectContent = styled.div`
 const ProjectTitle = styled.h3`
   font-size: 1.5rem;
   margin-bottom: 10px;
-  color: #50fa7b;
+  color: var(--color-primary);
 `;
 
 const ProjectDescription = styled.p`
-  color: #f8f8f2;
+  color: var(--color-text);
   margin-bottom: 20px;
 `;
 
 const ProjectLink = styled(Link)`
-  color: #8be9fd;
+  color: var(--color-primary);
   font-weight: bold;
   text-decoration: none;
   
   &:hover {
     text-decoration: underline;
+    color: var(--color-primary-light);
   }
 `;
 
@@ -122,7 +130,7 @@ const Home = () => {
         <Subtitle>Explore my projects through an interactive retro game experience</Subtitle>
         <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <GameButton to="/game">PLAY</GameButton>
-          <GameButton to="/about" style={{ backgroundColor: '#bd93f9' }}>About Me</GameButton>
+          <GameButton to="/about" style={{ backgroundColor: 'var(--color-secondary)', color: 'var(--color-text)' }}>About Me</GameButton>
         </div>
       </Hero>
       
