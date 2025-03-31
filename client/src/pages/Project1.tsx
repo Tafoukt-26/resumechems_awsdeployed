@@ -103,22 +103,35 @@ const HighlightTitle = styled.h3`
 
 const DiscordServerContainer = styled.div`
   background-color: #36393f; /* Discord's dark theme color */
-  border-radius: 8px;
-  padding: 20px;
+  border-radius: 12px;
+  padding: 25px;
   margin-top: 40px;
   border-left: 4px solid #5865F2; /* Discord blue */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  box-shadow: 0 8px 24px rgba(88, 101, 242, 0.25);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(88, 101, 242, 0.35);
+  }
 `;
 
 const DiscordImageWrapper = styled.div`
   width: 100%;
-  margin: 15px 0;
-  border-radius: 6px;
+  margin: 20px 0;
+  border-radius: 10px;
   overflow: hidden;
   border: 2px solid #2f3136;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 24px rgba(88, 101, 242, 0.3);
+  }
 `;
 
 const DiscordImage = styled.img`
@@ -139,20 +152,29 @@ const DiscordImageCaption = styled.p`
 const DiscordLink = styled.a`
   display: inline-flex;
   align-items: center;
-  color: #5865F2;
+  justify-content: center;
+  color: white;
   font-weight: bold;
-  margin-top: 15px;
+  font-size: 1.1rem;
+  margin-top: 20px;
   text-decoration: none;
-  padding: 10px 20px;
-  background-color: #2f3136;
-  border-radius: 4px;
-  transition: all 0.2s;
+  padding: 12px 25px;
+  background-color: #5865F2;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  width: auto;
+  align-self: center;
+  letter-spacing: 0.5px;
   
   &:hover {
-    background-color: #5865F2;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4);
+    background-color: #7289da;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 7px 20px rgba(88, 101, 242, 0.5);
+  }
+  
+  &:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(88, 101, 242, 0.4);
   }
 `;
 
@@ -625,7 +647,7 @@ def main():
       </ProjectContent>
       
       <DiscordServerContainer>
-        <h3 className="text-xl font-bold mb-4 text-white">JOIN DISCORD COMMUNITY</h3>
+        <h3 className="text-2xl font-bold mb-4 text-indigo-300 uppercase tracking-wider">JOIN DISCORD COMMUNITY</h3>
         <p className="text-gray-300 mb-4">
           Experience the Discord bot firsthand by joining our server. Connect with other users, 
           ask questions, and see all the features in action in a real-world environment.
@@ -639,7 +661,8 @@ def main():
             onError={(e) => {
               const target = e.target as HTMLImageElement;
               target.onerror = null;
-              target.src = "/images/discord_screenshot_raw.png";
+              // Display a fallback SVG if image fails to load
+              target.src = "data:image/svg+xml;charset=UTF-8,%3Csvg width='800' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Crect x='0' y='0' width='800' height='400' fill='%232f3136'/%3E%3Ctext x='400' y='200' font-family='Arial' font-size='20' text-anchor='middle' fill='%238e9297'%3EDiscord Community Preview%3C/text%3E%3C/g%3E%3C/svg%3E";
             }}
           />
           <DiscordImageCaption>
@@ -653,7 +676,7 @@ def main():
           target="_blank" 
           rel="noopener noreferrer"
         >
-          <DiscordIcon>🎮</DiscordIcon> Join the Discord Server
+          <DiscordIcon>🔊</DiscordIcon> Join the Discord Server
         </DiscordLink>
       </DiscordServerContainer>
       
