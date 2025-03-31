@@ -121,34 +121,36 @@ const FeaturesContainer = styled.div`
 
 const FeatureBox = styled.div`
   background-color: var(--color-accent);
-  padding: 20px;
-  border-radius: 8px;
+  padding: 12px;
+  border-radius: 6px;
   text-align: center;
   box-shadow: var(--shadow-soft);
-  border-top: 3px solid var(--color-primary);
+  border-top: 2px solid var(--color-primary);
   transition: transform 0.3s ease;
   
   &:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-medium);
   }
 `;
 
 const FeatureIcon = styled.div`
   color: var(--color-primary);
-  font-size: 1.5rem;
-  margin-bottom: 12px;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
 `;
 
 const FeatureTitle = styled.h3`
   color: var(--color-purple-dark);
   font-weight: bold;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
 `;
 
 const FeatureDescription = styled.p`
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   color: var(--color-purple-dark);
+  line-height: 1.3;
 `;
 
 const GameWorld = () => {
