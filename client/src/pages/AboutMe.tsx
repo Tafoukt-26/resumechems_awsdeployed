@@ -447,27 +447,27 @@ const AboutMe: React.FC = () => {
       <SectionTitle>Hobbies & Interests</SectionTitle>
       <HobbyContainer>
         <HobbyCard style={{ borderTop: '3px solid var(--color-purple-dark)' }}>
-          <i className="fas fa-laptop-code" style={{ color: 'var(--color-purple-dark)' }}></i>
+          <i className="fas fa-laptop-code" style={{ color: 'black' }}></i>
           <p>Programming</p>
         </HobbyCard>
         
         <HobbyCard style={{ borderTop: '3px solid var(--color-purple-light)' }}>
-          <i className="fas fa-book" style={{ color: 'var(--color-purple-light)' }}></i>
+          <i className="fas fa-book" style={{ color: 'black' }}></i>
           <p>Reading</p>
         </HobbyCard>
         
         <HobbyCard style={{ borderTop: '3px solid var(--color-pink)' }}>
-          <i className="fas fa-gamepad" style={{ color: 'var(--color-pink)' }}></i>
+          <i className="fas fa-gamepad" style={{ color: 'black' }}></i>
           <p>Gaming</p>
         </HobbyCard>
         
         <HobbyCard style={{ borderTop: '3px solid var(--color-primary)' }}>
-          <i className="fas fa-brain" style={{ color: 'var(--color-primary)' }}></i>
+          <i className="fas fa-brain" style={{ color: 'black' }}></i>
           <p>AI Research</p>
         </HobbyCard>
         
         <HobbyCard style={{ borderTop: '3px solid var(--color-peach)' }}>
-          <i className="fas fa-language" style={{ color: 'var(--color-peach)' }}></i>
+          <i className="fas fa-language" style={{ color: 'black' }}></i>
           <p>Language Learning</p>
         </HobbyCard>
       </HobbyContainer>
