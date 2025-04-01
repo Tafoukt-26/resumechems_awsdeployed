@@ -38,26 +38,27 @@ const GameLayout = styled.div`
   justify-content: center;
   gap: 30px;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1300px;
   margin: 0 auto;
   
-  @media (max-width: 1100px) {
+  @media (max-width: 1300px) {
     flex-direction: column;
     align-items: center;
   }
 `;
 
 const GameInstructionsPanel = styled.div`
-  flex: 0 0 320px;
+  flex: 0 0 300px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   
-  @media (max-width: 1100px) {
+  @media (max-width: 1300px) {
     flex: 1;
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
     margin-top: 30px;
+    order: 2;
   }
 `;
 
@@ -75,8 +76,9 @@ const GameCanvasContainer = styled.div`
     box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
   }
   
-  @media (max-width: 1100px) {
+  @media (max-width: 1300px) {
     margin-left: 0;
+    margin-bottom: 30px;
     order: 1;
   }
 `;
@@ -182,8 +184,8 @@ const GameWorld = () => {
     // Game configuration
     const config: Phaser.Types.Core.GameConfig = {
       type: Phaser.AUTO,
-      width: 800,
-      height: 600,
+      width: 900,
+      height: 650,
       parent: 'game-container',
       physics: {
         default: 'arcade',
@@ -224,7 +226,7 @@ const GameWorld = () => {
 
     function create(this: Phaser.Scene) {
       // Background with tiling and scrolling effect
-      const bg = this.add.tileSprite(0, 0, 800, 600, 'sky')
+      const bg = this.add.tileSprite(0, 0, 900, 650, 'sky')
         .setOrigin(0, 0)
         .setScrollFactor(0, 0);
       
@@ -238,8 +240,8 @@ const GameWorld = () => {
       const platformColor = 0x44aa44; // Green platforms
       
       // Bottom platform
-      const bottomPlatform = platforms.create(400, 580, 'ground');
-      bottomPlatform.setScale(2, 1).refreshBody();
+      const bottomPlatform = platforms.create(450, 630, 'ground');
+      bottomPlatform.setScale(2.2, 1).refreshBody();
       bottomPlatform.setTint(platformColor);
       
       // Add other platforms with the same styling
@@ -260,7 +262,7 @@ const GameWorld = () => {
       });
 
       // Player with particles for jump effects
-      player = this.physics.add.sprite(400, 500, 'dude');
+      player = this.physics.add.sprite(450, 550, 'dude');
       player.setBounce(0.2);
       player.setCollideWorldBounds(true);
       player.setData('canDoubleJump', false);
@@ -325,7 +327,7 @@ const GameWorld = () => {
       }));
       
       // Help text at the bottom with improved styling
-      projectHelpText = this.add.text(400, 550, 'Use arrow keys to move, press SPACE near a project to view details', { 
+      projectHelpText = this.add.text(450, 600, 'Use arrow keys to move, press SPACE near a project to view details', { 
         fontSize: '16px', 
         color: '#ffffff',
         backgroundColor: '#000000',
