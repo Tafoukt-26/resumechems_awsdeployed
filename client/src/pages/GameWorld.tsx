@@ -10,14 +10,14 @@ const GameContainer = styled.div`
   justify-content: center;
   min-height: 80vh;
   padding: 40px 20px;
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
 `;
 
 const GameTitle = styled.h1`
-  font-size: 2.8rem;
+  font-size: 2.5rem;
   margin-bottom: 20px;
-  color: var(--color-primary);
+  color: #50fa7b;
   font-weight: 600;
   letter-spacing: 1px;
   text-align: center;
@@ -27,8 +27,7 @@ const GameDescription = styled.p`
   max-width: 800px;
   text-align: center;
   margin-bottom: 30px;
-  color: var(--color-text);
-  font-family: 'Georgia', serif;
+  color: #f8f8f2;
   font-size: 1.2rem;
 `;
 
@@ -63,17 +62,17 @@ const GameInstructionsPanel = styled.div`
 `;
 
 const GameCanvasContainer = styled.div`
-  border: 4px solid var(--color-primary);
+  border: 4px solid #50fa7b;
   border-radius: 10px;
   overflow: hidden;
   margin-left: 20px;
-  box-shadow: var(--shadow-medium);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   order: 2;
   transition: transform 0.3s, box-shadow 0.3s;
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
   }
   
   @media (max-width: 1100px) {
@@ -91,19 +90,18 @@ const ControlsContainer = styled.div`
 `;
 
 const ControlBox = styled.div`
-  background-color: var(--color-secondary);
+  background-color: #282a36;
   padding: 16px;
   border-radius: 8px;
-  box-shadow: var(--shadow-soft);
-  border-left: 3px solid var(--color-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  border-left: 3px solid #50fa7b;
 `;
 
 const ControlTitle = styled.h3`
-  color: var(--color-primary);
+  color: #ff79c6;
   font-weight: bold;
   margin-bottom: 15px;
   text-align: center;
-  font-family: 'Trebuchet MS', sans-serif;
 `;
 
 const ControlsGrid = styled.div`
@@ -114,17 +112,17 @@ const ControlsGrid = styled.div`
 `;
 
 const ControlButton = styled.div`
-  background-color: var(--color-accent);
+  background-color: #44475a;
   padding: 8px;
   border-radius: 4px;
-  color: var(--color-primary);
+  color: #f8f8f2;
   font-weight: bold;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s;
   
   &:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-medium);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
   }
 `;
 
@@ -138,39 +136,37 @@ const FeaturesContainer = styled.div`
 `;
 
 const FeatureBox = styled.div`
-  background-color: var(--color-accent);
+  background-color: #282a36;
   padding: 16px;
   border-radius: 8px;
   text-align: center;
-  box-shadow: var(--shadow-soft);
-  border-top: 2px solid var(--color-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  border-top: 2px solid #50fa7b;
   transition: transform 0.3s, box-shadow 0.3s;
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   }
 `;
 
 const FeatureIcon = styled.div`
-  color: var(--color-primary);
+  color: #50fa7b;
   font-size: 1.3rem;
   margin-bottom: 10px;
 `;
 
 const FeatureTitle = styled.h3`
-  color: var(--color-primary);
+  color: #ff79c6;
   font-weight: bold;
   margin-bottom: 6px;
   font-size: 1.1rem;
-  font-family: 'Trebuchet MS', sans-serif;
 `;
 
 const FeatureDescription = styled.p`
   font-size: 0.9rem;
-  color: var(--color-text);
+  color: #f8f8f2;
   line-height: 1.5;
-  font-family: 'Georgia', serif;
 `;
 
 const GameWorld = () => {
@@ -441,8 +437,7 @@ const GameWorld = () => {
     <GameContainer>
       <GameTitle>My Projects Adventure</GameTitle>
       <GameDescription>
-        Navigate through this retro-style world to discover my projects!
-        Use arrow keys to move and jump, and press SPACE to interact with project gems.
+        Discover my personal projects with my retro game
       </GameDescription>
       
       <GameLayout>
