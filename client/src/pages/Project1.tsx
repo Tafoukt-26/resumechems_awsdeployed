@@ -655,7 +655,7 @@ def main():
         
         <DiscordImageWrapper>
           <DiscordImage 
-            src="/images/discord_community.png" 
+            src="/images/discord_bot_demo.png" 
             alt="Discord community preview showing bot features"
             style={{ maxWidth: '100%', height: 'auto' }}
             onError={(e) => {

@@ -9,22 +9,27 @@ const GameContainer = styled.div`
   align-items: center;
   justify-content: center;
   min-height: 80vh;
-  padding: 20px;
-  background: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg-medium));
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 `;
 
 const GameTitle = styled.h1`
-  font-size: 2rem;
-  color: var(--color-purple-dark);
+  font-size: 2.8rem;
   margin-bottom: 20px;
+  color: var(--color-primary);
+  font-weight: 600;
+  letter-spacing: 1px;
   text-align: center;
 `;
 
 const GameDescription = styled.p`
   max-width: 800px;
   text-align: center;
-  margin-bottom: 20px;
-  color: var(--color-purple-dark);
+  margin-bottom: 30px;
+  color: var(--color-text);
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
 `;
 
 const GameLayout = styled.div`
@@ -58,12 +63,18 @@ const GameInstructionsPanel = styled.div`
 `;
 
 const GameCanvasContainer = styled.div`
-  border: 4px solid var(--color-purple-dark);
-  border-radius: 8px;
+  border: 4px solid var(--color-primary);
+  border-radius: 10px;
   overflow: hidden;
   margin-left: 20px;
   box-shadow: var(--shadow-medium);
   order: 2;
+  transition: transform 0.3s, box-shadow 0.3s;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+  }
   
   @media (max-width: 1100px) {
     margin-left: 0;
@@ -80,18 +91,19 @@ const ControlsContainer = styled.div`
 `;
 
 const ControlBox = styled.div`
-  background-color: var(--color-bg-light);
+  background-color: var(--color-secondary);
   padding: 16px;
   border-radius: 8px;
   box-shadow: var(--shadow-soft);
-  border-left: 3px solid var(--color-purple-dark);
+  border-left: 3px solid var(--color-primary);
 `;
 
 const ControlTitle = styled.h3`
-  color: var(--color-purple-dark);
+  color: var(--color-primary);
   font-weight: bold;
   margin-bottom: 15px;
   text-align: center;
+  font-family: 'Trebuchet MS', sans-serif;
 `;
 
 const ControlsGrid = styled.div`
@@ -102,12 +114,18 @@ const ControlsGrid = styled.div`
 `;
 
 const ControlButton = styled.div`
-  background-color: var(--color-bg-medium);
+  background-color: var(--color-accent);
   padding: 8px;
   border-radius: 4px;
-  color: var(--color-purple-dark);
+  color: var(--color-primary);
   font-weight: bold;
   box-shadow: var(--shadow-soft);
+  transition: transform 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
 `;
 
 const FeaturesContainer = styled.div`
@@ -120,37 +138,39 @@ const FeaturesContainer = styled.div`
 `;
 
 const FeatureBox = styled.div`
-  background-color: var(--color-bg-light);
-  padding: 12px;
-  border-radius: 6px;
+  background-color: var(--color-accent);
+  padding: 16px;
+  border-radius: 8px;
   text-align: center;
   box-shadow: var(--shadow-soft);
-  border-top: 2px solid var(--color-purple-dark);
-  transition: transform 0.3s ease;
+  border-top: 2px solid var(--color-primary);
+  transition: transform 0.3s, box-shadow 0.3s;
   
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
     box-shadow: var(--shadow-medium);
   }
 `;
 
 const FeatureIcon = styled.div`
-  color: var(--color-purple-dark);
-  font-size: 1.2rem;
-  margin-bottom: 8px;
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
 `;
 
 const FeatureTitle = styled.h3`
-  color: var(--color-purple-dark);
+  color: var(--color-primary);
   font-weight: bold;
-  margin-bottom: 4px;
-  font-size: 0.95rem;
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  font-family: 'Trebuchet MS', sans-serif;
 `;
 
 const FeatureDescription = styled.p`
-  font-size: 0.8rem;
-  color: var(--color-purple-dark);
-  line-height: 1.3;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.5;
+  font-family: 'Georgia', serif;
 `;
 
 const GameWorld = () => {

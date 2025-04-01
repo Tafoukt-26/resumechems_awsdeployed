@@ -4,12 +4,10 @@ import { Link } from 'react-router-dom';
 import profilePicture from '../assets/images/profile_picture.png';
 
 const AboutContainer = styled.div`
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 40px 20px;
-  background-color: var(--color-purple-light);
-  color: var(--color-purple-dark);
-  border-radius: 10px;
+  color: var(--color-text);
 `;
 
 const ProfileSection = styled.div`
@@ -75,13 +73,11 @@ const PageTitle = styled.h1`
 `;
 
 const ProfileDesc = styled.p`
-  color: var(--color-purple-dark);
-  font-size: 1.1rem;
+  color: var(--color-text);
+  font-size: 1.2rem;
   line-height: 1.6;
   margin-bottom: 20px;
   font-family: 'Georgia', serif;
-  font-style: italic;
-  text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.1);
   letter-spacing: 0.3px;
 `;
 
@@ -111,19 +107,15 @@ const ContactItem = styled.div`
 `;
 
 const SectionTitle = styled.h2`
-  font-size: 1.8rem;
-  color: black;
+  font-size: 2.2rem;
+  color: var(--color-primary);
   margin: 40px 0 20px;
   position: relative;
   padding-bottom: 10px;
   display: inline-block;
+  font-weight: 600;
+  letter-spacing: 1px;
   font-family: 'Trebuchet MS', sans-serif;
-  
-  &::before {
-    content: '⊹';
-    margin-right: 8px;
-    color: var(--color-peach);
-  }
   
   &::after {
     content: '';
@@ -131,7 +123,7 @@ const SectionTitle = styled.h2`
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 3px;
+    height: 2px;
     background: linear-gradient(to right, var(--color-primary), transparent);
   }
 `;
@@ -170,11 +162,11 @@ const SkillItem = styled.li`
   margin-bottom: 10px;
   display: flex;
   align-items: center;
-  color: var(--color-purple-dark);
+  color: var(--color-text);
   
   &::before {
     content: '▹';
-    color: var(--color-secondary);
+    color: var(--color-primary);
     margin-right: 10px;
   }
 `;
@@ -226,8 +218,9 @@ const LanguageFill = styled.div<{ percent: number }>`
 
 const LevelLabel = styled.p`
   font-size: 0.9rem;
-  color: var(--color-purple-dark);
+  color: var(--color-text);
   margin-top: 5px;
+  font-family: 'Georgia', serif;
 `;
 
 const HobbySection = styled.div`
@@ -358,16 +351,16 @@ const AboutMe: React.FC = () => {
       
       <SectionTitle>Education</SectionTitle>
       <div style={{ 
-        backgroundColor: 'var(--color-accent)', 
+        backgroundColor: 'var(--color-secondary)', 
         padding: '20px',
         borderRadius: '8px',
         boxShadow: 'var(--shadow-soft)'
       }}>
-        <h3 style={{ color: 'var(--color-primary)' }}>Bachelor of Computer Science</h3>
-        <p style={{ marginBottom: '15px', color: 'var(--color-purple-dark)' }}>University of Montreal | Expected May 2024</p>
+        <h3 style={{ color: 'var(--color-primary)', fontFamily: 'Trebuchet MS, sans-serif' }}>Bachelor of Computer Science</h3>
+        <p style={{ marginBottom: '15px', color: 'var(--color-text)', fontFamily: 'Georgia, serif' }}>University of Montreal | Expected May 2024</p>
         
-        <h3 style={{ marginTop: '20px', color: 'var(--color-primary)' }}>Baccalaureate: Math-Computer Science</h3>
-        <p style={{ color: 'var(--color-purple-dark)' }}>CNED, France | Obtained June 2021</p>
+        <h3 style={{ marginTop: '20px', color: 'var(--color-primary)', fontFamily: 'Trebuchet MS, sans-serif' }}>Baccalaureate: Math-Computer Science</h3>
+        <p style={{ color: 'var(--color-text)', fontFamily: 'Georgia, serif' }}>CNED, France | Obtained June 2021</p>
       </div>
       
       <SectionTitle>Technical Skills</SectionTitle>
