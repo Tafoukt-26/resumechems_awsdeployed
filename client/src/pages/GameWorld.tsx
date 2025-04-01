@@ -33,32 +33,24 @@ const GameDescription = styled.p`
 
 const GameLayout = styled.div`
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 30px;
+  gap: 40px;
   width: 100%;
-  max-width: 1300px;
+  max-width: 1400px;
   margin: 0 auto;
-  
-  @media (max-width: 1300px) {
-    flex-direction: column;
-    align-items: center;
-  }
 `;
 
 const GameInstructionsPanel = styled.div`
-  flex: 0 0 300px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  width: 100%;
+  max-width: 900px;
   
-  @media (max-width: 1300px) {
-    flex: 1;
-    width: 100%;
-    max-width: 900px;
-    margin-top: 30px;
-    order: 2;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
   }
 `;
 
@@ -66,9 +58,10 @@ const GameCanvasContainer = styled.div`
   border: 4px solid #50fa7b;
   border-radius: 10px;
   overflow: hidden;
-  margin-left: 20px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-  order: 2;
+  width: 100%;
+  max-width: 900px;
+  height: 650px;
   transition: transform 0.3s, box-shadow 0.3s;
   
   &:hover {
@@ -76,10 +69,10 @@ const GameCanvasContainer = styled.div`
     box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
   }
   
-  @media (max-width: 1300px) {
-    margin-left: 0;
-    margin-bottom: 30px;
-    order: 1;
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 `;
 
@@ -187,6 +180,10 @@ const GameWorld = () => {
       width: 900,
       height: 650,
       parent: 'game-container',
+      scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.CENTER_BOTH
+      },
       physics: {
         default: 'arcade',
         arcade: {
@@ -443,48 +440,34 @@ const GameWorld = () => {
       </GameDescription>
       
       <GameLayout>
+        <GameCanvasContainer ref={gameContainerRef} id="game-container" />
+        
         <GameInstructionsPanel>
-          <ControlsContainer>
-            <ControlBox>
-              <ControlTitle>Movement Controls</ControlTitle>
-              <ControlsGrid>
-                <div></div>
-                <ControlButton>↑</ControlButton>
-                <div></div>
-                <ControlButton>←</ControlButton>
-                <ControlButton>↓</ControlButton>
-                <ControlButton>→</ControlButton>
-              </ControlsGrid>
-            </ControlBox>
-            
-            <ControlBox>
-              <ControlTitle>Action Controls</ControlTitle>
-              <ControlsGrid>
-                <ControlButton>SPACE</ControlButton>
-              </ControlsGrid>
-            </ControlBox>
-          </ControlsContainer>
+          <ControlBox>
+            <ControlTitle>Movement Controls</ControlTitle>
+            <ControlsGrid>
+              <div></div>
+              <ControlButton>↑</ControlButton>
+              <div></div>
+              <ControlButton>←</ControlButton>
+              <ControlButton>↓</ControlButton>
+              <ControlButton>→</ControlButton>
+            </ControlsGrid>
+          </ControlBox>
+          
+          <ControlBox>
+            <ControlTitle>Action Controls</ControlTitle>
+            <ControlsGrid>
+              <ControlButton>SPACE</ControlButton>
+            </ControlsGrid>
+          </ControlBox>
           
           <FeatureBox>
             <FeatureIcon><i className="fas fa-gamepad"></i></FeatureIcon>
             <FeatureTitle>Platform Gameplay</FeatureTitle>
             <FeatureDescription>Jump between platforms to reach each project marker in this 2D game world.</FeatureDescription>
           </FeatureBox>
-          
-          <FeatureBox>
-            <FeatureIcon><i className="fas fa-bolt"></i></FeatureIcon>
-            <FeatureTitle>Interactive Elements</FeatureTitle>
-            <FeatureDescription>Interact with glowing project gems to view project details and information.</FeatureDescription>
-          </FeatureBox>
-          
-          <FeatureBox>
-            <FeatureIcon><i className="fas fa-magic"></i></FeatureIcon>
-            <FeatureTitle>Visual Effects</FeatureTitle>
-            <FeatureDescription>Enjoy parallax scrolling, particle effects, and smooth animations throughout.</FeatureDescription>
-          </FeatureBox>
         </GameInstructionsPanel>
-        
-        <GameCanvasContainer ref={gameContainerRef} id="game-container" />
       </GameLayout>
     </GameContainer>
   );
