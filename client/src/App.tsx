@@ -13,13 +13,31 @@ const AppContainer = styled.div`
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #121212;
-  color: #f8f8f2;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.05) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(155, 89, 182, 0.03) 0%, transparent 20%);
+    pointer-events: none;
+    z-index: -1;
+  }
 `;
 
 const Content = styled.main`
   flex: 1;
-  padding: 20px;
+  padding: 30px 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
 `;
 
 function App() {
