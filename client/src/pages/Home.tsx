@@ -1,12 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-import { Document, Page, pdfjs } from 'react-pdf';
 import cvThumbnail from '../assets/images/cv_thumbnail.png';
 import cvFile from '../assets/files/cv_chems_en.pdf';
-
-// Initialize PDF.js worker
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
 const HomeContainer = styled.div`
   max-width: 1200px;
@@ -465,29 +461,12 @@ const PDFContainer = styled.div`
   position: relative;
 `;
 
-const PDFDocumentContainer = styled.div`
+const PDFFrame = styled.iframe`
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-grow: 1;
-  overflow: auto;
-  
-  .react-pdf__Document {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .react-pdf__Page {
-    margin-bottom: 10px;
-    box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
-  }
-  
-  .react-pdf__Page__canvas {
-    max-width: 100%;
-    height: auto !important;
-  }
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
 `;
 
 const PDFLoader = styled.div`
@@ -506,44 +485,7 @@ const PDFLoader = styled.div`
   }
 `;
 
-const PaginationControls = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: 15px;
-  margin-bottom: 15px;
-  gap: 10px;
-`;
 
-const PageButton = styled.button`
-  background-color: white;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  padding: 5px 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-  
-  &:hover {
-    background-color: var(--color-primary-light);
-    color: var(--color-primary-dark);
-  }
-  
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    
-    &:hover {
-      background-color: white;
-      color: inherit;
-    }
-  }
-`;
-
-const PageCounter = styled.span`
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  font-size: 14px;
-`;
 
 const ToggleViewButton = styled.button`
   position: absolute;
@@ -576,35 +518,15 @@ const ToggleViewButton = styled.button`
 
 const Home = () => {
   const [showCVModal, setShowCVModal] = useState(false);
-  const [numPages, setNumPages] = useState<number | null>(null);
-  const [pageNumber, setPageNumber] = useState(1);
   const [isPdfLoading, setIsPdfLoading] = useState(true);
   const [viewMode, setViewMode] = useState<'pdf' | 'text'>('pdf');
 
   // Reset states when modal opens
   useEffect(() => {
     if (showCVModal) {
-      setPageNumber(1);
       setIsPdfLoading(true);
     }
   }, [showCVModal]);
-
-  function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
-    setNumPages(numPages);
-    setIsPdfLoading(false);
-  }
-
-  function changePage(offset: number) {
-    setPageNumber(prevPageNumber => prevPageNumber + offset);
-  }
-
-  function previousPage() {
-    changePage(-1);
-  }
-
-  function nextPage() {
-    changePage(1);
-  }
 
   function toggleViewMode() {
     setViewMode(prevMode => prevMode === 'pdf' ? 'text' : 'pdf');
@@ -702,59 +624,16 @@ const Home = () => {
             
             {viewMode === 'pdf' ? (
               <PDFContainer>
-                <PDFDocumentContainer>
-                  {isPdfLoading && (
-                    <PDFLoader>
-                      <i className="fas fa-spinner fa-spin"></i>
-                      <p>Loading PDF...</p>
-                    </PDFLoader>
-                  )}
-                  
-                  <Document
-                    file={cvFile}
-                    onLoadSuccess={onDocumentLoadSuccess}
-                    loading={
-                      <PDFLoader>
-                        <i className="fas fa-spinner fa-spin"></i>
-                        <p>Loading PDF...</p>
-                      </PDFLoader>
-                    }
-                    error={
-                      <PDFLoader>
-                        <i className="fas fa-exclamation-triangle"></i>
-                        <p>Error loading PDF. Please try again later.</p>
-                      </PDFLoader>
-                    }
-                  >
-                    <Page
-                      pageNumber={pageNumber}
-                      renderTextLayer={false}
-                      renderAnnotationLayer={false}
-                      scale={1.2}
-                    />
-                  </Document>
-                </PDFDocumentContainer>
-                
-                {!isPdfLoading && numPages && numPages > 1 && (
-                  <PaginationControls>
-                    <PageButton 
-                      onClick={previousPage} 
-                      disabled={pageNumber <= 1}
-                    >
-                      <i className="fas fa-chevron-left"></i> Previous
-                    </PageButton>
-                    
-                    <PageCounter>
-                      Page {pageNumber} of {numPages}
-                    </PageCounter>
-                    
-                    <PageButton 
-                      onClick={nextPage} 
-                      disabled={pageNumber >= numPages}
-                    >
-                      Next <i className="fas fa-chevron-right"></i>
-                    </PageButton>
-                  </PaginationControls>
+                <PDFFrame 
+                  src={cvFile}
+                  title="CV PDF Viewer"
+                  onLoad={() => setIsPdfLoading(false)}
+                />
+                {isPdfLoading && (
+                  <PDFLoader>
+                    <i className="fas fa-spinner fa-spin"></i>
+                    <p>Loading PDF...</p>
+                  </PDFLoader>
                 )}
                 
                 <DownloadButton href={cvFile} download="Chems_Ennajari_CV.pdf">
