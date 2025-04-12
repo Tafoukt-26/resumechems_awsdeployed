@@ -694,101 +694,174 @@ const Home = () => {
             <CloseButton onClick={() => setShowCVModal(false)}>
               <i className="fas fa-times"></i>
             </CloseButton>
-            <CVContainer>
-              <CVHeader>
-                <CVName>CHEMS-EDDOHA ENNAJARI</CVName>
-                <CVContact>
-                  <p>https://resume-chems.replit.app/</p>
-                  <p>514-699-6205 | chems.ennajari@gmail.com</p>
-                  <p>linkedin.com/in/chems-eddoha-ennajari</p>
-                </CVContact>
-              </CVHeader>
-              
-              <CVSection>
-                <CVSectionTitle>Education</CVSectionTitle>
-                <CVList>
-                  <li>Bachelor's in Computer Science, University of Montreal, Montreal (Expected May 2025)</li>
-                  <li>High School Diploma: Math-Computer Science, CNED, France (Obtained June 2021)</li>
-                </CVList>
-              </CVSection>
-              
-              <CVSection>
-                <CVSectionTitle>Professional Experience</CVSectionTitle>
-                <CVItem>
-                  <CVItemTitle>
-                    <span>Computer Science Research Internship</span>
-                    <span>University of Montreal, Montreal</span>
-                  </CVItemTitle>
-                  <CVItemSubtitle>June 2023 - July 2023</CVItemSubtitle>
-                  <CVList>
-                    <li>Assisted researchers by finding and summarizing articles.</li>
-                    <li>Provided valuable ideas and improved my research skills.</li>
-                  </CVList>
-                </CVItem>
+            
+            <ToggleViewButton onClick={toggleViewMode}>
+              <i className={`fas fa-${viewMode === 'pdf' ? 'file-alt' : 'file-pdf'}`}></i>
+              {viewMode === 'pdf' ? 'Text View' : 'PDF View'}
+            </ToggleViewButton>
+            
+            {viewMode === 'pdf' ? (
+              <PDFContainer>
+                <PDFDocumentContainer>
+                  {isPdfLoading && (
+                    <PDFLoader>
+                      <i className="fas fa-spinner fa-spin"></i>
+                      <p>Loading PDF...</p>
+                    </PDFLoader>
+                  )}
+                  
+                  <Document
+                    file={cvFile}
+                    onLoadSuccess={onDocumentLoadSuccess}
+                    loading={
+                      <PDFLoader>
+                        <i className="fas fa-spinner fa-spin"></i>
+                        <p>Loading PDF...</p>
+                      </PDFLoader>
+                    }
+                    error={
+                      <PDFLoader>
+                        <i className="fas fa-exclamation-triangle"></i>
+                        <p>Error loading PDF. Please try again later.</p>
+                      </PDFLoader>
+                    }
+                  >
+                    <Page
+                      pageNumber={pageNumber}
+                      renderTextLayer={false}
+                      renderAnnotationLayer={false}
+                      scale={1.2}
+                    />
+                  </Document>
+                </PDFDocumentContainer>
                 
-                <CVItem>
-                  <CVItemTitle>
-                    <span>Technical Support</span>
-                    <span>University of Montreal, Montreal</span>
-                  </CVItemTitle>
-                  <CVItemSubtitle>January 2022 - December 2022</CVItemSubtitle>
-                  <CVList>
-                    <li>Handled network connection issues by performing necessary checks.</li>
-                    <li>Configured and set up new equipment by conducting functionality tests.</li>
-                  </CVList>
-                </CVItem>
-              </CVSection>
-              
-              <CVSection>
-                <CVSectionTitle>Technical Skills</CVSectionTitle>
-                <CVList>
-                  <li>Programming Languages: Python, C, Java, JavaScript, HTML/CSS, SQL/NoSQL, R, Haskell</li>
-                  <li>Technologies and Tools: Visual Studio, Linux, SQL, GIT, Office 365 Suite</li>
-                  <li>Other Skills: Algorithms, Data Manipulation, Model Fine-Tuning and Deployment, Open Source LLM Models, RAG</li>
-                </CVList>
-              </CVSection>
-              
-              <CVSection>
-                <CVSectionTitle>Personal Projects</CVSectionTitle>
-                <CVItem>
-                  <CVItemTitle>
-                    <span>Discord Bot Using LLM API</span>
-                    <span>Winter 2023</span>
-                  </CVItemTitle>
-                  <CVList>
-                    <li>Developed a Discord bot using GPT-3.5/GPT-4 API.</li>
-                    <li>Fine-tuned and deployed the model; processing images, PDFs, audio, Excel files, and all UTF-8 files.</li>
-                    <li>Implemented commands: !t2i (image generation), !wa (WolframAlpha API for better mathematical reasoning), !mp (Mathpix API for better recognition of chemical structures and mathematical equations with OCR).</li>
-                    <li>Gained 2M views, featured on Reddit with thousands of student requests to use the bot.</li>
-                    <li>Integrated Google OCR API.</li>
-                  </CVList>
-                </CVItem>
+                {!isPdfLoading && numPages && numPages > 1 && (
+                  <PaginationControls>
+                    <PageButton 
+                      onClick={previousPage} 
+                      disabled={pageNumber <= 1}
+                    >
+                      <i className="fas fa-chevron-left"></i> Previous
+                    </PageButton>
+                    
+                    <PageCounter>
+                      Page {pageNumber} of {numPages}
+                    </PageCounter>
+                    
+                    <PageButton 
+                      onClick={nextPage} 
+                      disabled={pageNumber >= numPages}
+                    >
+                      Next <i className="fas fa-chevron-right"></i>
+                    </PageButton>
+                  </PaginationControls>
+                )}
                 
-                <CVItem>
-                  <CVItemTitle>
-                    <span>Zone AI – Social Media Project for Students</span>
-                    <span>Summer 2023 - present</span>
-                  </CVItemTitle>
+                <DownloadButton href={cvFile} download="Chems_Ennajari_CV.pdf">
+                  <i className="fas fa-download"></i> Download CV
+                </DownloadButton>
+              </PDFContainer>
+            ) : (
+              <CVContainer>
+                <CVHeader>
+                  <CVName>CHEMS-EDDOHA ENNAJARI</CVName>
+                  <CVContact>
+                    <p>https://resume-chems.replit.app/</p>
+                    <p>514-699-6205 | chems.ennajari@gmail.com</p>
+                    <p>linkedin.com/in/chems-eddoha-ennajari</p>
+                  </CVContact>
+                </CVHeader>
+                
+                <CVSection>
+                  <CVSectionTitle>Education</CVSectionTitle>
                   <CVList>
-                    <li>Launched a social media platform focused on students.</li>
-                    <li>Integrated AI tools for study assistance and deployment.</li>
-                    <li>Used Next.js, Node.js, React, JavaScript, Python, Tailwind, Firestore.</li>
-                    <li>Features: video/audio calls, note-taking, calendar, file manager, text communication.</li>
-                    <li>Integrated with Moodle API for course assistance.</li>
+                    <li>Bachelor's in Computer Science, University of Montreal, Montreal (Expected May 2025)</li>
+                    <li>High School Diploma: Math-Computer Science, CNED, France (Obtained June 2021)</li>
                   </CVList>
-                </CVItem>
-              </CVSection>
-              
-              <CVSection>
-                <CVSectionTitle>Languages</CVSectionTitle>
-                <CVList>
-                  <li>French: Proficient (C2)</li>
-                  <li>English: Proficient (C2)</li>
-                  <li>Arabic: Proficient (C2)</li>
-                  <li>Korean: Beginner (A1)</li>
-                </CVList>
-              </CVSection>
-            </CVContainer>
+                </CVSection>
+                
+                <CVSection>
+                  <CVSectionTitle>Professional Experience</CVSectionTitle>
+                  <CVItem>
+                    <CVItemTitle>
+                      <span>Computer Science Research Internship</span>
+                      <span>University of Montreal, Montreal</span>
+                    </CVItemTitle>
+                    <CVItemSubtitle>June 2023 - July 2023</CVItemSubtitle>
+                    <CVList>
+                      <li>Assisted researchers by finding and summarizing articles.</li>
+                      <li>Provided valuable ideas and improved my research skills.</li>
+                    </CVList>
+                  </CVItem>
+                  
+                  <CVItem>
+                    <CVItemTitle>
+                      <span>Technical Support</span>
+                      <span>University of Montreal, Montreal</span>
+                    </CVItemTitle>
+                    <CVItemSubtitle>January 2022 - December 2022</CVItemSubtitle>
+                    <CVList>
+                      <li>Handled network connection issues by performing necessary checks.</li>
+                      <li>Configured and set up new equipment by conducting functionality tests.</li>
+                    </CVList>
+                  </CVItem>
+                </CVSection>
+                
+                <CVSection>
+                  <CVSectionTitle>Technical Skills</CVSectionTitle>
+                  <CVList>
+                    <li>Programming Languages: Python, C, Java, JavaScript, HTML/CSS, SQL/NoSQL, R, Haskell</li>
+                    <li>Technologies and Tools: Visual Studio, Linux, SQL, GIT, Office 365 Suite</li>
+                    <li>Other Skills: Algorithms, Data Manipulation, Model Fine-Tuning and Deployment, Open Source LLM Models, RAG</li>
+                  </CVList>
+                </CVSection>
+                
+                <CVSection>
+                  <CVSectionTitle>Personal Projects</CVSectionTitle>
+                  <CVItem>
+                    <CVItemTitle>
+                      <span>Discord Bot Using LLM API</span>
+                      <span>Winter 2023</span>
+                    </CVItemTitle>
+                    <CVList>
+                      <li>Developed a Discord bot using GPT-3.5/GPT-4 API.</li>
+                      <li>Fine-tuned and deployed the model; processing images, PDFs, audio, Excel files, and all UTF-8 files.</li>
+                      <li>Implemented commands: !t2i (image generation), !wa (WolframAlpha API for better mathematical reasoning), !mp (Mathpix API for better recognition of chemical structures and mathematical equations with OCR).</li>
+                      <li>Gained 2M views, featured on Reddit with thousands of student requests to use the bot.</li>
+                      <li>Integrated Google OCR API.</li>
+                    </CVList>
+                  </CVItem>
+                  
+                  <CVItem>
+                    <CVItemTitle>
+                      <span>Zone AI – Social Media Project for Students</span>
+                      <span>Summer 2023 - present</span>
+                    </CVItemTitle>
+                    <CVList>
+                      <li>Launched a social media platform focused on students.</li>
+                      <li>Integrated AI tools for study assistance and deployment.</li>
+                      <li>Used Next.js, Node.js, React, JavaScript, Python, Tailwind, Firestore.</li>
+                      <li>Features: video/audio calls, note-taking, calendar, file manager, text communication.</li>
+                      <li>Integrated with Moodle API for course assistance.</li>
+                    </CVList>
+                  </CVItem>
+                </CVSection>
+                
+                <CVSection>
+                  <CVSectionTitle>Languages</CVSectionTitle>
+                  <CVList>
+                    <li>French: Proficient (C2)</li>
+                    <li>English: Proficient (C2)</li>
+                    <li>Arabic: Proficient (C2)</li>
+                    <li>Korean: Beginner (A1)</li>
+                  </CVList>
+                </CVSection>
+                
+                <DownloadButton href={cvFile} download="Chems_Ennajari_CV.pdf">
+                  <i className="fas fa-download"></i> Download CV
+                </DownloadButton>
+              </CVContainer>
+            )}
           </ModalContent>
         </ModalBackdrop>
       )}
