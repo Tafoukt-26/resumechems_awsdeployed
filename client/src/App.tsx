@@ -13,13 +13,20 @@ const AppContainer = styled.div`
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #121212;
-  color: #f8f8f2;
+  background-color: var(--color-background);
+  color: var(--color-text);
 `;
 
 const Content = styled.main`
   flex: 1;
-  padding: 20px;
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  
+  @media (min-width: 768px) {
+    padding: 40px 30px;
+  }
 `;
 
 function App() {

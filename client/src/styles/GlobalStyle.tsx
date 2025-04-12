@@ -2,23 +2,41 @@ import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    --color-primary: #8D77AB;
-    --color-primary-light: #A58FC0;
-    --color-secondary: #BAD8B6;
-    --color-accent: #E1EACD;
-    --color-background: #F9F6E6;
-    --color-text: #333333;
-    --color-text-light: #666666;
-    --color-heading: #8D77AB;
-    --color-link: #8D77AB;
-    --color-button: #8D77AB;
-    --color-button-hover: #A58FC0;
-    --color-purple-dark: #4D55CC;  /* Adding the new color */
-    --color-bg-light: #D4EBF8;     /* Light background */
-    --color-bg-medium: #C4E1F6;    /* Medium background */
-    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.05);
-    --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.1);
+    /* Pastel Purple Color Palette */
+    --color-primary: #C8B6E2;      /* Pastel purple - main accent */
+    --color-primary-light: #D6C9EB; /* Lighter pastel purple */
+    --color-primary-dark: #A990D5;  /* Darker pastel purple */
+    
+    /* Clean & Simple Blog Color Scheme */
+    --color-background: #FFFFFF;    /* Clean white background */
+    --color-card: #F9F7FC;          /* Very light purple tint for cards */
+    --color-border: #E9E4F0;        /* Light purple for borders */
+    
+    /* Text Colors */
+    --color-text: #4A4A4A;          /* Dark gray for main text */
+    --color-text-light: #757575;    /* Medium gray for secondary text */
+    --color-heading: #37295A;       /* Deep purple for headings */
+    
+    /* UI Elements */
+    --color-link: #A990D5;          /* Darker pastel purple for links */
+    --color-button: #C8B6E2;        /* Pastel purple for buttons */
+    --color-button-hover: #A990D5;  /* Darker shade for button hover */
+    --color-accent: #F3EEFF;        /* Very light purple for accents */
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 6px rgba(200, 182, 226, 0.1);
+    --shadow-medium: 0 8px 15px rgba(200, 182, 226, 0.15);
+    --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03);
+    
+    /* Additional Colors */
+    --color-code-bg: #F5F5F5;       /* Light gray for code backgrounds */
+    --color-success: #A3D9B1;       /* Pastel green for success messages */
+    --color-error: #F8AFA6;         /* Pastel red for error messages */
+    --color-warning: #F9E0A2;       /* Pastel yellow for warnings */
   }
+
+  /* Using Google Fonts: Playfair Display & Nunito Sans 
+   * Note: The actual font import is in the index.html file */
 
   * {
     box-sizing: border-box;
@@ -27,40 +45,93 @@ const GlobalStyle = createGlobalStyle`
   }
 
   body {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Nunito Sans', sans-serif;
     background-color: var(--color-background);
     color: var(--color-text);
-    line-height: 1.5;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-size: 17px;
+    letter-spacing: 0.01em;
   }
 
   h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
     color: var(--color-heading);
-    margin-bottom: 0.5rem;
-    line-height: 1.2;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    font-size: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    margin-top: 1.8rem;
+    margin-bottom: 1rem;
   }
 
   p {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
   }
 
   a {
     color: var(--color-link);
     text-decoration: none;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid transparent;
   }
 
   a:hover {
-    text-decoration: underline;
+    border-bottom: 1px solid var(--color-link);
+    text-decoration: none;
   }
 
   img {
     max-width: 100%;
     height: auto;
+    border-radius: 8px;
+    display: block;
+  }
+  
+  figure {
+    margin: 2rem 0;
+  }
+  
+  figcaption {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    text-align: center;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    color: var(--color-text-light);
   }
 
   code {
     font-family: 'Courier New', monospace;
+    background-color: var(--color-code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
   }
 
   button {
