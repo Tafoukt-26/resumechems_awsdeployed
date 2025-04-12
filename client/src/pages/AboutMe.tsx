@@ -351,25 +351,13 @@ const AboutMe: React.FC = () => {
       </ProfileSection>
       
       <SectionTitle>Education</SectionTitle>
-      <SkillGrid>
-        <SkillCategory>
-          <CategoryTitle>Bachelor of Computer Science</CategoryTitle>
-          <SkillList>
-            <SkillItem>University of Montreal</SkillItem>
-            <SkillItem>Expected May 2024</SkillItem>
-            <SkillItem>Focus on AI and Software Engineering</SkillItem>
-          </SkillList>
-        </SkillCategory>
+      <SkillCategory>
+        <CategoryTitle>Bachelor of Computer Science</CategoryTitle>
+        <p style={{ color: 'var(--color-text)', marginBottom: '20px' }}>University of Montreal | Expected May 2024</p>
         
-        <SkillCategory>
-          <CategoryTitle>Baccalaureate: Math-Computer Science</CategoryTitle>
-          <SkillList>
-            <SkillItem>CNED, France</SkillItem>
-            <SkillItem>Obtained June 2021</SkillItem>
-            <SkillItem>Advanced mathematics and computer theory</SkillItem>
-          </SkillList>
-        </SkillCategory>
-      </SkillGrid>
+        <CategoryTitle>Baccalaureate: Math-Computer Science</CategoryTitle>
+        <p style={{ color: 'var(--color-text)' }}>CNED, France | Obtained June 2021</p>
+      </SkillCategory>
       
       <SectionTitle>Technical Skills</SectionTitle>
       <SkillGrid>
