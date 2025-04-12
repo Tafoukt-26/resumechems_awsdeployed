@@ -2,25 +2,37 @@ import React from 'react';
 import styled from 'styled-components';
 
 const ProjectContainer = styled.div`
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 20px;
+  font-family: 'Nunito Sans', sans-serif;
+  
+  @media (min-width: 768px) {
+    padding: 40px 30px;
+  }
 `;
 
 const ProjectHeader = styled.div`
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 60px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
 `;
 
 const ProjectTitle = styled.h1`
   font-size: 2.5rem;
-  color: #50fa7b;
-  margin-bottom: 10px;
+  color: var(--color-heading);
+  margin-bottom: 16px;
+  font-family: 'Playfair Display', serif;
 `;
 
 const ProjectSubtitle = styled.p`
   font-size: 1.2rem;
-  color: #bd93f9;
+  color: var(--color-text-light);
+  font-family: 'Nunito Sans', sans-serif;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
 `;
 
 const ProjectContent = styled.div`
@@ -34,32 +46,38 @@ const ProjectContent = styled.div`
 `;
 
 const ProjectDescription = styled.div`
-  color: #f8f8f2;
-  line-height: 1.6;
+  color: var(--color-text);
+  line-height: 1.7;
+  max-width: 100%;
   
   p {
     margin-bottom: 20px;
+    font-family: 'Nunito Sans', sans-serif;
   }
 `;
 
 const ProjectFeatures = styled.div`
-  color: #f8f8f2;
+  color: var(--color-text);
+  font-family: 'Nunito Sans', sans-serif;
 `;
 
 const FeatureList = styled.ul`
   list-style-type: none;
+  margin: 20px 0;
 `;
 
 const FeatureItem = styled.li`
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   position: relative;
   padding-left: 30px;
   
   &:before {
-    content: '⭐';
+    content: '•';
     position: absolute;
     left: 0;
-    color: #ff79c6;
+    color: var(--color-primary-dark);
+    font-size: 1.5rem;
+    line-height: 1;
   }
 `;
 
@@ -69,8 +87,21 @@ const TechStack = styled.div`
 
 const TechTitle = styled.h3`
   font-size: 1.5rem;
-  color: #ff79c6;
+  color: var(--color-heading);
   margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  position: relative;
+  padding-bottom: 10px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+  }
 `;
 
 const TechTags = styled.div`
@@ -80,34 +111,58 @@ const TechTags = styled.div`
 `;
 
 const TechTag = styled.span`
-  background-color: #44475a;
-  color: #f8f8f2;
+  background-color: var(--color-accent);
+  color: var(--color-primary-dark);
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-primary-light);
+    color: var(--color-heading);
+  }
 `;
 
 
 
 const ProjectVision = styled.div`
-  background-color: #282a36;
-  border-radius: 8px;
-  padding: 24px;
-  margin-top: 40px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  background-color: var(--color-background);
+  border-radius: 12px;
+  padding: 30px;
+  margin-top: 60px;
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--color-border);
 `;
 
 const VisionTitle = styled.h3`
-  font-size: 1.3rem;
-  color: #ff79c6;
-  margin-bottom: 16px;
+  font-size: 1.5rem;
+  color: var(--color-heading);
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  position: relative;
+  padding-bottom: 10px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+  }
 `;
 
 const VisionGridContainer = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 32px;
+  gap: 24px;
+  margin-top: 40px;
   
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
@@ -115,25 +170,42 @@ const VisionGridContainer = styled.div`
 `;
 
 const VisionCard = styled.div`
-  background-color: #121212;
-  border-radius: 8px;
-  padding: 16px;
+  background-color: var(--color-accent);
+  border-radius: 12px;
+  padding: 24px;
   text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+  }
 `;
 
 const VisionIcon = styled.div`
-  font-size: 1.5rem;
-  color: #50fa7b;
-  margin-bottom: 8px;
+  font-size: 2rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 16px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 const VisionCardTitle = styled.h4`
   font-weight: bold;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  color: var(--color-heading);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
 `;
 
 const VisionCardDescription = styled.p`
-  font-size: 0.9rem;
+  font-size: 1rem;
+  color: var(--color-text);
+  line-height: 1.5;
+  font-family: 'Nunito Sans', sans-serif;
 `;
 
 const Project2 = () => {
@@ -176,7 +248,7 @@ const Project2 = () => {
         </ProjectDescription>
         
         <ProjectFeatures>
-          <h3 className="text-xl font-bold mb-4">Key Features</h3>
+          <TechTitle>Key Features</TechTitle>
           <FeatureList>
             <FeatureItem>
               <span className="font-medium">Video/Audio Calls:</span> Real-time communication capabilities for virtual study sessions and discussions.
@@ -203,13 +275,23 @@ const Project2 = () => {
       {/* Project Vision */}
       <ProjectVision>
         <VisionTitle>Project Vision</VisionTitle>
-        <p>
+        <p style={{ 
+          color: 'var(--color-text)', 
+          fontFamily: 'Nunito Sans, sans-serif',
+          lineHeight: '1.7',
+          marginBottom: '20px'
+        }}>
           Zone AI aims to revolutionize how students interact with technology for educational purposes.
           By combining social networking with AI-powered study tools, the platform addresses common challenges 
           faced by students today: isolation in online learning, difficulty organizing study materials, 
           and the need for peer collaboration.
         </p>
-        <p className="mt-4">
+        <p style={{ 
+          color: 'var(--color-text)', 
+          fontFamily: 'Nunito Sans, sans-serif',
+          lineHeight: '1.7',
+          marginBottom: '20px'
+        }}>
           The ongoing development focuses on enhancing AI capabilities to provide increasingly personalized 
           learning assistance while building a community of students who can support each other academically and socially.
         </p>
