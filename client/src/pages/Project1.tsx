@@ -2,25 +2,37 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 
 const ProjectContainer = styled.div`
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 20px;
+  font-family: 'Nunito Sans', sans-serif;
+  
+  @media (min-width: 768px) {
+    padding: 40px 30px;
+  }
 `;
 
 const ProjectHeader = styled.div`
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 60px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
 `;
 
 const ProjectTitle = styled.h1`
   font-size: 2.5rem;
-  color: #50fa7b;
-  margin-bottom: 10px;
+  color: var(--color-heading);
+  margin-bottom: 16px;
+  font-family: 'Playfair Display', serif;
 `;
 
 const ProjectSubtitle = styled.p`
   font-size: 1.2rem;
-  color: #bd93f9;
+  color: var(--color-text-light);
+  font-family: 'Nunito Sans', sans-serif;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
 `;
 
 const ProjectContent = styled.div`
@@ -34,33 +46,38 @@ const ProjectContent = styled.div`
 `;
 
 const ProjectDescription = styled.div`
-  color: #f8f8f2;
-  line-height: 1.6;
+  color: var(--color-text);
+  line-height: 1.7;
   max-width: 100%;
   
   p {
     margin-bottom: 20px;
+    font-family: 'Nunito Sans', sans-serif;
   }
 `;
 
 const ProjectFeatures = styled.div`
-  color: #f8f8f2;
+  color: var(--color-text);
+  font-family: 'Nunito Sans', sans-serif;
 `;
 
 const FeatureList = styled.ul`
   list-style-type: none;
+  margin: 20px 0;
 `;
 
 const FeatureItem = styled.li`
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   position: relative;
   padding-left: 30px;
   
   &:before {
-    content: '⭐';
+    content: '•';
     position: absolute;
     left: 0;
-    color: #ff79c6;
+    color: var(--color-primary-dark);
+    font-size: 1.5rem;
+    line-height: 1;
   }
 `;
 
@@ -70,8 +87,21 @@ const TechStack = styled.div`
 
 const TechTitle = styled.h3`
   font-size: 1.5rem;
-  color: #ff79c6;
+  color: var(--color-heading);
   margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  position: relative;
+  padding-bottom: 10px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+  }
 `;
 
 const TechTags = styled.div`
@@ -81,28 +111,42 @@ const TechTags = styled.div`
 `;
 
 const TechTag = styled.span`
-  background-color: #44475a;
-  color: #f8f8f2;
+  background-color: var(--color-accent);
+  color: var(--color-primary-dark);
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-primary-light);
+    color: var(--color-heading);
+  }
 `;
 
 const ProjectHighlight = styled.div`
-  background-color: #282a36;
-  border-radius: 8px;
-  padding: 20px;
+  background-color: var(--color-background);
+  border-radius: 12px;
+  padding: 25px;
   margin-top: 40px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
 `;
 
 const HighlightTitle = styled.h3`
   font-size: 1.3rem;
-  color: #ff79c6;
+  color: var(--color-heading);
   margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+  position: relative;
 `;
 
 const DiscordServerContainer = styled.div`
-  background-color: #36393f; /* Discord's dark theme color */
+  background-color: #ffffff;
   border-radius: 12px;
   padding: 25px;
   margin-top: 40px;
@@ -110,12 +154,12 @@ const DiscordServerContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  box-shadow: 0 8px 24px rgba(88, 101, 242, 0.25);
+  box-shadow: var(--shadow-medium);
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(88, 101, 242, 0.35);
+    box-shadow: var(--shadow-large);
   }
 `;
 
@@ -124,13 +168,13 @@ const DiscordImageWrapper = styled.div`
   margin: 20px 0;
   border-radius: 10px;
   overflow: hidden;
-  border: 2px solid #2f3136;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   
   &:hover {
     transform: scale(1.02);
-    box-shadow: 0 12px 24px rgba(88, 101, 242, 0.3);
+    box-shadow: var(--shadow-medium);
   }
 `;
 
@@ -142,24 +186,25 @@ const DiscordImage = styled.img`
 
 const DiscordImageCaption = styled.p`
   font-size: 0.9rem;
-  color: #a1a1a1;
+  color: var(--color-text-light);
   font-style: italic;
   margin-top: 5px;
   text-align: center;
   width: 100%;
+  font-family: 'Nunito Sans', sans-serif;
 `;
 
 const DiscordLink = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--color-button-text);
   font-weight: bold;
   font-size: 1.1rem;
   margin-top: 20px;
   text-decoration: none;
   padding: 12px 25px;
-  background-color: #5865F2;
+  background-color: var(--color-primary-dark);
   border-radius: 8px;
   transition: all 0.3s ease;
   width: auto;
@@ -167,14 +212,14 @@ const DiscordLink = styled.a`
   letter-spacing: 0.5px;
   
   &:hover {
-    background-color: #7289da;
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 7px 20px rgba(88, 101, 242, 0.5);
+    background-color: var(--color-primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
   }
   
   &:active {
     transform: translateY(-1px);
-    box-shadow: 0 3px 10px rgba(88, 101, 242, 0.4);
+    box-shadow: var(--shadow-soft);
   }
 `;
 
@@ -184,11 +229,13 @@ const DiscordIcon = styled.span`
 `;
 
 const ViralPostContainer = styled.div`
-  background-color: #1e1e2e;
-  border-radius: 8px;
-  padding: 20px;
+  background-color: var(--color-background);
+  border-radius: 12px;
+  padding: 25px;
   margin-top: 30px;
   border-left: 4px solid #ff4500; /* Reddit orange */
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-border);
 `;
 
 const RedditLink = styled.a`
@@ -198,9 +245,13 @@ const RedditLink = styled.a`
   font-weight: bold;
   margin-top: 15px;
   text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
   
   &:hover {
-    text-decoration: underline;
+    background-color: rgba(255, 69, 0, 0.1);
+    transform: translateY(-2px);
   }
 `;
 
@@ -217,41 +268,54 @@ const StatsContainer = styled.div`
 `;
 
 const StatItem = styled.div`
-  background-color: #44475a;
+  background-color: var(--color-accent);
   padding: 8px 15px;
   border-radius: 20px;
   font-size: 0.9rem;
   display: flex;
   align-items: center;
+  color: var(--color-text);
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
 `;
 
 const CodeShowcaseContainer = styled.div`
   margin-top: 40px;
-  background-color: #282a36;
-  border-radius: 8px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-medium);
   width: 100%;
+  border: 1px solid var(--color-border);
 `;
 
 const CodeTabsContainer = styled.div`
   display: flex;
-  background-color: #21222c;
+  background-color: #f1f3f5;
+  border-bottom: 1px solid var(--color-border);
 `;
 
 const CodeTab = styled.button<{ active: boolean }>`
   padding: 12px 20px;
-  background-color: ${props => props.active ? '#282a36' : 'transparent'};
-  color: ${props => props.active ? '#50fa7b' : '#f8f8f2'};
+  background-color: ${props => props.active ? '#ffffff' : 'transparent'};
+  color: ${props => props.active ? 'var(--color-primary-dark)' : 'var(--color-text)'};
   border: none;
   cursor: pointer;
-  font-family: 'Courier New', monospace;
+  font-family: 'Nunito Sans', sans-serif;
   font-size: 14px;
   font-weight: ${props => props.active ? 'bold' : 'normal'};
   transition: all 0.2s;
+  border-bottom: ${props => props.active ? '2px solid var(--color-primary)' : 'none'};
   
   &:hover {
-    background-color: ${props => props.active ? '#282a36' : '#313342'};
+    background-color: ${props => props.active ? '#ffffff' : '#f8f9fa'};
+    color: var(--color-primary);
   }
 `;
 
@@ -259,28 +323,29 @@ const CodeContentContainer = styled.div`
   max-height: 500px;
   overflow-y: auto;
   padding: 5px;
+  background-color: #ffffff;
   
   &::-webkit-scrollbar {
     width: 10px;
   }
   
   &::-webkit-scrollbar-track {
-    background: #21222c;
+    background: #f1f3f5;
   }
   
   &::-webkit-scrollbar-thumb {
-    background: #44475a;
+    background: #ced4da;
     border-radius: 5px;
   }
   
   &::-webkit-scrollbar-thumb:hover {
-    background: #6272a4;
+    background: #adb5bd;
   }
 `;
 
 const CodeBlock = styled.pre`
-  background-color: #282a36;
-  color: #f8f8f2;
+  background-color: #fafafa;
+  color: #212529;
   padding: 15px;
   border-radius: 4px;
   overflow-x: auto;
@@ -290,52 +355,55 @@ const CodeBlock = styled.pre`
   margin: 0;
   
   .comment {
-    color: #6272a4;
+    color: #6a737d;
   }
   
   .string {
-    color: #f1fa8c;
+    color: #e3116c;
   }
   
   .keyword {
-    color: #ff79c6;
+    color: #0550ae;
   }
   
   .function {
-    color: #50fa7b;
+    color: #6f42c1;
   }
   
   .class {
-    color: #8be9fd;
+    color: #22863a;
   }
   
   .number {
-    color: #bd93f9;
+    color: #005cc5;
   }
   
   .decorator {
-    color: #f1fa8c;
+    color: #6f42c1;
   }
   
   .builtin {
-    color: #8be9fd;
+    color: #e36209;
   }
 `;
 
 const DownloadButton = styled.a`
   display: inline-block;
-  background-color: #50fa7b;
-  color: #282a36;
+  background-color: var(--color-primary);
+  color: var(--color-button-text);
   padding: 8px 15px;
-  border-radius: 4px;
+  border-radius: 6px;
   margin: 10px;
   text-decoration: none;
   font-size: 14px;
   transition: all 0.2s;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 600;
   
   &:hover {
-    background-color: #8be9fd;
+    background-color: var(--color-primary-dark);
     transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
   }
 `;
 
@@ -344,12 +412,12 @@ const CodeHeader = styled.div`
   justify-content: space-between;
   align-items: center;
   padding: 10px 15px;
-  background-color: #21222c;
-  border-bottom: 1px solid #44475a;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid var(--color-border);
 `;
 
 const CodeFileName = styled.span`
-  color: #8be9fd;
+  color: var(--color-heading);
   font-family: 'Courier New', monospace;
   font-weight: bold;
 `;
@@ -647,8 +715,8 @@ def main():
       </ProjectContent>
       
       <DiscordServerContainer>
-        <h3 className="text-2xl font-bold mb-4 text-indigo-300 uppercase tracking-wider">JOIN DISCORD COMMUNITY</h3>
-        <p className="text-gray-300 mb-4">
+        <h3 className="text-2xl font-bold mb-4 text-primary-dark uppercase tracking-wider">JOIN DISCORD COMMUNITY</h3>
+        <p className="mb-4">
           Experience the Discord bot firsthand by joining our server. Connect with other users, 
           ask questions, and see all the features in action in a real-world environment.
         </p>
@@ -703,7 +771,7 @@ def main():
       
       <CodeShowcaseContainer>
         <HighlightTitle style={{ margin: '15px 20px' }}>Source Code</HighlightTitle>
-        <p style={{ margin: '0 20px 15px', color: '#f8f8f2' }}>
+        <p style={{ margin: '0 20px 15px', color: 'var(--color-text)' }}>
           Below is the source code for my Discord bot, demonstrating how I integrated multiple APIs and 
           implemented advanced features like image processing, PDF reading, and math computation.
         </p>
