@@ -264,6 +264,7 @@ const CVPreview = styled.div`
   align-items: center;
   position: relative;
   box-shadow: var(--shadow-soft);
+  padding: 8px;
   
   &:hover {
     transform: translateY(-5px);
@@ -272,7 +273,8 @@ const CVPreview = styled.div`
   
   img {
     width: 100%;
-    height: auto;
+    max-height: 400px;
+    object-fit: contain;
     display: block;
   }
 `;
@@ -283,7 +285,7 @@ const CVOverlay = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(93, 74, 138, 0.3);
+  background-color: rgba(29, 70, 143, 0.5);
   opacity: 0;
   transition: opacity 0.3s;
   
@@ -292,12 +294,13 @@ const CVOverlay = styled.div`
   }
   
   span {
-    background-color: var(--color-primary-dark);
-    color: var(--color-button-text);
+    background-color: white;
+    color: var(--color-primary-dark);
     padding: 8px 16px;
     border-radius: 20px;
     font-weight: 600;
     box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-primary);
   }
 `;
 
@@ -652,87 +655,87 @@ const Home = () => {
                 </CVHeader>
                 
                 <CVSection>
-                  <CVSectionTitle>Education</CVSectionTitle>
+                  <CVSectionTitle>Formation</CVSectionTitle>
                   <CVList>
-                    <li>Bachelor's in Computer Science, University of Montreal, Montreal (Expected May 2025)</li>
-                    <li>High School Diploma: Math-Computer Science, CNED, France (Obtained June 2021)</li>
+                    <li>Baccalauréat en Informatique, Université de Montréal, Montréal (Prévu en Mai 2025)</li>
+                    <li>Bac: Math-Info, CNED, France (Obtention en Juin 2021)</li>
                   </CVList>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Professional Experience</CVSectionTitle>
+                  <CVSectionTitle>Expérience Professionnelle</CVSectionTitle>
                   <CVItem>
                     <CVItemTitle>
-                      <span>Computer Science Research Internship</span>
-                      <span>University of Montreal, Montreal</span>
+                      <span>Stage en recherche en informatique</span>
+                      <span>Université de Montréal, Montréal</span>
                     </CVItemTitle>
-                    <CVItemSubtitle>June 2023 - July 2023</CVItemSubtitle>
+                    <CVItemSubtitle>Juin 2023 - Juillet 2023</CVItemSubtitle>
                     <CVList>
-                      <li>Assisted researchers by finding and summarizing articles.</li>
-                      <li>Provided valuable ideas and improved my research skills.</li>
+                      <li>Assisté les chercheurs en trouvant et en résumant des articles.</li>
+                      <li>Offert des idées précieuses et amélioré mes compétences en recherche.</li>
                     </CVList>
                   </CVItem>
                   
                   <CVItem>
                     <CVItemTitle>
-                      <span>Technical Support</span>
-                      <span>University of Montreal, Montreal</span>
+                      <span>Assistance technique</span>
+                      <span>Université de Montréal, Montréal</span>
                     </CVItemTitle>
-                    <CVItemSubtitle>January 2022 - December 2022</CVItemSubtitle>
+                    <CVItemSubtitle>Janvier 2022 - Décembre 2022</CVItemSubtitle>
                     <CVList>
-                      <li>Handled network connection issues by performing necessary checks.</li>
-                      <li>Configured and set up new equipment by conducting functionality tests.</li>
+                      <li>Prendre en charge les problèmes de connexion au réseau en effectuant les vérifications nécessaires.</li>
+                      <li>Configurer et mettre en place les nouveaux équipements en réalisant des tests de fonctionnement.</li>
                     </CVList>
                   </CVItem>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Technical Skills</CVSectionTitle>
+                  <CVSectionTitle>Compétences Techniques</CVSectionTitle>
                   <CVList>
-                    <li>Programming Languages: Python, C, Java, JavaScript, HTML/CSS, SQL/NoSQL, R, Haskell</li>
-                    <li>Technologies and Tools: Visual Studio, Linux, SQL, GIT, Office 365 Suite</li>
-                    <li>Other Skills: Algorithms, Data Manipulation, Model Fine-Tuning and Deployment, Open Source LLM Models, RAG</li>
+                    <li>Langages de Programmation: Python, C, Java, JavaScript, HTML/CSS, SQL/NoSQL, R, Haskell</li>
+                    <li>Technologies et Outils: Visual Studio, Linux, SQL, GIT, Office 360 Suite</li>
+                    <li>Autres compétences: Algorithmes, Manipulation des données, Affinage et Déploiement de Modèles, modèles LLM open source, RAG</li>
                   </CVList>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Personal Projects</CVSectionTitle>
+                  <CVSectionTitle>Projets Personnels</CVSectionTitle>
                   <CVItem>
                     <CVItemTitle>
                       <span>Discord Bot Using LLM API</span>
-                      <span>Winter 2023</span>
+                      <span>hiver 2023</span>
                     </CVItemTitle>
                     <CVList>
-                      <li>Developed a Discord bot using GPT-3.5/GPT-4 API.</li>
-                      <li>Fine-tuned and deployed the model; processing images, PDFs, audio, Excel files, and all UTF-8 files.</li>
-                      <li>Implemented commands: !t2i (image generation), !wa (WolframAlpha API for better mathematical reasoning), !mp (Mathpix API for better recognition of chemical structures and mathematical equations with OCR).</li>
-                      <li>Gained 2M views, featured on Reddit with thousands of student requests to use the bot.</li>
-                      <li>Integrated Google OCR API.</li>
+                      <li>Développé un bot Discord utilisant GPT-3.5/GPT-4 API.</li>
+                      <li>Fine-Tuning et déploiement du modèle; traitement des images, PDF, audios, fichiers Excel, et tous les fichiers en UTF-8.</li>
+                      <li>Implémentation des commandes: !t2i (génération d'image), !wa (API WolframAlpha pour de meilleurs raisonnements mathématiques), !mp (API Mathpix pour une meilleure reconnaissance des structures chimiques et des équations mathématiques en OCR).</li>
+                      <li>Acquis 2M de vues, présenté sur Reddit avec des milliers de demandes d'étudiants pour utiliser le bot.</li>
+                      <li>Intégré Google OCR API.</li>
                     </CVList>
                   </CVItem>
                   
                   <CVItem>
                     <CVItemTitle>
                       <span>Zone AI – Social Media Project for Students</span>
-                      <span>Summer 2023 - present</span>
+                      <span>été 2023 - présent</span>
                     </CVItemTitle>
                     <CVList>
-                      <li>Launched a social media platform focused on students.</li>
-                      <li>Integrated AI tools for study assistance and deployment.</li>
-                      <li>Used Next.js, Node.js, React, JavaScript, Python, Tailwind, Firestore.</li>
-                      <li>Features: video/audio calls, note-taking, calendar, file manager, text communication.</li>
-                      <li>Integrated with Moodle API for course assistance.</li>
+                      <li>Lancé une plateforme de réseaux sociaux axée sur les étudiants.</li>
+                      <li>Intégré des outils d'IA pour l'assistance aux études et le déploiement.</li>
+                      <li>Utilisé Next.js, Node.js, React, JavaScript, Python, Tailwind, Firestore.</li>
+                      <li>Fonctionnalités: appel vidéo/audio, prise de notes, agenda, gestionnaire de fichiers, communication textuelle.</li>
+                      <li>Intégré avec l'API Moodle pour l'assistance aux cours.</li>
                     </CVList>
                   </CVItem>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Languages</CVSectionTitle>
+                  <CVSectionTitle>Langues</CVSectionTitle>
                   <CVList>
-                    <li>French: Proficient (C2)</li>
-                    <li>English: Proficient (C2)</li>
-                    <li>Arabic: Proficient (C2)</li>
-                    <li>Korean: Beginner (A1)</li>
+                    <li>Français: Expérimenté (C2)</li>
+                    <li>Anglais: Expérimenté (C2)</li>
+                    <li>Arabe: Expérimenté (C2)</li>
+                    <li>Korean: Débutante (A1)</li>
                   </CVList>
                 </CVSection>
                 
