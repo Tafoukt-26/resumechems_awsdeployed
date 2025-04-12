@@ -58,19 +58,19 @@ const Nav = styled.nav`
 `;
 
 const NavLink = styled(Link)<{ $active?: boolean }>`
-  color: ${props => props.$active ? 'var(--color-background)' : 'var(--color-text)'};
+  color: ${props => props.$active ? 'var(--color-button-text)' : 'var(--color-text)'};
   background-color: ${props => props.$active ? 'var(--color-primary-dark)' : 'transparent'};
   font-size: 17px;
   padding: 8px 16px;
   border-radius: 20px;
   transition: all 0.2s;
   text-decoration: none;
-  font-weight: ${props => props.$active ? '600' : '400'};
+  font-weight: ${props => props.$active ? '600' : '500'};
   border-bottom: none;
   
   &:hover {
-    color: ${props => props.$active ? 'var(--color-background)' : 'var(--color-primary-dark)'};
-    background-color: ${props => props.$active ? 'var(--color-primary-dark)' : 'var(--color-accent)'};
+    color: ${props => props.$active ? 'var(--color-button-text)' : 'var(--color-button-text)'};
+    background-color: ${props => props.$active ? 'var(--color-primary-dark)' : 'var(--color-primary)'};
     text-decoration: none;
     border-bottom: none;
   }

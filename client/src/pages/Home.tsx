@@ -57,7 +57,7 @@ const HeroButtons = styled.div`
 const Button = styled(Link)`
   display: inline-block;
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-button-text);
   padding: 14px 30px;
   font-size: 1rem;
   border-radius: 30px;
@@ -74,6 +74,7 @@ const Button = styled(Link)`
     box-shadow: var(--shadow-medium);
     text-decoration: none;
     border-bottom: none;
+    color: var(--color-button-text);
   }
 `;
 
@@ -282,7 +283,7 @@ const CVOverlay = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(200, 182, 226, 0.1);
+  background-color: rgba(93, 74, 138, 0.3);
   opacity: 0;
   transition: opacity 0.3s;
   
@@ -291,8 +292,8 @@ const CVOverlay = styled.div`
   }
   
   span {
-    background-color: var(--color-primary);
-    color: white;
+    background-color: var(--color-primary-dark);
+    color: var(--color-button-text);
     padding: 8px 16px;
     border-radius: 20px;
     font-weight: 600;
@@ -361,8 +362,8 @@ const DownloadButton = styled.a`
   position: absolute;
   bottom: 20px;
   right: 20px;
-  background-color: var(--color-primary);
-  color: white;
+  background-color: var(--color-primary-dark);
+  color: var(--color-button-text);
   border: none;
   border-radius: 20px;
   padding: 10px 20px;
@@ -377,7 +378,7 @@ const DownloadButton = styled.a`
   box-shadow: var(--shadow-soft);
   
   &:hover {
-    background-color: var(--color-primary-dark);
+    background-color: var(--color-primary);
     transform: translateY(-2px);
     box-shadow: var(--shadow-medium);
   }
@@ -467,16 +468,104 @@ const Home = () => {
           <SidebarWidget>
             <WidgetTitle>Connect With Me</WidgetTitle>
             <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', marginTop: '20px' }}>
-              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+              <a 
+                href="#" 
+                style={{ 
+                  color: 'var(--color-heading)', 
+                  fontSize: '24px', 
+                  transition: 'all 0.2s',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: 'var(--color-accent)'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
+                  e.currentTarget.style.color = 'var(--color-button-text)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
+                  e.currentTarget.style.color = 'var(--color-heading)';
+                }}
+              >
                 <i className="fab fa-github"></i>
               </a>
-              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+              <a 
+                href="#" 
+                style={{ 
+                  color: 'var(--color-heading)', 
+                  fontSize: '24px', 
+                  transition: 'all 0.2s',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: 'var(--color-accent)'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
+                  e.currentTarget.style.color = 'var(--color-button-text)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
+                  e.currentTarget.style.color = 'var(--color-heading)';
+                }}
+              >
                 <i className="fab fa-linkedin"></i>
               </a>
-              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+              <a 
+                href="#" 
+                style={{ 
+                  color: 'var(--color-heading)', 
+                  fontSize: '24px', 
+                  transition: 'all 0.2s',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: 'var(--color-accent)'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
+                  e.currentTarget.style.color = 'var(--color-button-text)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
+                  e.currentTarget.style.color = 'var(--color-heading)';
+                }}
+              >
                 <i className="fab fa-twitter"></i>
               </a>
-              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+              <a 
+                href="#" 
+                style={{ 
+                  color: 'var(--color-heading)', 
+                  fontSize: '24px', 
+                  transition: 'all 0.2s',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: 'var(--color-accent)'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
+                  e.currentTarget.style.color = 'var(--color-button-text)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
+                  e.currentTarget.style.color = 'var(--color-heading)';
+                }}
+              >
                 <i className="fas fa-envelope"></i>
               </a>
             </div>

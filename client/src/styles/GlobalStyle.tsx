@@ -2,37 +2,40 @@ import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    /* Pastel Purple Color Palette */
-    --color-primary: #C8B6E2;      /* Pastel purple - main accent */
-    --color-primary-light: #D6C9EB; /* Lighter pastel purple */
-    --color-primary-dark: #A990D5;  /* Darker pastel purple */
+    /* Pastel Purple Color Palette - Adjusted for better contrast */
+    --color-primary: #8A6CC9;      /* Darker pastel purple - better contrast as accent */
+    --color-primary-light: #A990D5; /* Medium pastel purple */
+    --color-primary-dark: #5D4A8A;  /* Deep purple for better contrast */
     
     /* Clean & Simple Blog Color Scheme */
     --color-background: #FFFFFF;    /* Clean white background */
     --color-card: #F9F7FC;          /* Very light purple tint for cards */
     --color-border: #E9E4F0;        /* Light purple for borders */
     
-    /* Text Colors */
-    --color-text: #4A4A4A;          /* Dark gray for main text */
-    --color-text-light: #757575;    /* Medium gray for secondary text */
-    --color-heading: #37295A;       /* Deep purple for headings */
+    /* Text Colors - Enhanced for readability */
+    --color-text: #333333;          /* Darker gray for main text */
+    --color-text-light: #555555;    /* Darker gray for secondary text */
+    --color-heading: #2A1E47;       /* Deeper purple for headings with better contrast */
     
-    /* UI Elements */
-    --color-link: #A990D5;          /* Darker pastel purple for links */
-    --color-button: #C8B6E2;        /* Pastel purple for buttons */
-    --color-button-hover: #A990D5;  /* Darker shade for button hover */
+    /* UI Elements - Adjusted for readability */
+    --color-link: #6D4BA5;          /* Darker purple for links - better contrast */
+    --color-button: #8A6CC9;        /* Darker pastel purple for buttons */
+    --color-button-hover: #5D4A8A;  /* Deep purple for button hover */
     --color-accent: #F3EEFF;        /* Very light purple for accents */
     
+    /* Button text */
+    --color-button-text: #FFFFFF;   /* White text for buttons */
+    
     /* Shadows */
-    --shadow-soft: 0 4px 6px rgba(200, 182, 226, 0.1);
-    --shadow-medium: 0 8px 15px rgba(200, 182, 226, 0.15);
+    --shadow-soft: 0 4px 6px rgba(93, 74, 138, 0.1);
+    --shadow-medium: 0 8px 15px rgba(93, 74, 138, 0.15);
     --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03);
     
     /* Additional Colors */
     --color-code-bg: #F5F5F5;       /* Light gray for code backgrounds */
-    --color-success: #A3D9B1;       /* Pastel green for success messages */
-    --color-error: #F8AFA6;         /* Pastel red for error messages */
-    --color-warning: #F9E0A2;       /* Pastel yellow for warnings */
+    --color-success: #4CAF50;       /* Green for success messages - better contrast */
+    --color-error: #E53935;         /* Red for error messages - better contrast */
+    --color-warning: #FFA000;       /* Amber for warnings - better contrast */
   }
 
   /* Using Google Fonts: Playfair Display & Nunito Sans 
