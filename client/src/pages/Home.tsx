@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-import cvFile from '../assets/files/cv_chems_ennajari.pdf';
+import cvFile from '../assets/files/cv_chems_en.pdf';
 import cvThumbnail from '../assets/images/cv_thumbnail.png';
 
 const HomeContainer = styled.div`
@@ -145,7 +145,7 @@ const Article = styled.article`
 `;
 
 const ArticleImage = styled.div`
-  height: 220px;
+  height: 150px;
   background-position: center;
   background-size: cover;
   position: relative;
@@ -424,7 +424,7 @@ const Home = () => {
               <ArticleContent>
                 <ArticleTitle>Discord Bot Using LLM API</ArticleTitle>
                 <ArticleDescription>
-                  A sophisticated Discord bot that harnesses the power of advanced language models through GPT-3.5/GPT-4 API. This bot offers extensive capabilities including natural language processing, image generation, mathematical reasoning, and optical character recognition to enhance user interactions.
+                  A Discord bot using GPT APIs with natural language processing, image generation, mathematical reasoning, and OCR capabilities to enhance user interactions.
                 </ArticleDescription>
                 <ReadMoreLink to="/project1">
                   Read Case Study <i className="fas fa-arrow-right"></i>
@@ -444,7 +444,7 @@ const Home = () => {
               <ArticleContent>
                 <ArticleTitle>Zone AI – Social Media for Students</ArticleTitle>
                 <ArticleDescription>
-                  An innovative social media platform specifically designed for students that seamlessly integrates AI-powered study assistance tools. Zone AI creates a collaborative environment where students can connect, share resources, and leverage artificial intelligence to enhance their learning experience.
+                  A social media platform for students with AI-powered study tools. Features include video/audio calls, note-taking, calendar, file management and Moodle API integration.
                 </ArticleDescription>
                 <ReadMoreLink to="/project2">
                   Read Case Study <i className="fas fa-arrow-right"></i>
@@ -465,111 +465,7 @@ const Home = () => {
             </CVPreview>
           </SidebarWidget>
           
-          <SidebarWidget>
-            <WidgetTitle>Connect With Me</WidgetTitle>
-            <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', marginTop: '20px' }}>
-              <a 
-                href="#" 
-                style={{ 
-                  color: 'var(--color-heading)', 
-                  fontSize: '24px', 
-                  transition: 'all 0.2s',
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: 'var(--color-accent)'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
-                  e.currentTarget.style.color = 'var(--color-button-text)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
-                  e.currentTarget.style.color = 'var(--color-heading)';
-                }}
-              >
-                <i className="fab fa-github"></i>
-              </a>
-              <a 
-                href="#" 
-                style={{ 
-                  color: 'var(--color-heading)', 
-                  fontSize: '24px', 
-                  transition: 'all 0.2s',
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: 'var(--color-accent)'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
-                  e.currentTarget.style.color = 'var(--color-button-text)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
-                  e.currentTarget.style.color = 'var(--color-heading)';
-                }}
-              >
-                <i className="fab fa-linkedin"></i>
-              </a>
-              <a 
-                href="#" 
-                style={{ 
-                  color: 'var(--color-heading)', 
-                  fontSize: '24px', 
-                  transition: 'all 0.2s',
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: 'var(--color-accent)'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
-                  e.currentTarget.style.color = 'var(--color-button-text)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
-                  e.currentTarget.style.color = 'var(--color-heading)';
-                }}
-              >
-                <i className="fab fa-twitter"></i>
-              </a>
-              <a 
-                href="#" 
-                style={{ 
-                  color: 'var(--color-heading)', 
-                  fontSize: '24px', 
-                  transition: 'all 0.2s',
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: 'var(--color-accent)'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-primary-light)';
-                  e.currentTarget.style.color = 'var(--color-button-text)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-accent)';
-                  e.currentTarget.style.color = 'var(--color-heading)';
-                }}
-              >
-                <i className="fas fa-envelope"></i>
-              </a>
-            </div>
-          </SidebarWidget>
+
         </Sidebar>
       </MainContent>
       
@@ -580,7 +476,7 @@ const Home = () => {
               <i className="fas fa-times"></i>
             </CloseButton>
             <PDFEmbed src={cvFile} title="CV" />
-            <DownloadButton href={cvFile} download="cv_chems_ennajari.pdf">
+            <DownloadButton href={cvFile} download="cv_chems_en.pdf">
               <i className="fas fa-download"></i> Download CV
             </DownloadButton>
           </ModalContent>
