@@ -2,36 +2,36 @@ import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    /* Purple and black themed color palette */
+    /* Purple and white themed color palette */
     --color-primary: #8A2BE2; /* Vibrant purple */
     --color-primary-light: #9B59B6; /* Lighter purple */
     --color-primary-dark: #5D3FD3; /* Darker purple */
     
-    --color-secondary: #121212; /* Near black */
-    --color-secondary-light: #1E1E1E; /* Lighter black */
+    --color-secondary: #F8F8F8; /* Very light gray for secondary elements */
+    --color-secondary-light: #FFFFFF; /* Pure white */
     
     --color-accent: #7D3C98; /* Another purple shade */
     --color-accent-light: #BB8FCE; /* Soft lavender */
     
-    --color-background: #0A0A0A; /* Very dark background */
-    --color-card-bg: #1A1A1A; /* Slightly lighter for cards */
+    --color-background: #FFFFFF; /* White background */
+    --color-card-bg: #F8F8F8; /* Very light gray for cards */
     
-    --color-text: #F5F5F5; /* Nearly white text */
-    --color-text-light: #BBBBBB; /* Light gray text */
-    --color-text-muted: #888888; /* Muted text */
+    --color-text: #333333; /* Dark gray text */
+    --color-text-light: #555555; /* Medium gray text */
+    --color-text-muted: #777777; /* Lighter gray text */
     
-    --color-heading: #BB8FCE; /* Light purple for headings */
-    --color-link: #9B59B6; /* Purple for links */
+    --color-heading: #5D3FD3; /* Dark purple for headings */
+    --color-link: #8A2BE2; /* Purple for links */
     
     --color-button: #8A2BE2; /* Purple buttons */
     --color-button-hover: #9B59B6; /* Lighter purple on hover */
     
-    --color-border: #333333; /* Dark gray borders */
+    --color-border: #EEEEEE; /* Light gray borders */
     
     /* Shadows */
-    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.2);
-    --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.3);
-    --shadow-glow: 0 0 15px rgba(138, 43, 226, 0.4);
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 15px rgba(138, 43, 226, 0.15);
   }
 
   * {

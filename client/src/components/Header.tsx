@@ -3,9 +3,9 @@ import { Link, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 
 const HeaderContainer = styled.header`
-  background-color: var(--color-secondary);
+  background-color: var(--color-background);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -81,11 +81,12 @@ const MobileMenu = styled.div<{ $isOpen: boolean }>`
   top: 100%;
   left: 0;
   right: 0;
-  background-color: var(--color-secondary-light);
+  background-color: white;
   border-bottom: 1px solid var(--color-border);
   padding: 20px;
   gap: 15px;
   z-index: 99;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
   
   @media (min-width: 769px) {
     display: none;
@@ -93,7 +94,7 @@ const MobileMenu = styled.div<{ $isOpen: boolean }>`
 `;
 
 const NavLink = styled(Link)<{ $active?: boolean }>`
-  color: ${props => props.$active ? 'var(--color-accent-light)' : 'var(--color-text-light)'};
+  color: ${props => props.$active ? 'var(--color-primary)' : 'var(--color-text)'};
   font-size: 16px;
   padding: 10px 14px;
   border-radius: 4px;
@@ -115,8 +116,8 @@ const NavLink = styled(Link)<{ $active?: boolean }>`
   }
 
   &:hover {
-    color: var(--color-accent-light);
-    background-color: rgba(138, 43, 226, 0.1);
+    color: var(--color-primary-light);
+    background-color: rgba(138, 43, 226, 0.05);
     
     &::after {
       width: 30px;
@@ -124,14 +125,14 @@ const NavLink = styled(Link)<{ $active?: boolean }>`
   }
   
   &[href="/about"] {
-    background-color: var(--color-primary-dark);
-    color: var(--color-text);
+    background-color: var(--color-primary);
+    color: white;
     font-weight: bold;
     
     &:hover {
-      background-color: var(--color-primary);
+      background-color: var(--color-primary-dark);
       transform: translateY(-2px);
-      box-shadow: var(--shadow-glow);
+      box-shadow: var(--shadow-soft);
     }
     
     &::after {

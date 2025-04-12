@@ -13,7 +13,7 @@ const Hero = styled.div`
   padding: 60px 20px;
   margin-bottom: 60px;
   text-align: center;
-  background-color: var(--color-secondary-light);
+  background-color: rgba(138, 43, 226, 0.05);
   border-radius: 10px;
   box-shadow: var(--shadow-soft);
   overflow: hidden;
@@ -35,7 +35,7 @@ const Hero = styled.div`
     left: 0;
     width: 100%;
     height: 50px;
-    background: radial-gradient(ellipse at top, rgba(138, 43, 226, 0.2), transparent 70%);
+    background: radial-gradient(ellipse at top, rgba(138, 43, 226, 0.1), transparent 70%);
   }
 `;
 
@@ -142,7 +142,7 @@ const Sidebar = styled.aside`
 `;
 
 const ProjectCard = styled.article`
-  background-color: var(--color-card-bg);
+  background-color: white;
   border-radius: 8px;
   overflow: hidden;
   transition: transform 0.3s, box-shadow 0.3s;
@@ -159,7 +159,7 @@ const ProjectImage = styled.div`
   height: 220px;
   position: relative;
   overflow: hidden;
-  background-color: var(--color-secondary);
+  background-color: rgba(138, 43, 226, 0.03);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -213,7 +213,7 @@ const ProjectContent = styled.div`
 const ProjectTitle = styled.h3`
   font-size: 1.6rem;
   margin-bottom: 15px;
-  color: var(--color-accent-light);
+  color: var(--color-primary-dark);
   line-height: 1.3;
 `;
 
@@ -248,7 +248,7 @@ const ProjectLink = styled(Link)`
 `;
 
 const SidebarCard = styled.div`
-  background-color: var(--color-card-bg);
+  background-color: white;
   border-radius: 8px;
   padding: 25px;
   box-shadow: var(--shadow-soft);
@@ -267,7 +267,7 @@ const SidebarCard = styled.div`
 `;
 
 const SidebarTitle = styled.h3`
-  color: var(--color-accent-light);
+  color: var(--color-primary-dark);
   font-size: 1.3rem;
   margin-bottom: 20px;
   text-align: center;
@@ -285,18 +285,19 @@ const SidebarTitle = styled.h3`
 `;
 
 const CVThumbnail = styled.div`
-  border: 2px solid var(--color-border);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s;
   aspect-ratio: 0.7;
   max-height: 350px;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: white;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   
   &:hover {
     transform: translateY(-5px);
@@ -308,12 +309,11 @@ const CVThumbnail = styled.div`
     width: 100%;
     height: 100%;
     object-fit: contain;
-    opacity: 0.9;
-    transition: opacity 0.3s;
+    transition: transform 0.3s;
   }
   
   &:hover img {
-    opacity: 1;
+    transform: scale(1.02);
   }
   
   &::after {
@@ -330,14 +330,14 @@ const CVThumbnail = styled.div`
     justify-content: center;
     align-items: center;
     font-size: 18px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
 `;
 
 const CVPreviewText = styled.div`
   text-align: center;
   margin-top: 15px;
-  color: var(--color-text-light);
+  color: var(--color-text);
   font-size: 0.9rem;
 `;
 
@@ -347,7 +347,7 @@ const ModalBackdrop = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(10, 10, 10, 0.9);
+  background-color: rgba(255, 255, 255, 0.95);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -357,7 +357,7 @@ const ModalBackdrop = styled.div`
 `;
 
 const ModalContent = styled.div`
-  background-color: var(--color-card-bg);
+  background-color: white;
   border-radius: 8px;
   max-width: 800px;
   width: 90%;
@@ -365,7 +365,7 @@ const ModalContent = styled.div`
   position: relative;
   padding: 20px;
   border: 1px solid var(--color-border);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(138, 43, 226, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(138, 43, 226, 0.1);
 `;
 
 const CloseButton = styled.button`

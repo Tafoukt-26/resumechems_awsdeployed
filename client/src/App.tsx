@@ -25,8 +25,8 @@ const AppContainer = styled.div`
     width: 100%;
     height: 100%;
     background: 
-      radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.05) 0%, transparent 20%),
-      radial-gradient(circle at 90% 80%, rgba(155, 89, 182, 0.03) 0%, transparent 20%);
+      radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.02) 0%, transparent 30%),
+      radial-gradient(circle at 90% 80%, rgba(155, 89, 182, 0.02) 0%, transparent 30%);
     pointer-events: none;
     z-index: -1;
   }
