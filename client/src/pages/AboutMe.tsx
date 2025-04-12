@@ -10,76 +10,6 @@ const AboutContainer = styled.div`
   color: var(--color-text);
 `;
 
-// Personal Information styled components
-const PersonalInfoContainer = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-  margin-bottom: 30px;
-  margin-top: 20px;
-`;
-
-const PersonalInfoItem = styled.div`
-  display: flex;
-  align-items: center;
-  background-color: var(--color-accent);
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.3s, box-shadow 0.3s;
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
-  }
-`;
-
-const PersonalInfoIcon = styled.div`
-  background-color: var(--color-primary);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 15px;
-  
-  i {
-    font-size: 1.4rem;
-    color: var(--color-accent);
-  }
-`;
-
-const PersonalInfoContent = styled.div`
-  flex: 1;
-`;
-
-const PersonalInfoLabel = styled.h4`
-  font-size: 0.9rem;
-  color: var(--color-text-light);
-  margin-bottom: 5px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-`;
-
-const PersonalInfoValue = styled.div`
-  font-size: 1.1rem;
-  color: var(--color-text);
-  font-weight: 500;
-
-  a {
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: color 0.2s;
-
-    &:hover {
-      color: var(--color-purple-dark);
-      text-decoration: underline;
-    }
-  }
-`;
-
-// Profile Section Components
 const ProfileSection = styled.div`
   display: flex;
   flex-direction: column;
@@ -151,6 +81,31 @@ const ProfileDesc = styled.p`
   letter-spacing: 0.3px;
 `;
 
+const ContactInfo = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+`;
+
+const ContactItem = styled.div`
+  display: flex;
+  align-items: center;
+  background-color: var(--color-secondary);
+  padding: 10px 15px;
+  border-radius: 6px;
+  transition: transform 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+  
+  i {
+    margin-right: 10px;
+    color: var(--color-primary);
+  }
+`;
+
 const SectionTitle = styled.h2`
   font-size: 2.2rem;
   color: var(--color-primary);
@@ -173,42 +128,6 @@ const SectionTitle = styled.h2`
   }
 `;
 
-// Education styled components
-const EducationContainer = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-  margin-top: 30px;
-`;
-
-const EducationCard = styled.div`
-  background-color: var(--color-accent);
-  border-radius: 8px;
-  padding: 25px;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.3s, box-shadow 0.3s;
-  border-left: 4px solid var(--color-primary);
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
-  }
-`; 
-
-const EducationTitle = styled.h3`
-  font-size: 1.3rem;
-  color: var(--color-primary);
-  margin-bottom: 10px;
-  font-family: 'Trebuchet MS', sans-serif;
-`;
-
-const EducationInstitution = styled.p`
-  color: var(--color-text);
-  font-family: 'Georgia', serif;
-  font-size: 1rem;
-`;
-
-// Skill section components
 const SkillGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -252,7 +171,6 @@ const SkillItem = styled.li`
   }
 `;
 
-// Language section components
 const LanguageContainer = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -305,7 +223,6 @@ const LevelLabel = styled.p`
   font-family: 'Georgia', serif;
 `;
 
-// Hobby section components
 const HobbySection = styled.div`
   margin-top: 40px;
 `;
@@ -344,7 +261,36 @@ const HobbyCard = styled.div`
   }
 `;
 
-// Navigation components
+const SocialLinks = styled.div`
+  display: flex;
+  margin-top: 15px;
+`;
+
+const LinkedInButton = styled.a`
+  display: flex;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  
+  i {
+    font-size: 1.3rem;
+    margin-right: 10px;
+  }
+  
+  &:hover {
+    background-color: var(--color-purple-dark);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+    color: var(--color-peach);
+    text-decoration: none;
+  }
+`;
+
 const BackToHome = styled(Link)`
   display: inline-block;
   margin-top: 40px;
@@ -370,54 +316,6 @@ const BackToHome = styled(Link)`
 const AboutMe: React.FC = () => {
   return (
     <AboutContainer>
-      {/* Personal Information Section at the top */}
-      <SectionTitle>My Personal Information</SectionTitle>
-      <PersonalInfoContainer>
-        <PersonalInfoItem>
-          <PersonalInfoIcon>
-            <i className="fas fa-envelope"></i>
-          </PersonalInfoIcon>
-          <PersonalInfoContent>
-            <PersonalInfoLabel>Email</PersonalInfoLabel>
-            <PersonalInfoValue>chems.ennajari@gmail.com</PersonalInfoValue>
-          </PersonalInfoContent>
-        </PersonalInfoItem>
-        
-        <PersonalInfoItem>
-          <PersonalInfoIcon>
-            <i className="fas fa-phone"></i>
-          </PersonalInfoIcon>
-          <PersonalInfoContent>
-            <PersonalInfoLabel>Phone</PersonalInfoLabel>
-            <PersonalInfoValue>514-699-6205</PersonalInfoValue>
-          </PersonalInfoContent>
-        </PersonalInfoItem>
-        
-        <PersonalInfoItem>
-          <PersonalInfoIcon>
-            <i className="fas fa-map-marker-alt"></i>
-          </PersonalInfoIcon>
-          <PersonalInfoContent>
-            <PersonalInfoLabel>Location</PersonalInfoLabel>
-            <PersonalInfoValue>Montreal, Canada</PersonalInfoValue>
-          </PersonalInfoContent>
-        </PersonalInfoItem>
-        
-        <PersonalInfoItem>
-          <PersonalInfoIcon>
-            <i className="fab fa-linkedin"></i>
-          </PersonalInfoIcon>
-          <PersonalInfoContent>
-            <PersonalInfoLabel>LinkedIn</PersonalInfoLabel>
-            <PersonalInfoValue>
-              <a href="https://www.linkedin.com/in/chems-eddoha-ennajari-250260208" target="_blank" rel="noopener noreferrer">
-                Connect on LinkedIn
-              </a>
-            </PersonalInfoValue>
-          </PersonalInfoContent>
-        </PersonalInfoItem>
-      </PersonalInfoContainer>
-      
       <ProfileSection>
         <ProfileAvatar>
           <img src={profilePicture} alt="Chems-Eddoha Ennajari" />
@@ -428,21 +326,42 @@ const AboutMe: React.FC = () => {
             Computer Science student at the University of Montreal with expertise in programming and AI technologies.
             Passionate about creating intelligent applications and solving complex problems with code.
           </ProfileDesc>
+          <ContactInfo>
+            <ContactItem>
+              <i className="fas fa-envelope"></i>
+              chems.ennajari@gmail.com
+            </ContactItem>
+            <ContactItem>
+              <i className="fas fa-phone"></i>
+              514-699-6205
+            </ContactItem>
+            <ContactItem>
+              <i className="fas fa-map-marker-alt"></i>
+              Montreal, Canada
+            </ContactItem>
+          </ContactInfo>
+          <SocialLinks>
+            <LinkedInButton href="https://www.linkedin.com/in/chems-eddoha-ennajari-250260208" target="_blank" rel="noopener noreferrer">
+              <i className="fab fa-linkedin"></i>
+              Connect on LinkedIn
+            </LinkedInButton>
+          </SocialLinks>
         </ProfileInfo>
       </ProfileSection>
       
       <SectionTitle>Education</SectionTitle>
-      <EducationContainer>
-        <EducationCard>
-          <EducationTitle>Bachelor of Computer Science</EducationTitle>
-          <EducationInstitution>University of Montreal | Expected May 2024</EducationInstitution>
-        </EducationCard>
+      <div style={{ 
+        backgroundColor: 'var(--color-secondary)', 
+        padding: '20px',
+        borderRadius: '8px',
+        boxShadow: 'var(--shadow-soft)'
+      }}>
+        <h3 style={{ color: 'var(--color-primary)', fontFamily: 'Trebuchet MS, sans-serif' }}>Bachelor of Computer Science</h3>
+        <p style={{ marginBottom: '15px', color: 'var(--color-text)', fontFamily: 'Georgia, serif' }}>University of Montreal | Expected May 2024</p>
         
-        <EducationCard>
-          <EducationTitle>Baccalaureate: Math-Computer Science</EducationTitle>
-          <EducationInstitution>CNED, France | Obtained June 2021</EducationInstitution>
-        </EducationCard>
-      </EducationContainer>
+        <h3 style={{ marginTop: '20px', color: 'var(--color-primary)', fontFamily: 'Trebuchet MS, sans-serif' }}>Baccalaureate: Math-Computer Science</h3>
+        <p style={{ color: 'var(--color-text)', fontFamily: 'Georgia, serif' }}>CNED, France | Obtained June 2021</p>
+      </div>
       
       <SectionTitle>Technical Skills</SectionTitle>
       <SkillGrid>
@@ -477,7 +396,7 @@ const AboutMe: React.FC = () => {
             <SkillItem>Algorithms</SkillItem>
             <SkillItem>Data Manipulation</SkillItem>
             <SkillItem>Model Refinement and Deployment</SkillItem>
-            <SkillItem>Open Source LLM Models</SkillItem>
+            <SkillItem>Open source LLM models</SkillItem>
             <SkillItem>RAG (Retrieval-Augmented Generation)</SkillItem>
           </SkillList>
         </SkillCategory>
