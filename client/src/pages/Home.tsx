@@ -7,175 +7,262 @@ import cvThumbnail from '../assets/images/cv_thumbnail.png';
 const HomeContainer = styled.div`
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
 `;
 
+// Blog-like hero section
 const Hero = styled.div`
-  text-align: center;
+  position: relative;
   margin-bottom: 60px;
-  padding: 40px;
-  background-color: var(--color-secondary);
-  border-radius: 10px;
-  box-shadow: var(--shadow-soft);
+  padding: 40px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+  
+  @media (min-width: 768px) {
+    padding: 60px 0;
+  }
 `;
 
 const Title = styled.h1`
-  font-size: 2.8rem;
+  font-size: 3rem;
   margin-bottom: 20px;
-  color: var(--color-primary);
-  font-weight: 600;
-  letter-spacing: 1px;
+  color: var(--color-heading);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  
+  @media (min-width: 768px) {
+    font-size: 3.5rem;
+  }
 `;
 
 const Subtitle = styled.p`
   font-size: 1.2rem;
-  color: var(--color-text);
+  color: var(--color-text-light);
   margin-bottom: 30px;
-  font-family: 'Georgia', serif;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
 `;
 
-const GameButton = styled(Link)`
+const HeroButtons = styled.div`
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+`;
+
+const Button = styled(Link)`
   display: inline-block;
   background-color: var(--color-primary);
-  color: var(--color-accent);
-  padding: 15px 30px;
-  font-size: 1.2rem;
-  border-radius: 4px;
+  color: white;
+  padding: 14px 30px;
+  font-size: 1rem;
+  border-radius: 30px;
   transition: all 0.3s;
-  font-weight: bold;
+  font-weight: 600;
   text-decoration: none;
+  box-shadow: var(--shadow-soft);
+  border: none;
+  border-bottom: none;
   
   &:hover {
-    background-color: var(--color-purple-dark);
-    color: var(--color-peach);
-    text-decoration: none;
-    transform: translateY(-3px);
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-medium);
+    text-decoration: none;
+    border-bottom: none;
   }
 `;
 
-const AboutMeButton = styled(GameButton)`
-  background-color: var(--color-peach);
-  color: var(--color-purple-dark);
+const SecondaryButton = styled(Button)`
+  background-color: white;
+  color: var(--color-primary-dark);
+  border: 2px solid var(--color-primary);
   
   &:hover {
     background-color: var(--color-accent);
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
   }
 `;
 
+// Main content area
 const MainContent = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
-  margin-top: 60px;
+  gap: 60px;
   
   @media (min-width: 992px) {
     grid-template-columns: 2fr 1fr;
+    gap: 60px;
   }
 `;
 
-const ProjectsSection = styled.section`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+// Featured Articles Section (Projects)
+const FeaturedSection = styled.section`
+  margin-bottom: 60px;
+`;
+
+const SectionTitle = styled.h2`
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: var(--color-heading);
+  position: relative;
+  padding-bottom: 12px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary);
+  }
+`;
+
+const ArticlesList = styled.div`
+  display: flex;
+  flex-direction: column;
   gap: 40px;
 `;
 
-const ProjectCard = styled.div`
-  background-color: var(--color-accent);
-  border-radius: 8px;
+const Article = styled.article`
+  background-color: var(--color-card);
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
-  box-shadow: var(--shadow-soft);
+  transition: all 0.3s;
+  box-shadow: var(--shadow-card);
   
   &:hover {
-    transform: translateY(-10px);
+    transform: translateY(-5px);
     box-shadow: var(--shadow-medium);
   }
 `;
 
-const ProjectImage = styled.div`
-  height: 200px;
+const ArticleImage = styled.div`
+  height: 220px;
   background-position: center;
   background-size: cover;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
   overflow: hidden;
-  background-color: var(--color-secondary);
 `;
 
-const ProjectOverlay = styled.div`
+const ArticleOverlay = styled.div`
   position: absolute;
   inset: 0;
-  opacity: 0.2;
+  opacity: 0.15;
   background-size: cover;
   background-position: center;
 `;
 
-const ProjectIcon = styled.i`
-  font-size: 3rem;
-  color: var(--color-primary);
-  z-index: 1;
+const IconContainer = styled.div`
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: var(--color-primary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 16px;
+  box-shadow: var(--shadow-soft);
 `;
 
-const ProjectContent = styled.div`
-  padding: 20px;
+const ArticleContent = styled.div`
+  padding: 30px;
 `;
 
-const ProjectTitle = styled.h3`
+const ArticleTitle = styled.h3`
   font-size: 1.5rem;
-  margin-bottom: 10px;
-  color: var(--color-primary);
-`;
-
-const ProjectDescription = styled.p`
-  color: var(--color-text);
-  margin-bottom: 20px;
-`;
-
-const ProjectLink = styled(Link)`
-  color: var(--color-primary);
-  font-weight: bold;
-  text-decoration: none;
+  margin-bottom: 12px;
+  color: var(--color-heading);
+  transition: color 0.2s;
   
   &:hover {
-    text-decoration: underline;
-    color: var(--color-primary-light);
+    color: var(--color-primary-dark);
   }
 `;
 
-const CVSection = styled.div`
-  background-color: var(--color-secondary);
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: var(--shadow-soft);
+const ArticleDescription = styled.p`
+  color: var(--color-text);
+  margin-bottom: 20px;
+  line-height: 1.6;
+`;
+
+const ReadMoreLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  transition: all 0.2s;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  
+  &:hover {
+    color: var(--color-primary-dark);
+    border-bottom: 1px solid var(--color-primary-dark);
+  }
+  
+  i {
+    margin-left: 6px;
+    font-size: 14px;
+    transition: transform 0.2s;
+  }
+  
+  &:hover i {
+    transform: translateX(3px);
+  }
+`;
+
+// Sidebar Components
+const Sidebar = styled.aside`
+`;
+
+const SidebarWidget = styled.div`
+  background-color: var(--color-card);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-card);
+`;
+
+const WidgetTitle = styled.h3`
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: var(--color-heading);
   position: relative;
+  padding-bottom: 10px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+  }
 `;
 
-const CVTitle = styled.h3`
-  color: var(--color-primary);
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-  text-align: center;
-  font-family: 'Trebuchet MS', sans-serif;
-  letter-spacing: 0.5px;
-`;
-
-const CVThumbnail = styled.div`
-  border: 3px solid var(--color-primary);
+const CVPreview = styled.div`
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
-  aspect-ratio: 0.7; /* Approximate aspect ratio for a standard resume */
-  max-height: 400px;
+  transition: all 0.3s;
   background-color: white;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  box-shadow: var(--shadow-soft);
   
   &:hover {
     transform: translateY(-5px);
@@ -184,35 +271,36 @@ const CVThumbnail = styled.div`
   
   img {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: auto;
+    display: block;
+  }
+`;
+
+const CVOverlay = styled.div`
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(200, 182, 226, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s;
+  
+  &:hover {
+    opacity: 1;
   }
   
-  &::after {
-    content: '📄';
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
+  span {
     background-color: var(--color-primary);
     color: white;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 18px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: var(--shadow-soft);
   }
 `;
 
-const CVPreviewText = styled.div`
-  text-align: center;
-  margin-top: 10px;
-  color: var(--color-purple-dark);
-  font-weight: bold;
-  font-family: 'Georgia', serif;
-`;
-
+// Modal Components
 const ModalBackdrop = styled.div`
   position: fixed;
   top: 0;
@@ -229,33 +317,37 @@ const ModalBackdrop = styled.div`
 
 const ModalContent = styled.div`
   background-color: white;
-  border-radius: 8px;
+  border-radius: 12px;
   max-width: 800px;
   width: 90%;
   height: 90%;
   position: relative;
   padding: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 `;
 
 const CloseButton = styled.button`
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background-color: var(--color-primary);
-  color: white;
-  border: none;
+  top: 15px;
+  right: 15px;
+  background-color: white;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: all 0.2s;
   z-index: 10;
+  box-shadow: var(--shadow-soft);
   
   &:hover {
-    background-color: var(--color-purple-dark);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    transform: rotate(90deg);
   }
 `;
 
@@ -272,8 +364,8 @@ const DownloadButton = styled.a`
   background-color: var(--color-primary);
   color: white;
   border: none;
-  border-radius: 4px;
-  padding: 8px 16px;
+  border-radius: 20px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -281,11 +373,13 @@ const DownloadButton = styled.a`
   transition: all 0.3s;
   text-decoration: none;
   z-index: 10;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
   
   &:hover {
-    background-color: var(--color-purple-dark);
+    background-color: var(--color-primary-dark);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-medium);
   }
   
   i {
@@ -299,58 +393,103 @@ const Home = () => {
   return (
     <HomeContainer>
       <Hero>
-        <Title>Welcome to My Portfolio</Title>
-        <Subtitle>Explore my projects through an interactive retro game experience</Subtitle>
-        <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <GameButton to="/game">PLAY</GameButton>
-          <AboutMeButton to="/about">About Me</AboutMeButton>
-        </div>
+        <Title>Welcome to My Digital Portfolio</Title>
+        <Subtitle>
+          Explore my projects, skills, and experiences through an interactive showcase
+          that includes a unique game-based navigation experience.
+        </Subtitle>
+        <HeroButtons>
+          <Button to="/game">
+            <i className="fas fa-gamepad" style={{ marginRight: '8px' }}></i> Play Interactive Game
+          </Button>
+          <SecondaryButton to="/about">About Me</SecondaryButton>
+        </HeroButtons>
       </Hero>
       
       <MainContent>
-        <ProjectsSection>
-          <ProjectCard>
-            <ProjectImage style={{ backgroundColor: 'var(--color-purple-dark)' }}>
-              <ProjectOverlay style={{ backgroundImage: `url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` }} />
-              <ProjectIcon className="fab fa-discord" />
-            </ProjectImage>
-            <ProjectContent>
-              <ProjectTitle>Discord Bot Using LLM API</ProjectTitle>
-              <ProjectDescription>
-                A Discord bot leveraging GPT-3.5/GPT-4 API with image generation, math reasoning, and OCR capabilities.
-              </ProjectDescription>
-              <ProjectLink to="/project1">Learn more →</ProjectLink>
-            </ProjectContent>
-          </ProjectCard>
+        <FeaturedSection>
+          <SectionTitle>Featured Projects</SectionTitle>
           
-          <ProjectCard>
-            <ProjectImage style={{ backgroundColor: 'var(--color-pink)' }}>
-              <ProjectOverlay style={{ backgroundImage: `url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` }} />
-              <ProjectIcon className="fas fa-users" />
-            </ProjectImage>
-            <ProjectContent>
-              <ProjectTitle>Zone AI – Social Media for Students</ProjectTitle>
-              <ProjectDescription>
-                A social media platform for students with integrated AI tools for study assistance.
-              </ProjectDescription>
-              <ProjectLink to="/project2">Learn more →</ProjectLink>
-            </ProjectContent>
-          </ProjectCard>
-        </ProjectsSection>
+          <ArticlesList>
+            <Article>
+              <ArticleImage>
+                <ArticleOverlay style={{ 
+                  backgroundImage: `url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` 
+                }} />
+                <IconContainer>
+                  <i className="fab fa-discord"></i>
+                </IconContainer>
+              </ArticleImage>
+              <ArticleContent>
+                <ArticleTitle>Discord Bot Using LLM API</ArticleTitle>
+                <ArticleDescription>
+                  A sophisticated Discord bot that harnesses the power of advanced language models through GPT-3.5/GPT-4 API. This bot offers extensive capabilities including natural language processing, image generation, mathematical reasoning, and optical character recognition to enhance user interactions.
+                </ArticleDescription>
+                <ReadMoreLink to="/project1">
+                  Read Case Study <i className="fas fa-arrow-right"></i>
+                </ReadMoreLink>
+              </ArticleContent>
+            </Article>
+            
+            <Article>
+              <ArticleImage>
+                <ArticleOverlay style={{ 
+                  backgroundImage: `url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` 
+                }} />
+                <IconContainer>
+                  <i className="fas fa-users"></i>
+                </IconContainer>
+              </ArticleImage>
+              <ArticleContent>
+                <ArticleTitle>Zone AI – Social Media for Students</ArticleTitle>
+                <ArticleDescription>
+                  An innovative social media platform specifically designed for students that seamlessly integrates AI-powered study assistance tools. Zone AI creates a collaborative environment where students can connect, share resources, and leverage artificial intelligence to enhance their learning experience.
+                </ArticleDescription>
+                <ReadMoreLink to="/project2">
+                  Read Case Study <i className="fas fa-arrow-right"></i>
+                </ReadMoreLink>
+              </ArticleContent>
+            </Article>
+          </ArticlesList>
+        </FeaturedSection>
         
-        <CVSection>
-          <CVTitle>My Curriculum Vitae</CVTitle>
-          <CVThumbnail onClick={() => setShowCVModal(true)}>
-            <img src={cvThumbnail} alt="CV Preview" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-          </CVThumbnail>
-          <CVPreviewText>Click to view my full CV</CVPreviewText>
-        </CVSection>
+        <Sidebar>
+          <SidebarWidget>
+            <WidgetTitle>My Curriculum Vitae</WidgetTitle>
+            <CVPreview onClick={() => setShowCVModal(true)}>
+              <img src={cvThumbnail} alt="CV Preview" />
+              <CVOverlay>
+                <span>View CV</span>
+              </CVOverlay>
+            </CVPreview>
+          </SidebarWidget>
+          
+          <SidebarWidget>
+            <WidgetTitle>Connect With Me</WidgetTitle>
+            <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', marginTop: '20px' }}>
+              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+                <i className="fab fa-github"></i>
+              </a>
+              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+                <i className="fab fa-linkedin"></i>
+              </a>
+              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+                <i className="fab fa-twitter"></i>
+              </a>
+              <a href="#" style={{ color: 'var(--color-text)', fontSize: '24px', transition: 'color 0.2s' }}>
+                <i className="fas fa-envelope"></i>
+              </a>
+            </div>
+          </SidebarWidget>
+        </Sidebar>
       </MainContent>
       
       {showCVModal && (
         <ModalBackdrop onClick={() => setShowCVModal(false)}>
           <ModalContent onClick={(e) => e.stopPropagation()}>
-            <CloseButton onClick={() => setShowCVModal(false)}>×</CloseButton>
+            <CloseButton onClick={() => setShowCVModal(false)}>
+              <i className="fas fa-times"></i>
+            </CloseButton>
             <PDFEmbed src={cvFile} title="CV" />
             <DownloadButton href={cvFile} download="cv_chems_ennajari.pdf">
               <i className="fas fa-download"></i> Download CV
