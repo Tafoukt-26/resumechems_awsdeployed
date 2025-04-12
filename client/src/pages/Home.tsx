@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-import cvFile from '../assets/files/cv_chems_en.pdf';
 import cvThumbnail from '../assets/images/cv_thumbnail.png';
 
 const HomeContainer = styled.div`
@@ -352,10 +351,71 @@ const CloseButton = styled.button`
   }
 `;
 
-const PDFEmbed = styled.iframe`
+const CVContainer = styled.div`
   width: 100%;
   height: 100%;
-  border: none;
+  padding: 20px;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--color-text);
+`;
+
+const CVHeader = styled.div`
+  text-align: center;
+  margin-bottom: 30px;
+`;
+
+const CVName = styled.h2`
+  font-size: 2rem;
+  color: var(--color-heading);
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+`;
+
+const CVContact = styled.div`
+  margin-top: 15px;
+  line-height: 1.5;
+`;
+
+const CVSection = styled.div`
+  margin-bottom: 25px;
+`;
+
+const CVSectionTitle = styled.h3`
+  font-size: 1.3rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border);
+`;
+
+const CVItem = styled.div`
+  margin-bottom: 18px;
+`;
+
+const CVItemTitle = styled.div`
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+`;
+
+const CVItemSubtitle = styled.div`
+  font-style: italic;
+  margin-bottom: 6px;
+  color: var(--color-text-light);
+`;
+
+const CVList = styled.ul`
+  list-style-type: disc;
+  padding-left: 20px;
+  margin-top: 6px;
+  
+  li {
+    margin-bottom: 4px;
+  }
 `;
 
 const DownloadButton = styled.a`
@@ -475,10 +535,101 @@ const Home = () => {
             <CloseButton onClick={() => setShowCVModal(false)}>
               <i className="fas fa-times"></i>
             </CloseButton>
-            <PDFEmbed src={cvFile} title="CV" />
-            <DownloadButton href={cvFile} download="cv_chems_en.pdf">
-              <i className="fas fa-download"></i> Download CV
-            </DownloadButton>
+            <CVContainer>
+              <CVHeader>
+                <CVName>CHEMS-EDDOHA ENNAJARI</CVName>
+                <CVContact>
+                  <p>https://resume-chems.replit.app/</p>
+                  <p>514-699-6205 | chems.ennajari@gmail.com</p>
+                  <p>linkedin.com/in/chems-eddoha-ennajari</p>
+                </CVContact>
+              </CVHeader>
+              
+              <CVSection>
+                <CVSectionTitle>Education</CVSectionTitle>
+                <CVList>
+                  <li>Bachelor's in Computer Science, University of Montreal, Montreal (Expected May 2025)</li>
+                  <li>High School Diploma: Math-Computer Science, CNED, France (Obtained June 2021)</li>
+                </CVList>
+              </CVSection>
+              
+              <CVSection>
+                <CVSectionTitle>Professional Experience</CVSectionTitle>
+                <CVItem>
+                  <CVItemTitle>
+                    <span>Computer Science Research Internship</span>
+                    <span>University of Montreal, Montreal</span>
+                  </CVItemTitle>
+                  <CVItemSubtitle>June 2023 - July 2023</CVItemSubtitle>
+                  <CVList>
+                    <li>Assisted researchers by finding and summarizing articles.</li>
+                    <li>Provided valuable ideas and improved my research skills.</li>
+                  </CVList>
+                </CVItem>
+                
+                <CVItem>
+                  <CVItemTitle>
+                    <span>Technical Support</span>
+                    <span>University of Montreal, Montreal</span>
+                  </CVItemTitle>
+                  <CVItemSubtitle>January 2022 - December 2022</CVItemSubtitle>
+                  <CVList>
+                    <li>Handled network connection issues by performing necessary checks.</li>
+                    <li>Configured and set up new equipment by conducting functionality tests.</li>
+                  </CVList>
+                </CVItem>
+              </CVSection>
+              
+              <CVSection>
+                <CVSectionTitle>Technical Skills</CVSectionTitle>
+                <CVList>
+                  <li>Programming Languages: Python, C, Java, JavaScript, HTML/CSS, SQL/NoSQL, R, Haskell</li>
+                  <li>Technologies and Tools: Visual Studio, Linux, SQL, GIT, Office 365 Suite</li>
+                  <li>Other Skills: Algorithms, Data Manipulation, Model Fine-Tuning and Deployment, Open Source LLM Models, RAG</li>
+                </CVList>
+              </CVSection>
+              
+              <CVSection>
+                <CVSectionTitle>Personal Projects</CVSectionTitle>
+                <CVItem>
+                  <CVItemTitle>
+                    <span>Discord Bot Using LLM API</span>
+                    <span>Winter 2023</span>
+                  </CVItemTitle>
+                  <CVList>
+                    <li>Developed a Discord bot using GPT-3.5/GPT-4 API.</li>
+                    <li>Fine-tuned and deployed the model; processing images, PDFs, audio, Excel files, and all UTF-8 files.</li>
+                    <li>Implemented commands: !t2i (image generation), !wa (WolframAlpha API for better mathematical reasoning), !mp (Mathpix API for better recognition of chemical structures and mathematical equations with OCR).</li>
+                    <li>Gained 2M views, featured on Reddit with thousands of student requests to use the bot.</li>
+                    <li>Integrated Google OCR API.</li>
+                  </CVList>
+                </CVItem>
+                
+                <CVItem>
+                  <CVItemTitle>
+                    <span>Zone AI – Social Media Project for Students</span>
+                    <span>Summer 2023 - present</span>
+                  </CVItemTitle>
+                  <CVList>
+                    <li>Launched a social media platform focused on students.</li>
+                    <li>Integrated AI tools for study assistance and deployment.</li>
+                    <li>Used Next.js, Node.js, React, JavaScript, Python, Tailwind, Firestore.</li>
+                    <li>Features: video/audio calls, note-taking, calendar, file manager, text communication.</li>
+                    <li>Integrated with Moodle API for course assistance.</li>
+                  </CVList>
+                </CVItem>
+              </CVSection>
+              
+              <CVSection>
+                <CVSectionTitle>Languages</CVSectionTitle>
+                <CVList>
+                  <li>French: Proficient (C2)</li>
+                  <li>English: Proficient (C2)</li>
+                  <li>Arabic: Proficient (C2)</li>
+                  <li>Korean: Beginner (A1)</li>
+                </CVList>
+              </CVSection>
+            </CVContainer>
           </ModalContent>
         </ModalBackdrop>
       )}
