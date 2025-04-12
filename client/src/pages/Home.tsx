@@ -144,37 +144,7 @@ const Article = styled.article`
   }
 `;
 
-const ArticleImage = styled.div`
-  height: 150px;
-  background-position: center;
-  background-size: cover;
-  position: relative;
-  overflow: hidden;
-`;
-
-const ArticleOverlay = styled.div`
-  position: absolute;
-  inset: 0;
-  opacity: 0.15;
-  background-size: cover;
-  background-position: center;
-`;
-
-const IconContainer = styled.div`
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background-color: var(--color-primary);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-size: 16px;
-  box-shadow: var(--shadow-soft);
-`;
+// Removed ArticleImage, ArticleOverlay, and IconContainer styles as they're no longer needed
 
 const ArticleContent = styled.div`
   padding: 30px;
@@ -557,14 +527,6 @@ const Home = () => {
           
           <ArticlesList>
             <Article>
-              <ArticleImage>
-                <ArticleOverlay style={{ 
-                  backgroundImage: `url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` 
-                }} />
-                <IconContainer>
-                  <i className="fab fa-discord"></i>
-                </IconContainer>
-              </ArticleImage>
               <ArticleContent>
                 <ArticleTitle>Discord Bot Using LLM API</ArticleTitle>
                 <ArticleDescription>
@@ -577,14 +539,6 @@ const Home = () => {
             </Article>
             
             <Article>
-              <ArticleImage>
-                <ArticleOverlay style={{ 
-                  backgroundImage: `url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')` 
-                }} />
-                <IconContainer>
-                  <i className="fas fa-users"></i>
-                </IconContainer>
-              </ArticleImage>
               <ArticleContent>
                 <ArticleTitle>Zone AI – Social Media for Students</ArticleTitle>
                 <ArticleDescription>
