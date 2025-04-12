@@ -9,26 +9,33 @@ const GameContainer = styled.div`
   align-items: center;
   justify-content: center;
   min-height: 80vh;
-  padding: 40px 20px;
-  max-width: 1000px;
+  padding: 20px;
+  max-width: 1200px;
   margin: 0 auto;
+  font-family: 'Nunito Sans', sans-serif;
+  
+  @media (min-width: 768px) {
+    padding: 40px 30px;
+  }
 `;
 
 const GameTitle = styled.h1`
   font-size: 2.5rem;
   margin-bottom: 20px;
-  color: #50fa7b;
+  color: var(--color-heading);
   font-weight: 600;
   letter-spacing: 1px;
   text-align: center;
+  font-family: 'Playfair Display', serif;
 `;
 
 const GameDescription = styled.p`
   max-width: 800px;
   text-align: center;
   margin-bottom: 30px;
-  color: #f8f8f2;
+  color: var(--color-text);
   font-size: 1.2rem;
+  font-family: 'Nunito Sans', sans-serif;
 `;
 
 const GameLayout = styled.div`
@@ -55,18 +62,19 @@ const GameInstructionsPanel = styled.div`
 `;
 
 const GameCanvasContainer = styled.div`
-  border: 4px solid #50fa7b;
+  border: 4px solid var(--color-primary-dark);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-medium);
   width: 100%;
   max-width: 900px;
   height: 650px;
   transition: transform 0.3s, box-shadow 0.3s;
+  background-color: var(--color-background);
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-large);
   }
   
   canvas {
@@ -85,18 +93,20 @@ const ControlsContainer = styled.div`
 `;
 
 const ControlBox = styled.div`
-  background-color: #282a36;
+  background-color: var(--color-background);
   padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  border-left: 3px solid #50fa7b;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  border-left: 3px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
 `;
 
 const ControlTitle = styled.h3`
-  color: #ff79c6;
+  color: var(--color-heading);
   font-weight: bold;
   margin-bottom: 15px;
   text-align: center;
+  font-family: 'Playfair Display', serif;
 `;
 
 const ControlsGrid = styled.div`
@@ -107,17 +117,18 @@ const ControlsGrid = styled.div`
 `;
 
 const ControlButton = styled.div`
-  background-color: #44475a;
+  background-color: var(--color-accent);
   padding: 8px;
   border-radius: 4px;
-  color: #f8f8f2;
+  color: var(--color-text);
   font-weight: bold;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
   
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-primary-light);
   }
 `;
 
@@ -131,37 +142,40 @@ const FeaturesContainer = styled.div`
 `;
 
 const FeatureBox = styled.div`
-  background-color: #282a36;
-  padding: 16px;
-  border-radius: 8px;
+  background-color: var(--color-background);
+  padding: 20px;
+  border-radius: 12px;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  border-top: 2px solid #50fa7b;
+  box-shadow: var(--shadow-soft);
+  border-top: 2px solid var(--color-primary);
   transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--color-border);
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-medium);
   }
 `;
 
 const FeatureIcon = styled.div`
-  color: #50fa7b;
+  color: var(--color-primary-dark);
   font-size: 1.3rem;
   margin-bottom: 10px;
 `;
 
 const FeatureTitle = styled.h3`
-  color: #ff79c6;
+  color: var(--color-heading);
   font-weight: bold;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
   font-size: 1.1rem;
+  font-family: 'Playfair Display', serif;
 `;
 
 const FeatureDescription = styled.p`
   font-size: 0.9rem;
-  color: #f8f8f2;
+  color: var(--color-text);
   line-height: 1.5;
+  font-family: 'Nunito Sans', sans-serif;
 `;
 
 const GameWorld = () => {
