@@ -95,6 +95,7 @@ const ContactItem = styled.div`
   padding: 10px 15px;
   border-radius: 6px;
   transition: transform 0.2s;
+  color: white;
   
   &:hover {
     transform: translateY(-2px);
