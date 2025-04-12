@@ -1,7 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
+import { Document, Page, pdfjs } from 'react-pdf';
 import cvThumbnail from '../assets/images/cv_thumbnail.png';
+import cvFile from '../assets/files/cv_chems_en.pdf';
+
+// Initialize PDF.js worker
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
 const HomeContainer = styled.div`
   max-width: 1200px;
@@ -448,8 +453,162 @@ const DownloadButton = styled.a`
   }
 `;
 
+// PDF styles
+const PDFContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+`;
+
+const PDFDocumentContainer = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  overflow: auto;
+  
+  .react-pdf__Document {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .react-pdf__Page {
+    margin-bottom: 10px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .react-pdf__Page__canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+`;
+
+const PDFLoader = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  width: 100%;
+  color: var(--color-text-light);
+  
+  i {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+  }
+`;
+
+const PaginationControls = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  gap: 10px;
+`;
+
+const PageButton = styled.button`
+  background-color: white;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      background-color: white;
+      color: inherit;
+    }
+  }
+`;
+
+const PageCounter = styled.span`
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 14px;
+`;
+
+const ToggleViewButton = styled.button`
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: white;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  
+  &:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+  }
+  
+  i {
+    margin-right: 5px;
+  }
+`;
+
 const Home = () => {
   const [showCVModal, setShowCVModal] = useState(false);
+  const [numPages, setNumPages] = useState<number | null>(null);
+  const [pageNumber, setPageNumber] = useState(1);
+  const [isPdfLoading, setIsPdfLoading] = useState(true);
+  const [viewMode, setViewMode] = useState<'pdf' | 'text'>('pdf');
+
+  // Reset states when modal opens
+  useEffect(() => {
+    if (showCVModal) {
+      setPageNumber(1);
+      setIsPdfLoading(true);
+    }
+  }, [showCVModal]);
+
+  function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
+    setNumPages(numPages);
+    setIsPdfLoading(false);
+  }
+
+  function changePage(offset: number) {
+    setPageNumber(prevPageNumber => prevPageNumber + offset);
+  }
+
+  function previousPage() {
+    changePage(-1);
+  }
+
+  function nextPage() {
+    changePage(1);
+  }
+
+  function toggleViewMode() {
+    setViewMode(prevMode => prevMode === 'pdf' ? 'text' : 'pdf');
+  }
 
   return (
     <HomeContainer>
