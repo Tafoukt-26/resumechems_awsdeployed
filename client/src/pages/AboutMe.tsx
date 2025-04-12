@@ -102,7 +102,7 @@ const ContactItem = styled.div`
   
   i {
     margin-right: 10px;
-    color: var(--color-primary);
+    color: white;
   }
 `;
 
