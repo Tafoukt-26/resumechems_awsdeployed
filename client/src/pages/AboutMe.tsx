@@ -351,18 +351,25 @@ const AboutMe: React.FC = () => {
       </ProfileSection>
       
       <SectionTitle>Education</SectionTitle>
-      <div style={{ 
-        backgroundColor: 'var(--color-secondary)', 
-        padding: '20px',
-        borderRadius: '8px',
-        boxShadow: 'var(--shadow-soft)'
-      }}>
-        <h3 style={{ color: 'var(--color-primary)', fontFamily: 'Trebuchet MS, sans-serif' }}>Bachelor of Computer Science</h3>
-        <p style={{ marginBottom: '15px', color: 'var(--color-text)', fontFamily: 'Georgia, serif' }}>University of Montreal | Expected May 2024</p>
+      <SkillGrid>
+        <SkillCategory>
+          <CategoryTitle>Bachelor of Computer Science</CategoryTitle>
+          <SkillList>
+            <SkillItem>University of Montreal</SkillItem>
+            <SkillItem>Expected May 2024</SkillItem>
+            <SkillItem>Focus on AI and Software Engineering</SkillItem>
+          </SkillList>
+        </SkillCategory>
         
-        <h3 style={{ marginTop: '20px', color: 'var(--color-primary)', fontFamily: 'Trebuchet MS, sans-serif' }}>Baccalaureate: Math-Computer Science</h3>
-        <p style={{ color: 'var(--color-text)', fontFamily: 'Georgia, serif' }}>CNED, France | Obtained June 2021</p>
-      </div>
+        <SkillCategory>
+          <CategoryTitle>Baccalaureate: Math-Computer Science</CategoryTitle>
+          <SkillList>
+            <SkillItem>CNED, France</SkillItem>
+            <SkillItem>Obtained June 2021</SkillItem>
+            <SkillItem>Advanced mathematics and computer theory</SkillItem>
+          </SkillList>
+        </SkillCategory>
+      </SkillGrid>
       
       <SectionTitle>Technical Skills</SectionTitle>
       <SkillGrid>
