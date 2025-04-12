@@ -376,7 +376,7 @@ const AboutMe: React.FC = () => {
         </SkillCategory>
         
         <SkillCategory>
-          <CategoryTitle>Technologies & Tools</CategoryTitle>
+          <CategoryTitle>Technologies and Tools</CategoryTitle>
           <SkillList>
             <SkillItem>Visual Studio</SkillItem>
             <SkillItem>Linux</SkillItem>
@@ -392,8 +392,8 @@ const AboutMe: React.FC = () => {
             <SkillItem>Algorithms</SkillItem>
             <SkillItem>Data Manipulation</SkillItem>
             <SkillItem>Model Refinement and Deployment</SkillItem>
-            <SkillItem>Open source LLM models</SkillItem>
-            <SkillItem>RAG (Retrieval-Augmented Generation)</SkillItem>
+            <SkillItem>Open Source LLM Models</SkillItem>
+            <SkillItem>RAG</SkillItem>
           </SkillList>
         </SkillCategory>
       </SkillGrid>
