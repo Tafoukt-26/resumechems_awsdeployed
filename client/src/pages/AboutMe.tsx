@@ -383,6 +383,11 @@ const AboutMe: React.FC = () => {
             <SkillItem>SQL</SkillItem>
             <SkillItem>GIT</SkillItem>
             <SkillItem>Office 360 Suite</SkillItem>
+            <SkillItem>Next.js</SkillItem>
+            <SkillItem>Node.js</SkillItem>
+            <SkillItem>React</SkillItem>
+            <SkillItem>Tailwind CSS</SkillItem>
+            <SkillItem>Firestore</SkillItem>
           </SkillList>
         </SkillCategory>
         
@@ -394,6 +399,21 @@ const AboutMe: React.FC = () => {
             <SkillItem>Model Refinement and Deployment</SkillItem>
             <SkillItem>Open Source LLM Models</SkillItem>
             <SkillItem>RAG</SkillItem>
+          </SkillList>
+        </SkillCategory>
+        
+        <SkillCategory>
+          <CategoryTitle>APIs and Libraries</CategoryTitle>
+          <SkillList>
+            <SkillItem>Moodle API (Python)</SkillItem>
+            <SkillItem>Discord.py</SkillItem>
+            <SkillItem>OpenAI API</SkillItem>
+            <SkillItem>Google Cloud Vision</SkillItem>
+            <SkillItem>Mathpix</SkillItem>
+            <SkillItem>Wolfram Alpha</SkillItem>
+            <SkillItem>PyPDF2</SkillItem>
+            <SkillItem>Pandas</SkillItem>
+            <SkillItem>Multiprocessing</SkillItem>
           </SkillList>
         </SkillCategory>
       </SkillGrid>
