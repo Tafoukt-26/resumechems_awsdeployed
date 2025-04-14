@@ -130,10 +130,11 @@ const SectionTitle = styled.h2`
 `;
 
 const SkillGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   margin-top: 30px;
+  justify-content: space-between;
 `;
 
 const SkillCategory = styled.div`
@@ -142,6 +143,17 @@ const SkillCategory = styled.div`
   padding: 20px;
   box-shadow: var(--shadow-soft);
   transition: transform 0.3s, box-shadow 0.3s;
+  flex: 1;
+  min-width: 220px;
+  max-width: calc(25% - 15px);
+  
+  @media (max-width: 1200px) {
+    max-width: calc(50% - 10px);
+  }
+  
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
   
   &:hover {
     transform: translateY(-5px);
@@ -351,13 +363,15 @@ const AboutMe: React.FC = () => {
       </ProfileSection>
       
       <SectionTitle>Education</SectionTitle>
-      <SkillCategory>
-        <CategoryTitle>Bachelor of Computer Science</CategoryTitle>
-        <p style={{ color: 'var(--color-text)', marginBottom: '20px' }}>University of Montreal | Expected May 2024</p>
-        
-        <CategoryTitle>Baccalaureate: Math-Computer Science</CategoryTitle>
-        <p style={{ color: 'var(--color-text)' }}>CNED, France | Obtained June 2021</p>
-      </SkillCategory>
+      <div style={{ maxWidth: '100%', width: '100%' }}>
+        <SkillCategory style={{ maxWidth: '100%' }}>
+          <CategoryTitle>Bachelor of Computer Science</CategoryTitle>
+          <p style={{ color: 'var(--color-text)', marginBottom: '20px' }}>University of Montreal | Expected May 2024</p>
+          
+          <CategoryTitle>Baccalaureate: Math-Computer Science</CategoryTitle>
+          <p style={{ color: 'var(--color-text)' }}>CNED, France | Obtained June 2021</p>
+        </SkillCategory>
+      </div>
       
       <SectionTitle>Technical Skills</SectionTitle>
       <SkillGrid>
