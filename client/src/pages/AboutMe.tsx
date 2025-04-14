@@ -366,7 +366,7 @@ const AboutMe: React.FC = () => {
       <div style={{ maxWidth: '100%', width: '100%' }}>
         <SkillCategory style={{ maxWidth: '100%' }}>
           <CategoryTitle>Bachelor of Computer Science</CategoryTitle>
-          <p style={{ color: 'var(--color-text)', marginBottom: '20px' }}>University of Montreal | Expected May 2024</p>
+          <p style={{ color: 'var(--color-text)', marginBottom: '20px' }}>University of Montreal | Expected May 2025</p>
           
           <CategoryTitle>Baccalaureate: Math-Computer Science</CategoryTitle>
           <p style={{ color: 'var(--color-text)' }}>CNED, France | Obtained June 2021</p>
