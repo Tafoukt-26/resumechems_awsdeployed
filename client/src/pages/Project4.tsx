@@ -260,19 +260,17 @@ const Project4: React.FC = () => {
         <FeatureGrid>
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Real-Time Dashboard</FeatureTitle>
+            <FeatureTitle>Firebase Firestore Real-Time Features</FeatureTitle>
             <FeatureDescription>
-              Interactive charts tracking multiple diseases with weekly summaries, color-coded legends, 
-              and historical trend analysis spanning multiple months.
-            </FeatureDescription>
-          </FeatureCard>
-          
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Data Management</FeatureTitle>
-            <FeatureDescription>
-              Comprehensive disease registry with category-based organization, individual disease management, 
-              and real-time case count tracking with automated validation.
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
+                <li>Firebase Firestore real-time synchronization powering instant data updates</li>
+                <li>Live Firebase listeners for disease tracking</li>
+                <li>Firestore subscriptions automatically updating weekly summary cards</li>
+                <li>Real-time case count synchronization for the color-coded legend</li>
+                <li>Firebase-powered granular weekly data points for historical analysis</li>
+                <li>Firestore real-time listeners providing automated timestamp tracking</li>
+                <li>Firebase Firestore's real-time database capabilities for live updates without page refresh</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
           
