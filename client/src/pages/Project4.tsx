@@ -260,45 +260,60 @@ const Project4: React.FC = () => {
         <FeatureGrid>
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Real-Time Data</FeatureTitle>
+            <FeatureTitle>Firebase Firestore Real-Time Features</FeatureTitle>
             <FeatureDescription>
-              Firebase Firestore with live listeners, instant updates, and real-time disease tracking across all users.
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
+                <li>Firebase Firestore real-time synchronization powering instant data updates</li>
+                <li>Live Firebase listeners for disease tracking</li>
+                <li>Firestore subscriptions automatically updating weekly summary cards</li>
+                <li>Real-time case count synchronization for the color-coded legend</li>
+                <li>Firebase-powered granular weekly data points for historical analysis</li>
+                <li>Firestore real-time listeners providing automated timestamp tracking</li>
+                <li>Firebase Firestore's real-time database capabilities for live updates without page refresh</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
           
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Reports & Analytics</FeatureTitle>
+            <FeatureTitle>Advanced Reporting</FeatureTitle>
             <FeatureDescription>
-              Custom dashboards, trend analysis, PDF exports, and statistical comparisons.
+              Statistical dashboard with customizable filters, trend analysis, professional PDF export, 
+              and month-over-month comparisons for comprehensive insights.
             </FeatureDescription>
           </FeatureCard>
           
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Security</FeatureTitle>
+            <FeatureTitle>Security & Access</FeatureTitle>
             <FeatureDescription>
-              Firebase authentication, protected routes, and role-based access control.
+              Enterprise-grade Firebase authentication, protected routes with session persistence, 
+              multi-user support with role-based access control.
             </FeatureDescription>
           </FeatureCard>
         </FeatureGrid>
       </FeatureSection>
       <div style={{ marginTop: '40px', padding: '20px', backgroundColor: 'var(--color-card-background)', borderRadius: '8px', border: '1px solid var(--color-border)' }}>
-        <SectionTitle>Technical Stack</SectionTitle>
+        <SectionTitle>Technical Highlights</SectionTitle>
         <FeatureList>
-          <FeatureItem><strong>Database:</strong> Firestore collections with real-time sync</FeatureItem>
-          <FeatureItem><strong>Languages:</strong> English/French with dynamic switching</FeatureItem>
-          <FeatureItem><strong>Security:</strong> Firebase auth with data validation</FeatureItem>
+          <FeatureItem><strong>Database Architecture:</strong> Optimized Firestore collections for users, diseases, data entries, and categories</FeatureItem>
+          <FeatureItem><strong>Real-time Synchronization:</strong> Live data updates without page refresh across all connected users</FeatureItem>
+          <FeatureItem><strong>International Support:</strong> Dynamic language switching with persistent preferences and localized medical terminology</FeatureItem>
+          <FeatureItem><strong>Healthcare Compliance:</strong> Production-ready security practices with data validation and integrity checks</FeatureItem>
         </FeatureList>
       </div>
       <FeatureSection>
-        <SectionTitle>Planned Features</SectionTitle>
+        <SectionTitle>Most Impactful Next Steps</SectionTitle>
+        <p style={{ color: 'var(--color-text)', marginBottom: '20px', lineHeight: '1.6' }}>
+          For immediate portfolio enhancement, the following features are prioritized to demonstrate advanced healthcare development skills:
+        </p>
         <FeatureGrid>
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Disease Mapping</FeatureTitle>
+            <FeatureTitle>Geographic Mapping</FeatureTitle>
             <FeatureDescription>
-              Interactive maps with outbreak tracking and heat map visualization.
+              Visual disease outbreak mapping with GIS integration. Interactive maps showing disease distribution patterns 
+              across regions with heat maps and cluster analysis for epidemiological insights.
             </FeatureDescription>
           </FeatureCard>
           
@@ -306,15 +321,35 @@ const Project4: React.FC = () => {
             <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Alert System</FeatureTitle>
             <FeatureDescription>
-              Automated notifications for disease thresholds and outbreak detection.
+              Real-time notifications for disease threshold breaches and outbreak detection. Automated alerts 
+              for healthcare professionals with customizable severity levels and escalation protocols.
             </FeatureDescription>
           </FeatureCard>
           
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>User Roles</FeatureTitle>
+            <FeatureTitle>Role-based Access</FeatureTitle>
             <FeatureDescription>
-              Granular permissions for doctors, admins, and health officials.
+              Enterprise security with granular permissions for doctors, administrators, and public health officials. 
+              Demonstrates understanding of healthcare data privacy and organizational hierarchies.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureIcon>⟐</FeatureIcon>
+            <FeatureTitle>Mobile Responsive Improvements</FeatureTitle>
+            <FeatureDescription>
+              Enhanced mobile interface with touch-optimized charts and offline data entry capabilities. 
+              Progressive Web App features for field healthcare workers in remote locations.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureIcon>⟐</FeatureIcon>
+            <FeatureTitle>Advanced PDF Reports</FeatureTitle>
+            <FeatureDescription>
+              Professional epidemiological reports with statistical analysis, trend predictions, and 
+              regulatory compliance formatting. Automated report generation with custom branding and data visualizations.
             </FeatureDescription>
           </FeatureCard>
         </FeatureGrid>
