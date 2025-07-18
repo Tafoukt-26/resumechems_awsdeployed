@@ -226,14 +226,12 @@ const Project4: React.FC = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            I designed and built a comprehensive healthcare analytics platform that enables medical professionals 
-            to monitor disease trends, manage patient data, and generate reports for informed decision-making. 
-            The platform features a modern interface with enterprise-grade security and real-time data synchronization.
+            I designed and built a <strong>healthcare analytics platform</strong> that helps medical professionals 
+            monitor disease trends, manage patient data, and generate reports for better decision-making. 
+            The platform features a modern interface with <strong>enterprise-grade security</strong> and <strong>real-time data updates</strong>.
           </p>
           <p>
-            What started as a personal project to address healthcare data management challenges has evolved into 
-            a production-ready solution supporting multilingual environments and scaling to serve multiple 
-            healthcare facilities simultaneously.
+            What started as a personal project to solve healthcare data challenges evolved into a <strong>production-ready solution</strong> supporting multiple languages and healthcare facilities simultaneously.
           </p>
           
           <SectionTitle>Technology Stack</SectionTitle>
