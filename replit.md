@@ -23,6 +23,7 @@ An innovative interactive portfolio website that transforms professional project
   - `GameWorld.tsx` - Interactive game-style experience
   - `Project1.tsx` - Discord Bot project showcase
   - `Project2.tsx` - Zone AI project showcase
+  - `Project3.tsx` - CycleCompass AI project showcase
   - `AboutMe.tsx` - Personal information and skills
 
 ### Key Features
@@ -35,6 +36,13 @@ An innovative interactive portfolio website that transforms professional project
 ## Recent Changes
 
 ### January 18, 2025
+- **Added CycleCompass AI project**: Created comprehensive project showcase for AI-powered period tracking application
+  - Built detailed Project3.tsx component with technology stack, features, and code examples
+  - Added AI prediction engine and pattern recognition code snippets
+  - Included development progress tracking with completed/in-progress sections
+  - Added project metrics and technical innovations showcase
+  - Updated navigation dropdown to include "CycleCompass AI" option
+  - Added routing support for /project3 path
 - **Updated graduation date**: Changed "Expected May 2024" to "Expected May 2025" in AboutMe.tsx
 - **Implemented dropdown navigation**: Replaced individual project buttons with a unified "Projects" dropdown
   - Added dropdown functionality for desktop navigation
@@ -51,7 +59,8 @@ Header Navigation:
 ├── Play Game
 ├── Projects (Dropdown)
 │   ├── Discord Bot
-│   └── Zone AI
+│   ├── Zone AI
+│   └── CycleCompass AI
 └── About Me
 ```
 
