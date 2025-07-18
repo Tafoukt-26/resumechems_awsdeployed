@@ -194,9 +194,8 @@ const Project4: React.FC = () => {
         <ProjectSubtitle>
           Healthcare Analytics Platform for disease tracking, visualization, and real-time insights for medical professionals
         </ProjectSubtitle>
-        <StatusBadge>Work in Progress</StatusBadge>
+        <StatusBadge>Actively in Development</StatusBadge>
       </ProjectHeader>
-
       <ProjectContent>
         <ProjectDescription>
           <p>
@@ -238,7 +237,6 @@ const Project4: React.FC = () => {
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
-
       <MetricsGrid>
         <MetricCard>
           <MetricValue>9+</MetricValue>
@@ -257,7 +255,6 @@ const Project4: React.FC = () => {
           <MetricLabel>Security Grade</MetricLabel>
         </MetricCard>
       </MetricsGrid>
-
       <FeatureSection>
         <SectionTitle>Core Capabilities</SectionTitle>
         <FeatureGrid>
@@ -298,7 +295,6 @@ const Project4: React.FC = () => {
           </FeatureCard>
         </FeatureGrid>
       </FeatureSection>
-
       <div style={{ marginTop: '40px', padding: '20px', backgroundColor: 'var(--color-card-background)', borderRadius: '8px', border: '1px solid var(--color-border)' }}>
         <SectionTitle>Technical Highlights</SectionTitle>
         <FeatureList>
@@ -308,7 +304,6 @@ const Project4: React.FC = () => {
           <FeatureItem><strong>Healthcare Compliance:</strong> Production-ready security practices with data validation and integrity checks</FeatureItem>
         </FeatureList>
       </div>
-
       <FeatureSection>
         <SectionTitle>Most Impactful Next Steps</SectionTitle>
         <p style={{ color: 'var(--color-text)', marginBottom: '20px', lineHeight: '1.6' }}>
