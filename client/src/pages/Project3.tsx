@@ -331,42 +331,7 @@ const Project3: React.FC = () => {
           <MetricLabel>Project Completion</MetricLabel>
         </MetricCard>
       </MetricsGrid>
-      <CodeSection>
-        <CodeTitle>AI Prediction Engine</CodeTitle>
-        <CodeBlock>{`async generatePrediction(userId: string): Promise<AIAnalysisOutput | null> {
-  try {
-    // Optimized data access - minimal database reads
-    const analysisInput = await databaseService.getDataForAIAnalysis(userId);
-    if (!analysisInput) return null;
-
-    // Run ML analysis with cached model parameters
-    const analysisOutput = await this.runAIAnalysis(analysisInput);
-    
-    // Batch processing - single write operation
-    await databaseService.processAIAnalysis(analysisOutput, userId);
-    
-    return analysisOutput;
-  } catch (error) {
-    console.error(\`AI analysis failed:\`, error);
-    return null;
-  }
-}`}</CodeBlock>
-      </CodeSection>
-      <CodeSection>
-        <CodeTitle>Advanced Pattern Recognition</CodeTitle>
-        <CodeBlock>{`private analyzeCyclePatterns(cycles: Cycle[], model: AIModel) {
-  const lengths = cycles.map(c => c.length);
-  const averageLength = lengths.reduce((sum, len) => sum + len, 0) / lengths.length;
-  const variance = this.calculateVariance(lengths, averageLength);
-  const regularity = Math.max(0, 1 - (variance / (averageLength * averageLength)));
-
-  // Advanced trend detection and anomaly identification
-  const trend = this.detectCycleTrend(cycles.slice(0, 3));
-  const anomalies = this.detectCycleAnomalies(cycles, model);
-
-  return { averageLength, regularity, trend, anomalies };
-}`}</CodeBlock>
-      </CodeSection>
+      
       <ProgressSection>
         <SectionTitle>Development Progress</SectionTitle>
         <ProgressGrid>
