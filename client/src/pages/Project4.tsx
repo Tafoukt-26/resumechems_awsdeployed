@@ -295,15 +295,6 @@ const Project4: React.FC = () => {
           </FeatureCard>
         </FeatureGrid>
       </FeatureSection>
-      <div style={{ marginTop: '40px', padding: '20px', backgroundColor: 'var(--color-card-background)', borderRadius: '8px', border: '1px solid var(--color-border)' }}>
-        <SectionTitle>Technical Highlights</SectionTitle>
-        <FeatureList>
-          <FeatureItem><strong>Database Architecture:</strong> Optimized Firestore collections for users, diseases, data entries, and categories</FeatureItem>
-          <FeatureItem><strong>Real-time Synchronization:</strong> Live data updates without page refresh across all connected users</FeatureItem>
-          <FeatureItem><strong>International Support:</strong> Dynamic language switching with persistent preferences and localized medical terminology</FeatureItem>
-          <FeatureItem><strong>Healthcare Compliance:</strong> Production-ready security practices with data validation and integrity checks</FeatureItem>
-        </FeatureList>
-      </div>
       <FeatureSection>
         <SectionTitle>Most Impactful Next Steps</SectionTitle>
         <p style={{ color: 'var(--color-text)', marginBottom: '20px', lineHeight: '1.6' }}>
