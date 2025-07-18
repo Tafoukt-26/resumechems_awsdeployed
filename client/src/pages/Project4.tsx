@@ -308,10 +308,14 @@ const Project4: React.FC = () => {
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Security & Access</FeatureTitle>
-            <FeatureDescription>
-              Enterprise-grade Firebase authentication, protected routes with session persistence, 
-              multi-user support with role-based access control.
-            </FeatureDescription>
+            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
+                <li><strong>Firebase Authentication:</strong> Enterprise-grade user management and security</li>
+                <li><strong>Protected Routes:</strong> Session persistence with automatic login state management</li>
+                <li><strong>Role-based Access Control:</strong> Multi-user support with granular permissions</li>
+                <li><strong>Firestore Security Rules:</strong> Database-level access control and data protection</li>
+              </ul>
+            </div>
           </FeatureCard>
         </FeatureGrid>
       </FeatureSection>
