@@ -37,7 +37,7 @@ const ProjectSubtitle = styled.p`
 
 const StatusBadge = styled.div`
   display: inline-block;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   padding: 8px 16px;
   border-radius: 20px;
@@ -194,7 +194,7 @@ const Project4: React.FC = () => {
         <ProjectSubtitle>
           Healthcare Analytics Platform for disease tracking, visualization, and real-time insights for medical professionals
         </ProjectSubtitle>
-        <StatusBadge>Production Ready</StatusBadge>
+        <StatusBadge>Work in Progress</StatusBadge>
       </ProjectHeader>
 
       <ProjectContent>
@@ -308,6 +308,59 @@ const Project4: React.FC = () => {
           <FeatureItem><strong>Healthcare Compliance:</strong> Production-ready security practices with data validation and integrity checks</FeatureItem>
         </FeatureList>
       </div>
+
+      <FeatureSection>
+        <SectionTitle>Most Impactful Next Steps</SectionTitle>
+        <p style={{ color: 'var(--color-text)', marginBottom: '20px', lineHeight: '1.6' }}>
+          For immediate portfolio enhancement, the following features are prioritized to demonstrate advanced healthcare development skills:
+        </p>
+        <FeatureGrid>
+          <FeatureCard>
+            <FeatureIcon>🗺️</FeatureIcon>
+            <FeatureTitle>Geographic Mapping</FeatureTitle>
+            <FeatureDescription>
+              Visual disease outbreak mapping with GIS integration. Interactive maps showing disease distribution patterns 
+              across regions with heat maps and cluster analysis for epidemiological insights.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureIcon>🚨</FeatureIcon>
+            <FeatureTitle>Alert System</FeatureTitle>
+            <FeatureDescription>
+              Real-time notifications for disease threshold breaches and outbreak detection. Automated alerts 
+              for healthcare professionals with customizable severity levels and escalation protocols.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureIcon>👥</FeatureIcon>
+            <FeatureTitle>Role-based Access</FeatureTitle>
+            <FeatureDescription>
+              Enterprise security with granular permissions for doctors, administrators, and public health officials. 
+              Demonstrates understanding of healthcare data privacy and organizational hierarchies.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureIcon>📱</FeatureIcon>
+            <FeatureTitle>Mobile Responsive Improvements</FeatureTitle>
+            <FeatureDescription>
+              Enhanced mobile interface with touch-optimized charts and offline data entry capabilities. 
+              Progressive Web App features for field healthcare workers in remote locations.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureIcon>📄</FeatureIcon>
+            <FeatureTitle>Advanced PDF Reports</FeatureTitle>
+            <FeatureDescription>
+              Professional epidemiological reports with statistical analysis, trend predictions, and 
+              regulatory compliance formatting. Automated report generation with custom branding and data visualizations.
+            </FeatureDescription>
+          </FeatureCard>
+        </FeatureGrid>
+      </FeatureSection>
     </ProjectContainer>
   );
 };
