@@ -143,35 +143,6 @@ const EnhancedTechTag = styled.span`
   }
 `;
 
-const MetricsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-  margin: 30px 0;
-`;
-
-const MetricCard = styled.div`
-  background-color: var(--color-card-background);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 15px;
-  text-align: center;
-`;
-
-const MetricValue = styled.div`
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 6px;
-  font-family: 'Playfair Display', serif;
-`;
-
-const MetricLabel = styled.div`
-  font-size: 12px;
-  color: var(--color-text-light);
-  font-weight: 500;
-`;
-
 const FeatureSection = styled.div`
   margin: 40px 0;
   padding: 30px;
@@ -261,20 +232,6 @@ const Project4: React.FC = () => {
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
-      <MetricsGrid>
-        <MetricCard>
-          <MetricValue>9+</MetricValue>
-          <MetricLabel>Diseases Tracked</MetricLabel>
-        </MetricCard>
-        <MetricCard>
-          <MetricValue>2</MetricValue>
-          <MetricLabel>Languages Supported</MetricLabel>
-        </MetricCard>
-        <MetricCard>
-          <MetricValue>100%</MetricValue>
-          <MetricLabel>Real-time Sync</MetricLabel>
-        </MetricCard>
-      </MetricsGrid>
       <FeatureSection>
         <SectionTitle>Core Capabilities</SectionTitle>
         <FeatureGrid>
