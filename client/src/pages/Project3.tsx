@@ -101,19 +101,50 @@ const FeatureItem = styled.li`
 `;
 
 const TechStack = styled.div`
+  margin-top: 40px;
+`;
+
+const TechTitle = styled.h3`
+  font-size: 1.5rem;
+  color: var(--color-heading);
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  position: relative;
+  padding-bottom: 10px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+  }
+`;
+
+const TechTags = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 20px 0;
+  gap: 10px;
 `;
 
 const TechTag = styled.span`
-  background-color: var(--color-primary);
-  color: var(--color-button-text);
-  padding: 6px 12px;
-  border-radius: 15px;
-  font-size: 12px;
+  background-color: var(--color-accent);
+  color: var(--color-primary-dark);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
   font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-primary-light);
+    color: var(--color-heading);
+  }
 `;
 
 const EnhancedTechTag = styled.span`
@@ -252,18 +283,20 @@ const Project3: React.FC = () => {
             privacy standards.
           </p>
           
-          <SectionTitle>Technology Stack</SectionTitle>
-          <TechStack style={{ justifyContent: 'center', gap: '12px' }}>
-            <EnhancedTechTag>Next.js 15</EnhancedTechTag>
-            <EnhancedTechTag>React 19</EnhancedTechTag>
-            <EnhancedTechTag>TypeScript</EnhancedTechTag>
-            <EnhancedTechTag>Tailwind CSS</EnhancedTechTag>
-            <EnhancedTechTag>Radix UI</EnhancedTechTag>
-            <EnhancedTechTag>Framer Motion</EnhancedTechTag>
-            <EnhancedTechTag>Firebase</EnhancedTechTag>
-            <EnhancedTechTag>Custom ML</EnhancedTechTag>
-            <EnhancedTechTag>TanStack Query</EnhancedTechTag>
-            <EnhancedTechTag>Recharts</EnhancedTechTag>
+          <TechStack>
+            <TechTitle>Technology Stack</TechTitle>
+            <TechTags>
+              <TechTag>Next.js 15</TechTag>
+              <TechTag>React 19</TechTag>
+              <TechTag>TypeScript</TechTag>
+              <TechTag>Tailwind CSS</TechTag>
+              <TechTag>Radix UI</TechTag>
+              <TechTag>Framer Motion</TechTag>
+              <TechTag>Firebase</TechTag>
+              <TechTag>Custom ML</TechTag>
+              <TechTag>TanStack Query</TechTag>
+              <TechTag>Recharts</TechTag>
+            </TechTags>
           </TechStack>
         </ProjectDescription>
 

@@ -101,27 +101,25 @@ const FeatureItem = styled.li`
   }
 `;
 
-const TechStack = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 20px 0;
+const TechStackContainer = styled.div`
+  margin-top: 40px;
 `;
 
 const TechTag = styled.span`
-  background-color: var(--color-primary);
-  color: var(--color-button-text);
-  padding: 6px 12px;
-  border-radius: 15px;
-  font-size: 12px;
+  background-color: var(--color-accent);
+  color: var(--color-primary-dark);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
   font-weight: 500;
-  transition: all 0.3s ease;
-  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.2s;
   
   &:hover {
-    background: linear-gradient(135deg, #c8a2c8 0%, #dcc0dc 100%);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(200, 162, 200, 0.3);
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-primary-light);
+    color: var(--color-heading);
   }
 `;
 
@@ -142,6 +140,31 @@ const EnhancedTechTag = styled.span`
     transform: scale(1.1) translateY(-2px);
     box-shadow: 0 6px 16px rgba(200, 162, 200, 0.4);
   }
+`;
+
+const TechTitle = styled.h3`
+  font-size: 1.5rem;
+  color: var(--color-heading);
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  position: relative;
+  padding-bottom: 10px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+  }
+`;
+
+const TechTags = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 `;
 
 const FeatureSection = styled.div`
@@ -206,18 +229,20 @@ const Project4: React.FC = () => {
             What started as a personal project to solve healthcare data challenges evolved into a <strong>production-ready solution</strong> supporting multiple languages and healthcare facilities simultaneously.
           </p>
           
-          <SectionTitle>Technology Stack</SectionTitle>
-          <TechStack style={{ justifyContent: 'center', gap: '12px' }}>
-            <EnhancedTechTag>React.js</EnhancedTechTag>
-            <EnhancedTechTag>TypeScript</EnhancedTechTag>
-            <EnhancedTechTag>Firebase</EnhancedTechTag>
-            <EnhancedTechTag>Express.js</EnhancedTechTag>
-            <EnhancedTechTag>Tailwind CSS</EnhancedTechTag>
-            <EnhancedTechTag>shadcn/ui</EnhancedTechTag>
-            <EnhancedTechTag>Chart.js</EnhancedTechTag>
-            <EnhancedTechTag>Recharts</EnhancedTechTag>
-            <EnhancedTechTag>Firestore</EnhancedTechTag>
-          </TechStack>
+          <TechStackContainer>
+            <TechTitle>Technology Stack</TechTitle>
+            <TechTags>
+              <TechTag>React.js</TechTag>
+              <TechTag>TypeScript</TechTag>
+              <TechTag>Firebase</TechTag>
+              <TechTag>Express.js</TechTag>
+              <TechTag>Tailwind CSS</TechTag>
+              <TechTag>shadcn/ui</TechTag>
+              <TechTag>Chart.js</TechTag>
+              <TechTag>Recharts</TechTag>
+              <TechTag>Firestore</TechTag>
+            </TechTags>
+          </TechStackContainer>
         </ProjectDescription>
 
         <ProjectFeatures>
