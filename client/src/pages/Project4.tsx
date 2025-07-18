@@ -312,28 +312,10 @@ const Project4: React.FC = () => {
           
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Alert System</FeatureTitle>
-            <FeatureDescription>
-              Real-time notifications for disease threshold breaches and outbreak detection. Automated alerts 
-              for healthcare professionals with customizable severity levels and escalation protocols.
-            </FeatureDescription>
-          </FeatureCard>
-          
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Role-based Access</FeatureTitle>
             <FeatureDescription>
               Enterprise security with granular permissions for doctors, administrators, and public health officials. 
               Demonstrates understanding of healthcare data privacy and organizational hierarchies.
-            </FeatureDescription>
-          </FeatureCard>
-          
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Mobile Responsive Improvements</FeatureTitle>
-            <FeatureDescription>
-              Enhanced mobile interface with touch-optimized charts and offline data entry capabilities. 
-              Progressive Web App features for field healthcare workers in remote locations.
             </FeatureDescription>
           </FeatureCard>
           
