@@ -273,13 +273,13 @@ const Project3: React.FC = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            I'm designing and building an AI-powered period tracking app that will use machine learning to provide 
-            personalized cycle predictions, symptom analysis, and health insights. The app combines modern web 
-            technologies with custom AI algorithms to help users understand their menstrual health patterns.
+            I'm designing and building an <strong>AI-powered period tracking app</strong> that will use <strong>machine learning</strong> to provide 
+            <strong>personalized cycle predictions</strong>, <strong>symptom analysis</strong>, and <strong>health insights</strong>. The app combines modern web 
+            technologies with <strong>custom AI algorithms</strong> to help users understand their menstrual health patterns.
           </p>
           <p>
-            What started as a personal project is currently evolving by incorporating latest research to make it as 
-            personalized as possible.
+            What started as a <strong>personal project</strong> is currently evolving by incorporating <strong>latest research</strong> to make it as 
+            <strong>personalized as possible</strong>.
           </p>
           
           <TechStack>
