@@ -114,6 +114,33 @@ const TechTag = styled.span`
   border-radius: 15px;
   font-size: 12px;
   font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  &:hover {
+    background: linear-gradient(135deg, #c8a2c8 0%, #dcc0dc 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(200, 162, 200, 0.3);
+  }
+`;
+
+const EnhancedTechTag = styled.span`
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%);
+  color: var(--color-button-text);
+  border-radius: 15px;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  &:hover {
+    background: linear-gradient(135deg, #c8a2c8 0%, #dcc0dc 100%);
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 6px 16px rgba(200, 162, 200, 0.4);
+  }
 `;
 
 const MetricsGrid = styled.div`
@@ -227,78 +254,15 @@ const Project4: React.FC = () => {
               Technology Stack
             </SectionTitle>
             <TechStack style={{ justifyContent: 'center', gap: '12px' }}>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>React.js</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>TypeScript</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>Firebase</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>Express.js</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>Tailwind CSS</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>shadcn/ui</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>Chart.js</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>Recharts</TechTag>
-              <TechTag style={{ 
-                padding: '10px 16px', 
-                fontSize: '14px', 
-                fontWeight: '600',
-                background: 'linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%)',
-                transform: 'scale(1.05)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-              }}>Firestore</TechTag>
+              <EnhancedTechTag>React.js</EnhancedTechTag>
+              <EnhancedTechTag>TypeScript</EnhancedTechTag>
+              <EnhancedTechTag>Firebase</EnhancedTechTag>
+              <EnhancedTechTag>Express.js</EnhancedTechTag>
+              <EnhancedTechTag>Tailwind CSS</EnhancedTechTag>
+              <EnhancedTechTag>shadcn/ui</EnhancedTechTag>
+              <EnhancedTechTag>Chart.js</EnhancedTechTag>
+              <EnhancedTechTag>Recharts</EnhancedTechTag>
+              <EnhancedTechTag>Firestore</EnhancedTechTag>
             </TechStack>
           </div>
         </ProjectDescription>
