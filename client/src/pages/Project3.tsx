@@ -273,14 +273,13 @@ const Project3: React.FC = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            I designed and built a comprehensive AI-powered period tracking application that leverages machine learning 
-            to provide personalized cycle predictions, symptom analysis, and health insights. The app combines modern 
-            web technologies with custom AI algorithms to help users understand their menstrual health patterns.
+            I'm designing and building an AI-powered period tracking app that will use machine learning to provide 
+            personalized cycle predictions, symptom analysis, and health insights. The app combines modern web 
+            technologies with custom AI algorithms to help users understand their menstrual health patterns.
           </p>
           <p>
-            What started as a personal health tracking tool is evolving into a full-featured reproductive health platform 
-            with AI-driven predictions, real-time analytics, and comprehensive data visualization while maintaining strict 
-            privacy standards.
+            What started as a personal project is currently evolving by incorporating latest research to make it as 
+            personalized as possible.
           </p>
           
           <TechStack>

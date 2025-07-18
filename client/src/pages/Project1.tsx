@@ -301,17 +301,17 @@ const CodeTabsContainer = styled.div`
   border-bottom: 1px solid var(--color-border);
 `;
 
-const CodeTab = styled.button<{ active: boolean }>`
+const CodeTab = styled.button<{ $active: boolean }>`
   padding: 12px 20px;
-  background-color: ${props => props.active ? '#ffffff' : 'transparent'};
-  color: ${props => props.active ? 'var(--color-primary-dark)' : 'var(--color-text)'};
+  background-color: ${props => props.$active ? '#ffffff' : 'transparent'};
+  color: ${props => props.$active ? 'var(--color-primary-dark)' : 'var(--color-text)'};
   border: none;
   cursor: pointer;
   font-family: 'Nunito Sans', sans-serif;
   font-size: 14px;
-  font-weight: ${props => props.active ? 'bold' : 'normal'};
+  font-weight: ${props => props.$active ? 'bold' : 'normal'};
   transition: all 0.2s;
-  border-bottom: ${props => props.active ? '2px solid var(--color-primary)' : 'none'};
+  border-bottom: ${props => props.$active ? '2px solid var(--color-primary)' : 'none'};
   
   &:hover {
     background-color: ${props => props.active ? '#ffffff' : '#f8f9fa'};
@@ -778,13 +778,13 @@ def main():
         
         <CodeTabsContainer>
           <CodeTab 
-            active={activeTab === 'bot'} 
+            $active={activeTab === 'bot'} 
             onClick={() => setActiveTab('bot')}
           >
             bot-class.py
           </CodeTab>
           <CodeTab 
-            active={activeTab === 'main'} 
+            $active={activeTab === 'main'} 
             onClick={() => setActiveTab('main')}
           >
             main-script.py
