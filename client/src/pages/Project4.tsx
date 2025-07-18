@@ -228,7 +228,7 @@ const Project4: React.FC = () => {
             <FeatureItem>Advanced reporting with customizable time periods and chart types</FeatureItem>
             <FeatureItem>Complete English/French bilingual support</FeatureItem>
             <FeatureItem>Responsive design with professional healthcare aesthetics</FeatureItem>
-            <FeatureItem>Cloud infrastructure with global CDN distribution</FeatureItem>
+            
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
