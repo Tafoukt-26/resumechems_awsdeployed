@@ -261,7 +261,7 @@ const Project4: React.FC = () => {
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Firebase Firestore Real-Time Features</FeatureTitle>
-            <FeatureDescription>
+            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
               <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
                 <li>Firebase Firestore real-time synchronization powering instant data updates</li>
                 <li>Live Firebase listeners for disease tracking</li>
@@ -271,16 +271,20 @@ const Project4: React.FC = () => {
                 <li>Firestore real-time listeners providing automated timestamp tracking</li>
                 <li>Firebase Firestore's real-time database capabilities for live updates without page refresh</li>
               </ul>
-            </FeatureDescription>
+            </div>
           </FeatureCard>
           
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Advanced Reporting</FeatureTitle>
-            <FeatureDescription>
-              Statistical dashboard with customizable filters, trend analysis, professional PDF export, 
-              and month-over-month comparisons for comprehensive insights.
-            </FeatureDescription>
+            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
+                <li><strong>Statistical Dashboard:</strong> Customizable filters and comprehensive data views</li>
+                <li><strong>Trend Analysis:</strong> Advanced pattern recognition and historical comparisons</li>
+                <li><strong>PDF Export:</strong> Professional report generation for healthcare providers</li>
+                <li><strong>Month-over-Month Comparisons:</strong> Track changes and improvements over time</li>
+              </ul>
+            </div>
           </FeatureCard>
           
           <FeatureCard>
