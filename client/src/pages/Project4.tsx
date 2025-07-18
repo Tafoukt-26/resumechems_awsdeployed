@@ -118,29 +118,29 @@ const TechTag = styled.span`
 
 const MetricsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  margin: 40px 0;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
 `;
 
 const MetricCard = styled.div`
   background-color: var(--color-card-background);
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  padding: 20px;
+  padding: 15px;
   text-align: center;
 `;
 
 const MetricValue = styled.div`
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-primary);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-family: 'Playfair Display', serif;
 `;
 
 const MetricLabel = styled.div`
-  font-size: 14px;
+  font-size: 12px;
   color: var(--color-text-light);
   font-weight: 500;
 `;
