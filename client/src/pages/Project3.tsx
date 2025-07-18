@@ -148,33 +148,114 @@ const TechTags = styled.div`
   gap: 10px;
 `;
 
-const CodeSection = styled.div`
-  background-color: var(--color-card-background);
+const CodeShowcaseContainer = styled.div`
+  margin-top: 40px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  width: 100%;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 20px;
-  margin: 30px 0;
-  font-family: 'Courier New', monospace;
 `;
 
-const CodeTitle = styled.h4`
-  font-size: 1.1rem;
+const CodeHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid var(--color-border);
+`;
+
+const CodeFileName = styled.span`
   color: var(--color-heading);
-  margin-bottom: 15px;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+`;
+
+const CodeContentContainer = styled.div`
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 5px;
+  background-color: #ffffff;
+  
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f3f5;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #ced4da;
+    border-radius: 5px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #adb5bd;
+  }
 `;
 
 const CodeBlock = styled.pre`
-  background-color: #1e1e1e;
-  color: #d4d4d4;
+  background-color: #fafafa;
+  color: #212529;
   padding: 15px;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow-x: auto;
-  font-size: 14px;
-  line-height: 1.4;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  
+  .comment {
+    color: #6a737d;
+  }
+  
+  .string {
+    color: #e3116c;
+  }
+  
+  .keyword {
+    color: #0550ae;
+  }
+  
+  .function {
+    color: #6f42c1;
+  }
+  
+  .class {
+    color: #22863a;
+  }
+  
+  .number {
+    color: #005cc5;
+  }
+  
+  .decorator {
+    color: #6f42c1;
+  }
+  
+  .builtin {
+    color: #e36209;
+  }
+`;
 
-  @media (max-width: 768px) {
-    font-size: 12px;
+const DownloadButton = styled.a`
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: var(--color-button-text);
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.2s;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 600;
+  
+  &:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
   }
 `;
 
@@ -191,11 +272,11 @@ const ProgressGrid = styled.div`
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
   margin-top: 20px;
-  
+
   @media (max-width: 1024px) {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
   }
@@ -261,30 +342,6 @@ const FeatureDescription = styled.p`
   line-height: 1.5;
 `;
 
-const StatusIndicator = styled.span`
-  display: inline-block;
-  padding: 4px 8px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-left: 8px;
-
-  &.implemented {
-    background-color: #10b981;
-    color: white;
-  }
-
-  &.in-progress {
-    background-color: #f59e0b;
-    color: white;
-  }
-
-  &.planned {
-    background-color: #6b7280;
-    color: white;
-  }
-`;
-
 const Project3: React.FC = () => {
   return (
     <ProjectContainer>
@@ -330,42 +387,42 @@ const Project3: React.FC = () => {
           <SectionTitle>Key Features</SectionTitle>
           <FeatureList>
             <FeatureItem>
-              <strong>AI-Powered Predictions</strong> <StatusIndicator className="implemented">Implemented</StatusIndicator>
+              <strong>AI-Powered Predictions</strong> 
               <br />
               <span style={{ fontSize: '14px', color: 'var(--color-text-light)' }}>
                 Machine learning algorithms for cycle predictions and pattern recognition
               </span>
             </FeatureItem>
             <FeatureItem>
-              <strong>Comprehensive Tracking</strong> <StatusIndicator className="implemented">Implemented</StatusIndicator>
+              <strong>Comprehensive Tracking</strong> 
               <br />
               <span style={{ fontSize: '14px', color: 'var(--color-text-light)' }}>
                 Multi-dimensional logging of periods, symptoms, mood, and lifestyle factors
               </span>
             </FeatureItem>
             <FeatureItem>
-              <strong>Smart Onboarding</strong> <StatusIndicator className="implemented">Implemented</StatusIndicator>
+              <strong>Smart Onboarding</strong> 
               <br />
               <span style={{ fontSize: '14px', color: 'var(--color-text-light)' }}>
                 Personalized setup process with AI-driven recommendations
               </span>
             </FeatureItem>
             <FeatureItem>
-              <strong>Advanced Analytics</strong> <StatusIndicator className="implemented">Implemented</StatusIndicator>
+              <strong>Advanced Analytics</strong> 
               <br />
               <span style={{ fontSize: '14px', color: 'var(--color-text-light)' }}>
                 Deep insights into health patterns and predictive analytics
               </span>
             </FeatureItem>
             <FeatureItem>
-              <strong>AI Chat Interface</strong> <StatusIndicator className="in-progress">In Progress</StatusIndicator>
+              <strong>AI Chat Interface</strong> 
               <br />
               <span style={{ fontSize: '14px', color: 'var(--color-text-light)' }}>
                 Conversational AI with context-aware responses
               </span>
             </FeatureItem>
             <FeatureItem>
-              <strong>AI Assistant Agents</strong> <StatusIndicator className="planned">Planned</StatusIndicator>
+              <strong>AI Assistant Agents</strong> 
               <br />
               <span style={{ fontSize: '14px', color: 'var(--color-text-light)' }}>
                 Personalized health coach and specialized analysis agents
@@ -375,38 +432,63 @@ const Project3: React.FC = () => {
         </ProjectFeatures>
       </ProjectContent>
 
-      <CodeSection>
-        <CodeTitle>AI Prediction Engine Architecture</CodeTitle>
-        <CodeBlock>
-{`// Core AI analysis with optimized data access
-async generatePrediction(userId: string): Promise<AIAnalysisOutput | null> {
-  const startTime = Date.now();
+      <CodeShowcaseContainer>
+        <CodeHeader>
+          <CodeFileName>database-service.ts</CodeFileName>
+          <DownloadButton href="#" download="database-service.ts">
+            Download
+          </DownloadButton>
+        </CodeHeader>
+        <CodeContentContainer>
+          <CodeBlock>
+{`// Optimized database operations with intelligent caching
+export class DatabaseService {
+  private cache = new Map<string, { data: any; timestamp: number }>();
+  private readonly CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 
-  try {
-    // Step 1: Get optimized data for AI analysis (minimal reads)
-    const analysisInput = await databaseService.getDataForAIAnalysis(userId);
-    if (!analysisInput) {
-      console.warn(\`Insufficient data for AI analysis for user \${userId}\`);
+  async getDataForAIAnalysis(userId: string): Promise<AIAnalysisInput | null> {
+    // Step 1: Get user's AI model parameters (cached)
+    const modelParameters = await this.getAIModel(userId);
+    if (!modelParameters) {
+      console.warn(\`No AI model found for user \${userId}\`);
       return null;
     }
 
-    // Step 2: Run AI analysis with cached model parameters
-    const analysisOutput = await this.runAIAnalysis(analysisInput);
+    // Step 2: Get recent cycles (last 3 cycles max for efficiency)
+    const cycleData = await this.getCyclesForAI(userId, 3);
+    if (cycleData.length === 0) {
+      console.warn(\`No cycle data found for user \${userId}\`);
+      return null;
+    }
 
-    // Step 3: Process results in batch (single write operation)
-    await databaseService.processAIAnalysis(analysisOutput, userId);
+    // Step 3: Get current cycle daily logs
+    const currentCycle = cycleData[0];
+    const dailyLogs = await this.getDailyLogsForAI(
+      userId,
+      currentCycle.startDate,
+      new Date()
+    );
 
-    const responseTime = Date.now() - startTime;
-    console.log(\`AI analysis completed for user \${userId} in \${responseTime}ms\`);
+    return {
+      userId,
+      cycleData,
+      dailyLogs,
+      modelParameters,
+      timeRange: [currentCycle.startDate, new Date()]
+    };
+  }
 
-    return analysisOutput;
-  } catch (error) {
-    console.error(\`AI analysis failed for user \${userId}:\`, error);
+  private getCached<T>(key: string): T | null {
+    const cached = this.cache.get(key);
+    if (cached && Date.now() - cached.timestamp < this.CACHE_TTL) {
+      return cached.data;
+    }
     return null;
   }
 }`}
-        </CodeBlock>
-      </CodeSection>
+          </CodeBlock>
+        </CodeContentContainer>
+      </CodeShowcaseContainer>
 
       <ProgressSection>
         <SectionTitle>Development Progress</SectionTitle>
@@ -440,93 +522,6 @@ async generatePrediction(userId: string): Promise<AIAnalysisOutput | null> {
         </ProgressGrid>
       </ProgressSection>
 
-      <FeatureSection>
-        <SectionTitle>Core Capabilities</SectionTitle>
-        <FeatureGrid>
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>AI Prediction Engine</FeatureTitle>
-            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
-              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
-                <li><strong>Cycle Pattern Analysis:</strong> Advanced regularity detection and anomaly identification</li>
-                <li><strong>Symptom Correlation:</strong> Pattern recognition linking symptoms to cycle phases</li>
-                <li><strong>Personalized Models:</strong> User-specific AI parameters and prediction algorithms</li>
-                <li><strong>Continuous Learning:</strong> Model updates based on prediction accuracy</li>
-              </ul>
-            </div>
-          </FeatureCard>
-
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Performance Optimization</FeatureTitle>
-            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
-              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
-                <li><strong>Database Optimization:</strong> Custom Firestore indexes for faster queries</li>
-                <li><strong>Batch Operations:</strong> Efficient data processing with reduced operations</li>
-                <li><strong>Intelligent Caching:</strong> Memory-based caching for frequently accessed data</li>
-                <li><strong>Real-time Efficiency:</strong> Optimized subscriptions and data synchronization</li>
-              </ul>
-            </div>
-          </FeatureCard>
-
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Privacy & Security</FeatureTitle>
-            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
-              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
-                <li><strong>Data Separation:</strong> Personal information isolated from AI services</li>
-                <li><strong>Encrypted Storage:</strong> All sensitive data encrypted at rest and in transit</li>
-                <li><strong>Granular Permissions:</strong> User-controlled access to different data types</li>
-                <li><strong>Compliance Ready:</strong> Designed to meet healthcare data protection standards</li>
-              </ul>
-            </div>
-          </FeatureCard>
-        </FeatureGrid>
-      </FeatureSection>
-
-      <FeatureSection>
-        <SectionTitle>Most Impactful Next Steps</SectionTitle>
-        <FeatureGrid>
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>AI Chat Interface</FeatureTitle>
-            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
-              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
-                <li><strong>Natural Language Processing:</strong> Conversational AI for health queries</li>
-                <li><strong>Context-Aware Responses:</strong> AI that remembers conversation history</li>
-                <li><strong>Multi-Modal Input:</strong> Support for text, voice, and image interactions</li>
-                <li><strong>Real-time Assistance:</strong> Instant responses to health questions</li>
-              </ul>
-            </div>
-          </FeatureCard>
-
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>AI Assistant Agents</FeatureTitle>
-            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
-              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
-                <li><strong>Personalized Health Coach:</strong> AI agent with specific personality and expertise</li>
-                <li><strong>Symptom Analysis Specialist:</strong> Dedicated agent for pattern recognition</li>
-                <li><strong>Lifestyle Optimization Coach:</strong> Agent focused on wellness and habits</li>
-                <li><strong>Educational Content Curator:</strong> AI agent for personalized learning</li>
-              </ul>
-            </div>
-          </FeatureCard>
-
-          <FeatureCard>
-            <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Advanced Integrations</FeatureTitle>
-            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
-              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
-                <li><strong>Wearable Device Integration:</strong> Real-time data from fitness trackers</li>
-                <li><strong>Telemedicine Integration:</strong> Seamless connection with healthcare providers</li>
-                <li><strong>Research Platform:</strong> Anonymous data contribution to medical research</li>
-                <li><strong>Health App Integration:</strong> Connection with Apple Health and Google Fit</li>
-              </ul>
-            </div>
-          </FeatureCard>
-        </FeatureGrid>
-      </FeatureSection>
     </ProjectContainer>
   );
 };
