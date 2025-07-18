@@ -250,14 +250,14 @@ const Project3: React.FC = () => {
         <ProjectFeatures>
           <SectionTitle>Key Features</SectionTitle>
           <FeatureList>
-            <FeatureItem>🤖 AI-Powered cycle predictions with 87% target accuracy</FeatureItem>
-            <FeatureItem>📊 Comprehensive multi-dimensional health tracking</FeatureItem>
-            <FeatureItem>🔒 Privacy-first architecture with data separation</FeatureItem>
-            <FeatureItem>⚡ 60-70% faster queries through optimization</FeatureItem>
-            <FeatureItem>📱 Real-time interactive calendar interface</FeatureItem>
-            <FeatureItem>📈 Advanced pattern recognition and analytics</FeatureItem>
-            <FeatureItem>🎯 Personalized health insights and recommendations</FeatureItem>
-            <FeatureItem>💡 Cost-efficient database operations (50-80% reduction)</FeatureItem>
+            <FeatureItem>AI-Powered cycle predictions with 87% target accuracy</FeatureItem>
+            <FeatureItem>Comprehensive multi-dimensional health tracking</FeatureItem>
+            <FeatureItem>Privacy-first architecture with data separation</FeatureItem>
+            <FeatureItem>60-70% faster queries through optimization</FeatureItem>
+            <FeatureItem>Real-time interactive calendar interface</FeatureItem>
+            <FeatureItem>Advanced pattern recognition and analytics</FeatureItem>
+            <FeatureItem>Personalized health insights and recommendations</FeatureItem>
+            <FeatureItem>Cost-efficient database operations (50-80% reduction)</FeatureItem>
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
@@ -319,7 +319,7 @@ const Project3: React.FC = () => {
         <SectionTitle>Development Progress</SectionTitle>
         <ProgressGrid>
           <ProgressColumn>
-            <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>✅ Completed Features</h4>
+            <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>Completed Features</h4>
             <ProgressItem $completed={true}>Core tracking system with real-time calendar</ProgressItem>
             <ProgressItem $completed={true}>Database optimization with custom Firestore indexes</ProgressItem>
             <ProgressItem $completed={true}>Privacy-first architecture with data separation</ProgressItem>
@@ -328,7 +328,7 @@ const Project3: React.FC = () => {
           </ProgressColumn>
           
           <ProgressColumn>
-            <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>🔄 In Progress</h4>
+            <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>In Progress</h4>
             <ProgressItem>AI Chat Interface for health queries</ProgressItem>
             <ProgressItem>Enhanced ML Models for 87% accuracy</ProgressItem>
             <ProgressItem>Advanced Analytics and trend visualization</ProgressItem>
@@ -337,7 +337,7 @@ const Project3: React.FC = () => {
         </ProgressGrid>
         
         <div style={{ marginTop: '30px' }}>
-          <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>🚀 Planned Features</h4>
+          <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>Planned Features</h4>
           <ProgressItem>AI Assistant Agents for specialized health coaching</ProgressItem>
           <ProgressItem>Wearable Integration for real-time data collection</ProgressItem>
           <ProgressItem>Telemedicine Integration with healthcare providers</ProgressItem>

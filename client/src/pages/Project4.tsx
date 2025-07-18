@@ -226,14 +226,14 @@ const Project4: React.FC = () => {
         <ProjectFeatures>
           <SectionTitle>Key Features</SectionTitle>
           <FeatureList>
-            <FeatureItem>🔐 Secure Firebase authentication with hospital-based user management</FeatureItem>
-            <FeatureItem>📊 Real-time analytics tracking 9+ diseases simultaneously</FeatureItem>
-            <FeatureItem>🗄️ Robust NoSQL database with real-time capabilities</FeatureItem>
-            <FeatureItem>📈 Advanced reporting with customizable time periods and chart types</FeatureItem>
-            <FeatureItem>🌐 Complete English/French bilingual support</FeatureItem>
-            <FeatureItem>📱 Responsive design with professional healthcare aesthetics</FeatureItem>
-            <FeatureItem>☁️ Cloud infrastructure with global CDN distribution</FeatureItem>
-            <FeatureItem>📋 Comprehensive CRUD operations for disease management</FeatureItem>
+            <FeatureItem>Secure Firebase authentication with hospital-based user management</FeatureItem>
+            <FeatureItem>Real-time analytics tracking 9+ diseases simultaneously</FeatureItem>
+            <FeatureItem>Robust NoSQL database with real-time capabilities</FeatureItem>
+            <FeatureItem>Advanced reporting with customizable time periods and chart types</FeatureItem>
+            <FeatureItem>Complete English/French bilingual support</FeatureItem>
+            <FeatureItem>Responsive design with professional healthcare aesthetics</FeatureItem>
+            <FeatureItem>Cloud infrastructure with global CDN distribution</FeatureItem>
+            <FeatureItem>Comprehensive CRUD operations for disease management</FeatureItem>
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
@@ -259,7 +259,7 @@ const Project4: React.FC = () => {
         <SectionTitle>Core Capabilities</SectionTitle>
         <FeatureGrid>
           <FeatureCard>
-            <FeatureIcon>📊</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Real-Time Dashboard</FeatureTitle>
             <FeatureDescription>
               Interactive charts tracking multiple diseases with weekly summaries, color-coded legends, 
@@ -268,7 +268,7 @@ const Project4: React.FC = () => {
           </FeatureCard>
           
           <FeatureCard>
-            <FeatureIcon>📝</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Data Management</FeatureTitle>
             <FeatureDescription>
               Comprehensive disease registry with category-based organization, individual disease management, 
@@ -277,7 +277,7 @@ const Project4: React.FC = () => {
           </FeatureCard>
           
           <FeatureCard>
-            <FeatureIcon>📈</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Advanced Reporting</FeatureTitle>
             <FeatureDescription>
               Statistical dashboard with customizable filters, trend analysis, professional PDF export, 
@@ -286,7 +286,7 @@ const Project4: React.FC = () => {
           </FeatureCard>
           
           <FeatureCard>
-            <FeatureIcon>🔒</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Security & Access</FeatureTitle>
             <FeatureDescription>
               Enterprise-grade Firebase authentication, protected routes with session persistence, 
@@ -311,7 +311,7 @@ const Project4: React.FC = () => {
         </p>
         <FeatureGrid>
           <FeatureCard>
-            <FeatureIcon>🗺️</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Geographic Mapping</FeatureTitle>
             <FeatureDescription>
               Visual disease outbreak mapping with GIS integration. Interactive maps showing disease distribution patterns 
@@ -320,7 +320,7 @@ const Project4: React.FC = () => {
           </FeatureCard>
           
           <FeatureCard>
-            <FeatureIcon>🚨</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Alert System</FeatureTitle>
             <FeatureDescription>
               Real-time notifications for disease threshold breaches and outbreak detection. Automated alerts 
@@ -329,7 +329,7 @@ const Project4: React.FC = () => {
           </FeatureCard>
           
           <FeatureCard>
-            <FeatureIcon>👥</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Role-based Access</FeatureTitle>
             <FeatureDescription>
               Enterprise security with granular permissions for doctors, administrators, and public health officials. 
@@ -338,7 +338,7 @@ const Project4: React.FC = () => {
           </FeatureCard>
           
           <FeatureCard>
-            <FeatureIcon>📱</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Mobile Responsive Improvements</FeatureTitle>
             <FeatureDescription>
               Enhanced mobile interface with touch-optimized charts and offline data entry capabilities. 
@@ -347,7 +347,7 @@ const Project4: React.FC = () => {
           </FeatureCard>
           
           <FeatureCard>
-            <FeatureIcon>📄</FeatureIcon>
+            <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Advanced PDF Reports</FeatureTitle>
             <FeatureDescription>
               Professional epidemiological reports with statistical analysis, trend predictions, and 
