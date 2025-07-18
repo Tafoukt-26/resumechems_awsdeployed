@@ -278,9 +278,7 @@ const Project4: React.FC = () => {
       </FeatureSection>
       <FeatureSection>
         <SectionTitle>Most Impactful Next Steps</SectionTitle>
-        <p style={{ color: 'var(--color-text)', marginBottom: '20px', lineHeight: '1.6' }}>
-          For immediate portfolio enhancement, the following features are prioritized to demonstrate advanced healthcare development skills:
-        </p>
+        
         <FeatureGrid>
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
