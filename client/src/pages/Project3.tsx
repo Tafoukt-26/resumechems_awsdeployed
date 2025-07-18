@@ -350,20 +350,19 @@ const Project3: React.FC = () => {
         <ProjectSubtitle>
           Intelligent AI-powered period tracking application with personalized predictions and comprehensive health analytics
         </ProjectSubtitle>
-        <StatusBadge>Production Ready + Active Development</StatusBadge>
+        <StatusBadge>Active Development</StatusBadge>
       </ProjectHeader>
 
       <ProjectContent>
         <ProjectDescription>
           <p>
-            I designed and developed a sophisticated period tracking application that leverages artificial intelligence 
-            to provide personalized cycle predictions, symptom analysis, and health insights. The app combines modern web technologies 
-            with advanced ML algorithms to help users understand their menstrual health patterns and make informed decisions about their reproductive health.
+            I designed and developed a sophisticated <strong>period tracking application</strong> that leverages <strong>artificial intelligence</strong> 
+            to provide <strong>personalized cycle predictions</strong>, <strong>symptom analysis</strong>, and <strong>health insights</strong>. The app combines <strong>modern web technologies</strong> 
+            with <strong>advanced ML algorithms</strong> to help users understand their menstrual health patterns and make informed decisions about their reproductive health.
           </p>
           <p>
-            What started as a personal health tracking tool evolved into a full-featured application with AI-driven insights, 
-            real-time predictions, and comprehensive data analytics. The app now serves as a complete reproductive health companion, 
-            offering everything from basic cycle tracking to advanced AI-powered predictions and educational content.
+            What started as a <strong>personal health tracking tool</strong> evolved into a <strong>full-featured application</strong> with <strong>AI-driven insights</strong>, 
+            <strong>real-time predictions</strong>, and <strong>comprehensive data analytics</strong>. The app now serves as a complete <strong>reproductive health companion</strong>.
           </p>
 
           <TechStackContainer>
@@ -421,13 +420,7 @@ const Project3: React.FC = () => {
                 Conversational AI with context-aware responses
               </span>
             </FeatureItem>
-            <FeatureItem>
-              <strong>AI Assistant Agents</strong> 
-              <br />
-              <span style={{ fontSize: '14px', color: 'var(--color-text-light)' }}>
-                Personalized health coach and specialized analysis agents
-              </span>
-            </FeatureItem>
+           
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
