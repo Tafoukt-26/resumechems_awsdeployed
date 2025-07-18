@@ -217,9 +217,8 @@ const Project3: React.FC = () => {
         <ProjectSubtitle>
           Intelligent Period Tracking Application with AI-powered predictions and comprehensive health analytics
         </ProjectSubtitle>
-        <StatusBadge>60% Complete - Actively in Development</StatusBadge>
+        <StatusBadge>Actively in Development</StatusBadge>
       </ProjectHeader>
-
       <ProjectContent>
         <ProjectDescription>
           <p>
@@ -262,7 +261,6 @@ const Project3: React.FC = () => {
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
-
       <MetricsGrid>
         <MetricCard>
           <MetricValue>87%</MetricValue>
@@ -281,7 +279,6 @@ const Project3: React.FC = () => {
           <MetricLabel>Project Completion</MetricLabel>
         </MetricCard>
       </MetricsGrid>
-
       <CodeSection>
         <CodeTitle>AI Prediction Engine</CodeTitle>
         <CodeBlock>{`async generatePrediction(userId: string): Promise<AIAnalysisOutput | null> {
@@ -303,7 +300,6 @@ const Project3: React.FC = () => {
   }
 }`}</CodeBlock>
       </CodeSection>
-
       <CodeSection>
         <CodeTitle>Advanced Pattern Recognition</CodeTitle>
         <CodeBlock>{`private analyzeCyclePatterns(cycles: Cycle[], model: AIModel) {
@@ -319,7 +315,6 @@ const Project3: React.FC = () => {
   return { averageLength, regularity, trend, anomalies };
 }`}</CodeBlock>
       </CodeSection>
-
       <ProgressSection>
         <SectionTitle>Development Progress</SectionTitle>
         <ProgressGrid>
@@ -349,7 +344,6 @@ const Project3: React.FC = () => {
           <ProgressItem>Research Platform for anonymous medical research</ProgressItem>
         </div>
       </ProgressSection>
-
       <div style={{ marginTop: '40px', padding: '20px', backgroundColor: 'var(--color-card-background)', borderRadius: '8px', border: '1px solid var(--color-border)' }}>
         <SectionTitle>Technical Innovations</SectionTitle>
         <FeatureList>
