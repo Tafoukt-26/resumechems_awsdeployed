@@ -116,6 +116,26 @@ const TechTag = styled.span`
   font-weight: 500;
 `;
 
+const EnhancedTechTag = styled.span`
+  display: inline-block;
+  background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #C084FC 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+  
+  &:hover {
+    background: linear-gradient(135deg, #C4B5FD 0%, #DDD6FE 50%, #E9D5FF 100%);
+    color: #6B21A8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(139, 92, 246, 0.3);
+  }
+`;
+
 const CodeSection = styled.div`
   background-color: var(--color-card-background);
   border: 1px solid var(--color-border);
@@ -233,17 +253,17 @@ const Project3: React.FC = () => {
           </p>
           
           <SectionTitle>Technology Stack</SectionTitle>
-          <TechStack>
-            <TechTag>Next.js 15</TechTag>
-            <TechTag>React 19</TechTag>
-            <TechTag>TypeScript</TechTag>
-            <TechTag>Tailwind CSS</TechTag>
-            <TechTag>Radix UI</TechTag>
-            <TechTag>Framer Motion</TechTag>
-            <TechTag>Firebase</TechTag>
-            <TechTag>Custom ML</TechTag>
-            <TechTag>TanStack Query</TechTag>
-            <TechTag>Recharts</TechTag>
+          <TechStack style={{ justifyContent: 'center', gap: '12px' }}>
+            <EnhancedTechTag>Next.js 15</EnhancedTechTag>
+            <EnhancedTechTag>React 19</EnhancedTechTag>
+            <EnhancedTechTag>TypeScript</EnhancedTechTag>
+            <EnhancedTechTag>Tailwind CSS</EnhancedTechTag>
+            <EnhancedTechTag>Radix UI</EnhancedTechTag>
+            <EnhancedTechTag>Framer Motion</EnhancedTechTag>
+            <EnhancedTechTag>Firebase</EnhancedTechTag>
+            <EnhancedTechTag>Custom ML</EnhancedTechTag>
+            <EnhancedTechTag>TanStack Query</EnhancedTechTag>
+            <EnhancedTechTag>Recharts</EnhancedTechTag>
           </TechStack>
         </ProjectDescription>
 
