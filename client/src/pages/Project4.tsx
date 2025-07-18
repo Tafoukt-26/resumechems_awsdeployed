@@ -324,28 +324,38 @@ const Project4: React.FC = () => {
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Geographic Mapping</FeatureTitle>
-            <FeatureDescription>
-              Visual disease outbreak mapping with GIS integration. Interactive maps showing disease distribution patterns 
-              across regions with heat maps and cluster analysis for epidemiological insights.
-            </FeatureDescription>
+            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
+                <li><strong>Visual disease outbreak mapping</strong> with GIS integration</li>
+                <li><strong>Interactive maps</strong> showing disease distribution patterns across regions</li>
+                <li><strong>Heat maps and cluster analysis</strong> for epidemiological insights</li>
+              </ul>
+            </div>
           </FeatureCard>
           
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Role-based Access</FeatureTitle>
-            <FeatureDescription>
-              Enterprise security with granular permissions for doctors, administrators, and public health officials. 
-              Demonstrates understanding of healthcare data privacy and organizational hierarchies.
-            </FeatureDescription>
+            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
+                <li><strong>Enterprise security</strong> with granular permissions</li>
+                <li><strong>Role management</strong> for doctors, administrators, and public health officials</li>
+                <li><strong>Healthcare data privacy</strong> and organizational hierarchies compliance</li>
+              </ul>
+            </div>
           </FeatureCard>
           
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
             <FeatureTitle>Advanced PDF Reports</FeatureTitle>
-            <FeatureDescription>
-              Professional epidemiological reports with statistical analysis, trend predictions, and 
-              regulatory compliance formatting. Automated report generation with custom branding and data visualizations.
-            </FeatureDescription>
+            <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
+                <li><strong>Professional epidemiological reports</strong> with statistical analysis</li>
+                <li><strong>Trend predictions</strong> and regulatory compliance formatting</li>
+                <li><strong>Automated report generation</strong> with custom branding</li>
+                <li><strong>Advanced data visualizations</strong> for comprehensive insights</li>
+              </ul>
+            </div>
           </FeatureCard>
         </FeatureGrid>
       </FeatureSection>
