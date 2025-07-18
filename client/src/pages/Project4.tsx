@@ -252,7 +252,7 @@ const Project4: React.FC = () => {
           <SectionTitle>Key Features</SectionTitle>
           <FeatureList>
             <FeatureItem>Secure Firebase authentication with hospital-based user management</FeatureItem>
-            <FeatureItem>Firebase Firestore real-time database powering live analytics for 9+ diseases simultaneously</FeatureItem>
+            <FeatureItem>Firebase Firestore real-time database powering live analytics </FeatureItem>
             <FeatureItem>Robust NoSQL database with real-time capabilities</FeatureItem>
             <FeatureItem>Advanced reporting with customizable time periods and chart types</FeatureItem>
             <FeatureItem>Complete English/French bilingual support</FeatureItem>
