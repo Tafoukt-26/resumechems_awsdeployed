@@ -260,16 +260,14 @@ const Project4: React.FC = () => {
         <FeatureGrid>
           <FeatureCard>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Firebase Firestore Real-Time Features</FeatureTitle>
+            <FeatureTitle>Real-time Firebase Synchronization</FeatureTitle>
             <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
-              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
-                <li>Firebase Firestore real-time synchronization powering instant data updates</li>
-                <li>Live Firebase listeners for disease tracking</li>
-                <li>Firestore subscriptions automatically updating weekly summary cards</li>
-                <li>Real-time case count synchronization for the color-coded legend</li>
-                <li>Firebase-powered granular weekly data points for historical analysis</li>
-                <li>Firestore real-time listeners providing automated timestamp tracking</li>
-                <li>Firebase Firestore's real-time database capabilities for live updates without page refresh</li>
+              Live data updates across all components
+              <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: '10px 0 0 0' }}>
+                <li>Instant case tracking and weekly summaries</li>
+                <li>Automated color-coded legend updates</li>
+                <li>Live timestamp tracking without page refresh</li>
+                <li>Real-time historical data synchronization</li>
               </ul>
             </div>
           </FeatureCard>
