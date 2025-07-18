@@ -24,6 +24,7 @@ An innovative interactive portfolio website that transforms professional project
   - `Project1.tsx` - Discord Bot project showcase
   - `Project2.tsx` - Zone AI project showcase
   - `Project3.tsx` - CycleCompass AI project showcase
+  - `Project4.tsx` - MediTrack Healthcare Analytics Platform
   - `AboutMe.tsx` - Personal information and skills
 
 ### Key Features
@@ -36,6 +37,13 @@ An innovative interactive portfolio website that transforms professional project
 ## Recent Changes
 
 ### January 18, 2025
+- **Added MediTrack Healthcare Analytics Platform**: Created comprehensive project showcase for healthcare data management and analytics
+  - Built detailed Project4.tsx component with technology stack and core features
+  - Highlighted Firebase authentication, real-time analytics, and multilingual support
+  - Included metrics for 9+ diseases tracked, enterprise security, and real-time synchronization
+  - Added core capabilities section with dashboard, data management, reporting, and security features
+  - Updated navigation dropdown to include "MediTrack" option
+  - Added routing support for /project4 path
 - **Added CycleCompass AI project**: Created comprehensive project showcase for AI-powered period tracking application
   - Built detailed Project3.tsx component with technology stack, features, and code examples
   - Added AI prediction engine and pattern recognition code snippets
@@ -60,7 +68,8 @@ Header Navigation:
 ├── Projects (Dropdown)
 │   ├── Discord Bot
 │   ├── Zone AI
-│   └── CycleCompass AI
+│   ├── CycleCompass AI
+│   └── MediTrack
 └── About Me
 ```
 

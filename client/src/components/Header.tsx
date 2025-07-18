@@ -293,7 +293,7 @@ const Header = () => {
     };
   }, []);
   
-  const isProjectActive = location.pathname === '/project1' || location.pathname === '/project2' || location.pathname === '/project3';
+  const isProjectActive = location.pathname === '/project1' || location.pathname === '/project2' || location.pathname === '/project3' || location.pathname === '/project4';
   
   return (
     <HeaderContainer>
@@ -342,6 +342,12 @@ const Header = () => {
                 onClick={closeDropdown}
               >
                 CycleCompass AI
+              </DropdownItem>
+              <DropdownItem 
+                to="/project4" 
+                onClick={closeDropdown}
+              >
+                MediTrack
               </DropdownItem>
             </DropdownMenu>
           </DropdownContainer>
@@ -403,6 +409,15 @@ const Header = () => {
                   }}
                 >
                   CycleCompass AI
+                </NavLink>
+                <NavLink 
+                  to="/project4" 
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileProjectsDropdownOpen(false);
+                  }}
+                >
+                  MediTrack
                 </NavLink>
               </MobileDropdownMenu>
             </MobileDropdownContainer>
