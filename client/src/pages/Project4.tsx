@@ -236,35 +236,18 @@ const Project4: React.FC = () => {
             healthcare facilities simultaneously.
           </p>
           
-          <div style={{ 
-            marginTop: '30px', 
-            padding: '25px', 
-            backgroundColor: 'var(--color-card-background)', 
-            borderRadius: '12px', 
-            border: '2px solid var(--color-primary)', 
-            boxShadow: '0 4px 12px rgba(0,0,0,0.1)' 
-          }}>
-            <SectionTitle style={{ 
-              textAlign: 'center', 
-              marginBottom: '20px', 
-              fontSize: '1.6rem',
-              color: 'var(--color-primary)',
-              fontWeight: '700'
-            }}>
-              Technology Stack
-            </SectionTitle>
-            <TechStack style={{ justifyContent: 'center', gap: '12px' }}>
-              <EnhancedTechTag>React.js</EnhancedTechTag>
-              <EnhancedTechTag>TypeScript</EnhancedTechTag>
-              <EnhancedTechTag>Firebase</EnhancedTechTag>
-              <EnhancedTechTag>Express.js</EnhancedTechTag>
-              <EnhancedTechTag>Tailwind CSS</EnhancedTechTag>
-              <EnhancedTechTag>shadcn/ui</EnhancedTechTag>
-              <EnhancedTechTag>Chart.js</EnhancedTechTag>
-              <EnhancedTechTag>Recharts</EnhancedTechTag>
-              <EnhancedTechTag>Firestore</EnhancedTechTag>
-            </TechStack>
-          </div>
+          <SectionTitle>Technology Stack</SectionTitle>
+          <TechStack style={{ justifyContent: 'center', gap: '12px' }}>
+            <EnhancedTechTag>React.js</EnhancedTechTag>
+            <EnhancedTechTag>TypeScript</EnhancedTechTag>
+            <EnhancedTechTag>Firebase</EnhancedTechTag>
+            <EnhancedTechTag>Express.js</EnhancedTechTag>
+            <EnhancedTechTag>Tailwind CSS</EnhancedTechTag>
+            <EnhancedTechTag>shadcn/ui</EnhancedTechTag>
+            <EnhancedTechTag>Chart.js</EnhancedTechTag>
+            <EnhancedTechTag>Recharts</EnhancedTechTag>
+            <EnhancedTechTag>Firestore</EnhancedTechTag>
+          </TechStack>
         </ProjectDescription>
 
         <ProjectFeatures>
