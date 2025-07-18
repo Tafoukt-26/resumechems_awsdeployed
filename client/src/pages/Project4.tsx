@@ -258,7 +258,6 @@ const Project4: React.FC = () => {
             <FeatureItem>Complete English/French bilingual support</FeatureItem>
             <FeatureItem>Responsive design with professional healthcare aesthetics</FeatureItem>
             <FeatureItem>Cloud infrastructure with global CDN distribution</FeatureItem>
-            <FeatureItem>Comprehensive CRUD operations for disease management</FeatureItem>
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
