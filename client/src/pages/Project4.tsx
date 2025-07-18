@@ -250,10 +250,6 @@ const Project4: React.FC = () => {
           <MetricValue>100%</MetricValue>
           <MetricLabel>Real-time Sync</MetricLabel>
         </MetricCard>
-        <MetricCard>
-          <MetricValue>Enterprise</MetricValue>
-          <MetricLabel>Security Grade</MetricLabel>
-        </MetricCard>
       </MetricsGrid>
       <FeatureSection>
         <SectionTitle>Core Capabilities</SectionTitle>
