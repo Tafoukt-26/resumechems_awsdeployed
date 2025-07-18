@@ -309,7 +309,7 @@ const Project3: React.FC = () => {
             <FeatureItem>Real-time interactive calendar interface</FeatureItem>
             <FeatureItem>Advanced pattern recognition and analytics</FeatureItem>
             <FeatureItem>Personalized health insights and recommendations</FeatureItem>
-            <FeatureItem>Cost-efficient database operations (50-80% reduction)</FeatureItem>
+            
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
