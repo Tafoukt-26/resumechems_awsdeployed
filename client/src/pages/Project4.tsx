@@ -78,6 +78,7 @@ const SectionTitle = styled.h3`
   color: var(--color-heading);
   margin-bottom: 20px;
   font-family: 'Playfair Display', serif;
+  font-weight: 900;
 `;
 
 const FeatureList = styled.ul`
