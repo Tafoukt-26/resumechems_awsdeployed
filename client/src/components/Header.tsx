@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 
@@ -132,13 +132,168 @@ const MobileMenu = styled.div<{ $isOpen: boolean }>`
   }
 `;
 
+const DropdownContainer = styled.div`
+  position: relative;
+  display: inline-block;
+`;
+
+const DropdownButton = styled.button<{ $active?: boolean }>`
+  color: ${props => props.$active ? 'var(--color-button-text)' : 'var(--color-text)'};
+  background-color: ${props => props.$active ? 'var(--color-primary-dark)' : 'transparent'};
+  font-size: 17px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.2s;
+  text-decoration: none;
+  font-weight: ${props => props.$active ? '600' : '500'};
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  
+  &:hover {
+    color: var(--color-button-text);
+    background-color: var(--color-primary);
+  }
+  
+  @media (max-width: 768px) {
+    font-size: 15px;
+    padding: 6px 12px;
+  }
+`;
+
+const DropdownMenu = styled.div<{ $isOpen: boolean }>`
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-medium);
+  min-width: 180px;
+  z-index: 1000;
+  opacity: ${props => props.$isOpen ? '1' : '0'};
+  visibility: ${props => props.$isOpen ? 'visible' : 'hidden'};
+  transform: translateY(${props => props.$isOpen ? '0' : '-10px'});
+  transition: all 0.2s ease;
+  padding: 8px 0;
+  margin-top: 5px;
+`;
+
+const DropdownItem = styled(Link)`
+  display: block;
+  padding: 10px 16px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-bottom: none;
+  
+  &:hover {
+    background-color: var(--color-primary);
+    color: var(--color-button-text);
+    text-decoration: none;
+    border-bottom: none;
+  }
+  
+  &:last-child {
+    border-bottom: none;
+  }
+`;
+
+const MobileDropdownContainer = styled.div`
+  width: 100%;
+`;
+
+const MobileDropdownButton = styled.button<{ $active?: boolean; $isOpen?: boolean }>`
+  color: ${props => props.$active ? 'var(--color-button-text)' : 'var(--color-text)'};
+  background-color: ${props => props.$active ? 'var(--color-primary-dark)' : 'transparent'};
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: all 0.2s;
+  font-weight: ${props => props.$active ? '600' : '500'};
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 10px;
+  
+  &:hover {
+    color: var(--color-button-text);
+    background-color: var(--color-primary);
+  }
+`;
+
+const MobileDropdownMenu = styled.div<{ $isOpen: boolean }>`
+  width: 100%;
+  background-color: var(--color-accent);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  max-height: ${props => props.$isOpen ? '200px' : '0'};
+  opacity: ${props => props.$isOpen ? '1' : '0'};
+  transition: all 0.3s ease;
+  
+  a {
+    display: block;
+    padding: 8px 16px;
+    margin: 0;
+    border-radius: 0;
+    width: auto;
+    text-align: left;
+    background-color: transparent;
+    
+    &:hover {
+      background-color: var(--color-primary);
+      color: var(--color-button-text);
+    }
+  }
+`;
+
 const Header = () => {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProjectsDropdownOpen, setIsProjectsDropdownOpen] = useState(false);
+  const [isMobileProjectsDropdownOpen, setIsMobileProjectsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
+  
+  const toggleProjectsDropdown = () => {
+    setIsProjectsDropdownOpen(!isProjectsDropdownOpen);
+  };
+  
+  const toggleMobileProjectsDropdown = () => {
+    setIsMobileProjectsDropdownOpen(!isMobileProjectsDropdownOpen);
+  };
+  
+  const closeDropdown = () => {
+    setIsProjectsDropdownOpen(false);
+  };
+  
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        closeDropdown();
+      }
+    };
+    
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+  
+  const isProjectActive = location.pathname === '/project1' || location.pathname === '/project2';
   
   return (
     <HeaderContainer>
@@ -158,8 +313,33 @@ const Header = () => {
         <Nav className="desktop-nav">
           <NavLink to="/" $active={location.pathname === '/'}>Home</NavLink>
           <NavLink to="/game" $active={location.pathname === '/game'}>Play Game</NavLink>
-          <NavLink to="/project1" $active={location.pathname === '/project1'}>Discord Bot</NavLink>
-          <NavLink to="/project2" $active={location.pathname === '/project2'}>Zone AI</NavLink>
+          
+          <DropdownContainer ref={dropdownRef}>
+            <DropdownButton 
+              $active={isProjectActive}
+              onClick={toggleProjectsDropdown}
+              aria-expanded={isProjectsDropdownOpen}
+            >
+              Projects
+              <i className={`fas fa-chevron-${isProjectsDropdownOpen ? 'up' : 'down'}`}></i>
+            </DropdownButton>
+            
+            <DropdownMenu $isOpen={isProjectsDropdownOpen}>
+              <DropdownItem 
+                to="/project1" 
+                onClick={closeDropdown}
+              >
+                Discord Bot
+              </DropdownItem>
+              <DropdownItem 
+                to="/project2" 
+                onClick={closeDropdown}
+              >
+                Zone AI
+              </DropdownItem>
+            </DropdownMenu>
+          </DropdownContainer>
+          
           <NavLink to="/about" $active={location.pathname === '/about'}>About Me</NavLink>
         </Nav>
         
@@ -179,20 +359,39 @@ const Header = () => {
             >
               Play Game
             </NavLink>
-            <NavLink 
-              to="/project1" 
-              $active={location.pathname === '/project1'} 
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Discord Bot
-            </NavLink>
-            <NavLink 
-              to="/project2" 
-              $active={location.pathname === '/project2'} 
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Zone AI
-            </NavLink>
+            
+            <MobileDropdownContainer>
+              <MobileDropdownButton 
+                $active={isProjectActive}
+                $isOpen={isMobileProjectsDropdownOpen}
+                onClick={toggleMobileProjectsDropdown}
+              >
+                Projects
+                <i className={`fas fa-chevron-${isMobileProjectsDropdownOpen ? 'up' : 'down'}`}></i>
+              </MobileDropdownButton>
+              
+              <MobileDropdownMenu $isOpen={isMobileProjectsDropdownOpen}>
+                <NavLink 
+                  to="/project1" 
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileProjectsDropdownOpen(false);
+                  }}
+                >
+                  Discord Bot
+                </NavLink>
+                <NavLink 
+                  to="/project2" 
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileProjectsDropdownOpen(false);
+                  }}
+                >
+                  Zone AI
+                </NavLink>
+              </MobileDropdownMenu>
+            </MobileDropdownContainer>
+            
             <NavLink 
               to="/about" 
               $active={location.pathname === '/about'} 
