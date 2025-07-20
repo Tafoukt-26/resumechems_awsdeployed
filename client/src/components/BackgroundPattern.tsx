@@ -68,8 +68,8 @@ const PatternContainer = styled.div<{ isDark: boolean }>`
 `;
 
 const BackgroundPattern: React.FC = () => {
-  const { isDark } = useTheme();
-  return <PatternContainer isDark={isDark} />;
+  const { theme } = useTheme();
+  return <PatternContainer isDark={theme === 'dark'} />;
 };
 
 export default BackgroundPattern;
