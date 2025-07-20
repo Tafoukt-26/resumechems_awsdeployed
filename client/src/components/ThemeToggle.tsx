@@ -3,44 +3,29 @@ import styled from 'styled-components';
 import { useTheme } from '../contexts/ThemeContext';
 
 const ToggleButton = styled.button`
-  background: none;
-  border: 2px solid var(--color-border);
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   color: var(--color-text);
-  font-size: 18px;
-  position: relative;
-  overflow: hidden;
+  font-size: 14px;
   
   &:hover {
-    border-color: var(--color-primary);
     background-color: var(--color-primary);
     color: var(--color-button-text);
-    transform: scale(1.05);
-  }
-  
-  &:active {
-    transform: scale(0.95);
   }
   
   @media (max-width: 768px) {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
   }
-`;
-
-const IconWrapper = styled.div<{ $isVisible: boolean }>`
-  position: absolute;
-  transition: all 0.3s ease;
-  opacity: ${props => props.$isVisible ? 1 : 0};
-  transform: ${props => props.$isVisible ? 'scale(1) rotate(0deg)' : 'scale(0.8) rotate(180deg)'};
 `;
 
 const ThemeToggle: React.FC = () => {
@@ -52,12 +37,7 @@ const ThemeToggle: React.FC = () => {
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
       title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
     >
-      <IconWrapper $isVisible={theme === 'light'}>
-        🌙
-      </IconWrapper>
-      <IconWrapper $isVisible={theme === 'dark'}>
-        ☀️
-      </IconWrapper>
+      {theme === 'light' ? '🌙' : '☀️'}
     </ToggleButton>
   );
 };

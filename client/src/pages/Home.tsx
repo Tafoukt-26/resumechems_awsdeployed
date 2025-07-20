@@ -79,7 +79,7 @@ const Button = styled(Link)`
 `;
 
 const SecondaryButton = styled(Button)`
-  background-color: white;
+  background-color: var(--color-background);
   color: var(--color-primary-dark);
   border: 2px solid var(--color-primary);
   

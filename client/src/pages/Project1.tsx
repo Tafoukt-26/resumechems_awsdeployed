@@ -287,7 +287,7 @@ const StatItem = styled.div`
 
 const CodeShowcaseContainer = styled.div`
   margin-top: 40px;
-  background-color: #f8f9fa;
+  background-color: var(--color-card);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--shadow-medium);
@@ -297,13 +297,13 @@ const CodeShowcaseContainer = styled.div`
 
 const CodeTabsContainer = styled.div`
   display: flex;
-  background-color: #f1f3f5;
+  background-color: var(--color-accent);
   border-bottom: 1px solid var(--color-border);
 `;
 
 const CodeTab = styled.button<{ $active: boolean }>`
   padding: 12px 20px;
-  background-color: ${props => props.$active ? '#ffffff' : 'transparent'};
+  background-color: ${props => props.$active ? 'var(--color-card)' : 'transparent'};
   color: ${props => props.$active ? 'var(--color-primary-dark)' : 'var(--color-text)'};
   border: none;
   cursor: pointer;
@@ -314,7 +314,7 @@ const CodeTab = styled.button<{ $active: boolean }>`
   border-bottom: ${props => props.$active ? '2px solid var(--color-primary)' : 'none'};
   
   &:hover {
-    background-color: ${props => props.active ? '#ffffff' : '#f8f9fa'};
+    background-color: ${props => props.$active ? 'var(--color-card)' : 'var(--color-accent)'};
     color: var(--color-primary);
   }
 `;
@@ -323,29 +323,29 @@ const CodeContentContainer = styled.div`
   max-height: 500px;
   overflow-y: auto;
   padding: 5px;
-  background-color: #ffffff;
+  background-color: var(--color-background);
   
   &::-webkit-scrollbar {
     width: 10px;
   }
   
   &::-webkit-scrollbar-track {
-    background: #f1f3f5;
+    background: var(--color-accent);
   }
   
   &::-webkit-scrollbar-thumb {
-    background: #ced4da;
+    background: var(--color-border);
     border-radius: 5px;
   }
   
   &::-webkit-scrollbar-thumb:hover {
-    background: #adb5bd;
+    background: var(--color-primary);
   }
 `;
 
 const CodeBlock = styled.pre`
-  background-color: #fafafa;
-  color: #212529;
+  background-color: var(--color-code-bg);
+  color: var(--color-text);
   padding: 15px;
   border-radius: 4px;
   overflow-x: auto;

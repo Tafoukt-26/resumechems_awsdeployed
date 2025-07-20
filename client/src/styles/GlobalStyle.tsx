@@ -54,6 +54,41 @@ const GlobalStyle = createGlobalStyle`
     padding: 0;
   }
 
+  /* Image dark mode handling */
+  img {
+    transition: filter 0.3s ease;
+  }
+
+  .dark img {
+    filter: brightness(0.8) contrast(1.1);
+  }
+
+  /* Code and pre-formatted text dark mode improvements */
+  code, pre {
+    background-color: var(--color-code-bg);
+    color: var(--color-text);
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Scrollbar dark mode styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+
   body {
     font-family: 'Nunito Sans', sans-serif;
     background-color: var(--color-background);
