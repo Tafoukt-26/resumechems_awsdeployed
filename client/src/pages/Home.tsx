@@ -515,10 +515,6 @@ const Home = () => {
       <Hero>
         <BackgroundPattern />
         <Title>Welcome to My Digital Portfolio</Title>
-        <Subtitle>
-          Explore my projects, skills, and experiences through an interactive showcase
-          that includes a unique game-based navigation experience.
-        </Subtitle>
         <HeroButtons>
           <Button to="/game">
             <i className="fas fa-gamepad" style={{ marginRight: '8px' }}></i> Play Interactive Game
