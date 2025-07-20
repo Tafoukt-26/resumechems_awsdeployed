@@ -1,7 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
+import { useTheme } from '../contexts/ThemeContext';
 
-const PatternContainer = styled.div`
+const PatternContainer = styled.div<{ isDark: boolean }>`
   position: absolute;
   top: 0;
   left: 0;
@@ -12,10 +13,10 @@ const PatternContainer = styled.div`
   z-index: -10;
   overflow: hidden;
   
-  /* Your provided pattern */
+  /* Dynamic pattern colors based on theme */
   --s: 60px;
-  --c1: #E5D9F2;
-  --c2: #F5EFFF;
+  --c1: ${props => props.isDark ? '#090040' : '#180a22'};
+  --c2: ${props => props.isDark ? '#471396' : '#5b42f3'};
   --_g: radial-gradient(
     25% 25% at 25% 25%,
     var(--c1) 99%,
@@ -67,7 +68,8 @@ const PatternContainer = styled.div`
 `;
 
 const BackgroundPattern: React.FC = () => {
-  return <PatternContainer />;
+  const { isDark } = useTheme();
+  return <PatternContainer isDark={isDark} />;
 };
 
 export default BackgroundPattern;
