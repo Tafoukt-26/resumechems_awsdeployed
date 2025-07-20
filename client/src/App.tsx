@@ -10,6 +10,7 @@ import Project4 from './pages/Project4';
 import AboutMe from './pages/AboutMe';
 import Header from './components/Header';
 import GlobalStyle from './styles/GlobalStyle';
+import { ThemeProvider } from './contexts/ThemeContext';
 
 const AppContainer = styled.div`
   display: flex;
@@ -33,7 +34,7 @@ const Content = styled.main`
 
 function App() {
   return (
-    <>
+    <ThemeProvider>
       <GlobalStyle />
       <AppContainer>
         <Header />
@@ -49,7 +50,7 @@ function App() {
           </Routes>
         </Content>
       </AppContainer>
-    </>
+    </ThemeProvider>
   );
 }
 

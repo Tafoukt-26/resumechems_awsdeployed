@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
+import ThemeToggle from './ThemeToggle';
 
 const HeaderContainer = styled.header`
   background-color: var(--color-background);
@@ -22,6 +23,16 @@ const HeaderContent = styled.div`
   
   @media (max-width: 768px) {
     flex-direction: column;
+    gap: 15px;
+  }
+`;
+
+const RightSection = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  
+  @media (max-width: 768px) {
     gap: 15px;
   }
 `;
@@ -310,50 +321,54 @@ const Header = () => {
           )}
         </MobileMenuButton>
         
-        <Nav className="desktop-nav">
-          <NavLink to="/" $active={location.pathname === '/'}>Home</NavLink>
-          <NavLink to="/game" $active={location.pathname === '/game'}>Play Game</NavLink>
-          
-          <DropdownContainer ref={dropdownRef}>
-            <DropdownButton 
-              $active={isProjectActive}
-              onClick={toggleProjectsDropdown}
-              aria-expanded={isProjectsDropdownOpen}
-            >
-              Projects
-              <i className={`fas fa-chevron-${isProjectsDropdownOpen ? 'up' : 'down'}`}></i>
-            </DropdownButton>
+        <RightSection>
+          <Nav className="desktop-nav">
+            <NavLink to="/" $active={location.pathname === '/'}>Home</NavLink>
+            <NavLink to="/game" $active={location.pathname === '/game'}>Play Game</NavLink>
             
-            <DropdownMenu $isOpen={isProjectsDropdownOpen}>
-              <DropdownItem 
-                to="/project1" 
-                onClick={closeDropdown}
+            <DropdownContainer ref={dropdownRef}>
+              <DropdownButton 
+                $active={isProjectActive}
+                onClick={toggleProjectsDropdown}
+                aria-expanded={isProjectsDropdownOpen}
               >
-                Discord Bot
-              </DropdownItem>
-              <DropdownItem 
-                to="/project2" 
-                onClick={closeDropdown}
-              >
-                Zone AI
-              </DropdownItem>
-              <DropdownItem 
-                to="/project3" 
-                onClick={closeDropdown}
-              >
-                CycleCompass AI
-              </DropdownItem>
-              <DropdownItem 
-                to="/project4" 
-                onClick={closeDropdown}
-              >
-                MediTrack
-              </DropdownItem>
-            </DropdownMenu>
-          </DropdownContainer>
+                Projects
+                <i className={`fas fa-chevron-${isProjectsDropdownOpen ? 'up' : 'down'}`}></i>
+              </DropdownButton>
+              
+              <DropdownMenu $isOpen={isProjectsDropdownOpen}>
+                <DropdownItem 
+                  to="/project1" 
+                  onClick={closeDropdown}
+                >
+                  Discord Bot
+                </DropdownItem>
+                <DropdownItem 
+                  to="/project2" 
+                  onClick={closeDropdown}
+                >
+                  Zone AI
+                </DropdownItem>
+                <DropdownItem 
+                  to="/project3" 
+                  onClick={closeDropdown}
+                >
+                  CycleCompass AI
+                </DropdownItem>
+                <DropdownItem 
+                  to="/project4" 
+                  onClick={closeDropdown}
+                >
+                  MediTrack
+                </DropdownItem>
+              </DropdownMenu>
+            </DropdownContainer>
+            
+            <NavLink to="/about" $active={location.pathname === '/about'}>About Me</NavLink>
+          </Nav>
           
-          <NavLink to="/about" $active={location.pathname === '/about'}>About Me</NavLink>
-        </Nav>
+          <ThemeToggle />
+        </RightSection>
         
         <MobileMenu $isOpen={isMobileMenuOpen}>
           <Nav>
@@ -429,6 +444,10 @@ const Header = () => {
             >
               About Me
             </NavLink>
+            
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '15px' }}>
+              <ThemeToggle />
+            </div>
           </Nav>
         </MobileMenu>
       </HeaderContent>

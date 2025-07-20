@@ -2,22 +2,22 @@ import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    /* Pastel Purple Color Palette - Adjusted for better contrast */
+    /* Light Mode Colors - Pastel Purple Color Palette */
     --color-primary: #8A6CC9;      /* Darker pastel purple - better contrast as accent */
     --color-primary-light: #A990D5; /* Medium pastel purple */
     --color-primary-dark: #5D4A8A;  /* Deep purple for better contrast */
     
-    /* Clean & Simple Blog Color Scheme */
+    /* Light Mode - Clean & Simple Color Scheme */
     --color-background: #FFFFFF;    /* Clean white background */
     --color-card: #F9F7FC;          /* Very light purple tint for cards */
     --color-border: #E9E4F0;        /* Light purple for borders */
     
-    /* Text Colors - Enhanced for readability */
+    /* Light Mode Text Colors - Enhanced for readability */
     --color-text: #333333;          /* Darker gray for main text */
     --color-text-light: #555555;    /* Darker gray for secondary text */
     --color-heading: #2A1E47;       /* Deeper purple for headings with better contrast */
     
-    /* UI Elements - Adjusted for readability */
+    /* Light Mode UI Elements - Adjusted for readability */
     --color-link: #6D4BA5;          /* Darker purple for links - better contrast */
     --color-button: #8A6CC9;        /* Darker pastel purple for buttons */
     --color-button-hover: #5D4A8A;  /* Deep purple for button hover */
@@ -26,7 +26,7 @@ const GlobalStyle = createGlobalStyle`
     /* Button text */
     --color-button-text: #FFFFFF;   /* White text for buttons */
     
-    /* Shadows */
+    /* Light Mode Shadows */
     --shadow-soft: 0 4px 6px rgba(93, 74, 138, 0.1);
     --shadow-medium: 0 8px 15px rgba(93, 74, 138, 0.15);
     --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03);
@@ -36,6 +36,13 @@ const GlobalStyle = createGlobalStyle`
     --color-success: #4CAF50;       /* Green for success messages - better contrast */
     --color-error: #E53935;         /* Red for error messages - better contrast */
     --color-warning: #FFA000;       /* Amber for warnings - better contrast */
+    
+    /* Transition properties for smooth theme switching */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   /* Using Google Fonts: Playfair Display & Nunito Sans 
