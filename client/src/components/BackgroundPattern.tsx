@@ -9,13 +9,13 @@ const PatternContainer = styled.div`
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
   
   /* Your provided pattern */
   --s: 60px;
-  --c1: #180a22;
-  --c2: #5b42f3;
+  --c1: #E5D9F2;
+  --c2: #CDC1FF;
   --_g: radial-gradient(
     25% 25% at 25% 25%,
     var(--c1) 99%,
