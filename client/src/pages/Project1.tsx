@@ -297,25 +297,28 @@ const CodeShowcaseContainer = styled.div`
 
 const CodeTabsContainer = styled.div`
   display: flex;
-  background-color: var(--color-accent);
+  background-color: var(--color-border);
   border-bottom: 1px solid var(--color-border);
+  min-height: 45px;
 `;
 
 const CodeTab = styled.button<{ $active: boolean }>`
   padding: 12px 20px;
-  background-color: ${props => props.$active ? 'var(--color-card)' : 'transparent'};
-  color: ${props => props.$active ? 'var(--color-primary-dark)' : 'var(--color-text)'};
+  background-color: ${props => props.$active ? 'var(--color-background)' : 'transparent'};
+  color: ${props => props.$active ? 'var(--color-text)' : 'var(--color-text-light)'};
   border: none;
   cursor: pointer;
   font-family: 'Nunito Sans', sans-serif;
   font-size: 14px;
   font-weight: ${props => props.$active ? 'bold' : 'normal'};
   transition: all 0.2s;
-  border-bottom: ${props => props.$active ? '2px solid var(--color-primary)' : 'none'};
+  border-bottom: ${props => props.$active ? '3px solid var(--color-primary)' : 'none'};
+  border-top-left-radius: ${props => props.$active ? '8px' : '0'};
+  border-top-right-radius: ${props => props.$active ? '8px' : '0'};
   
   &:hover {
-    background-color: ${props => props.$active ? 'var(--color-card)' : 'var(--color-accent)'};
-    color: var(--color-primary);
+    background-color: ${props => props.$active ? 'var(--color-background)' : 'var(--color-card)'};
+    color: var(--color-text);
   }
 `;
 

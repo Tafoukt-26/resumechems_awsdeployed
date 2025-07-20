@@ -150,7 +150,7 @@ const TechTags = styled.div`
 
 const CodeShowcaseContainer = styled.div`
   margin-top: 40px;
-  background-color: #f8f9fa;
+  background-color: var(--color-card);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--shadow-medium);
@@ -162,44 +162,46 @@ const CodeHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 15px;
-  background-color: #f8f9fa;
+  padding: 12px 20px;
+  background-color: var(--color-border);
   border-bottom: 1px solid var(--color-border);
+  min-height: 45px;
 `;
 
 const CodeFileName = styled.span`
-  color: var(--color-heading);
-  font-family: 'Courier New', monospace;
+  color: var(--color-text);
+  font-family: 'Nunito Sans', sans-serif;
   font-weight: bold;
+  font-size: 14px;
 `;
 
 const CodeContentContainer = styled.div`
   max-height: 500px;
   overflow-y: auto;
   padding: 5px;
-  background-color: #ffffff;
+  background-color: var(--color-background);
   
   &::-webkit-scrollbar {
     width: 10px;
   }
   
   &::-webkit-scrollbar-track {
-    background: #f1f3f5;
+    background: var(--color-accent);
   }
   
   &::-webkit-scrollbar-thumb {
-    background: #ced4da;
+    background: var(--color-border);
     border-radius: 5px;
   }
   
   &::-webkit-scrollbar-thumb:hover {
-    background: #adb5bd;
+    background: var(--color-primary);
   }
 `;
 
 const CodeBlock = styled.pre`
-  background-color: #fafafa;
-  color: #212529;
+  background-color: var(--color-code-bg);
+  color: var(--color-text);
   padding: 15px;
   border-radius: 4px;
   overflow-x: auto;
