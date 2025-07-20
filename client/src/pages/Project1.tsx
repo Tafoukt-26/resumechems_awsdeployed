@@ -146,7 +146,7 @@ const HighlightTitle = styled.h3`
 `;
 
 const DiscordServerContainer = styled.div`
-  background-color: #ffffff;
+  background-color: var(--color-card);
   border-radius: 12px;
   padding: 25px;
   margin-top: 40px;
@@ -160,6 +160,10 @@ const DiscordServerContainer = styled.div`
   &:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-large);
+  }
+  
+  p {
+    color: var(--color-text);
   }
 `;
 
@@ -720,7 +724,17 @@ def main():
       </ProjectContent>
       
       <DiscordServerContainer>
-        <h3 className="text-2xl font-bold mb-4 text-primary-dark uppercase tracking-wider">JOIN DISCORD COMMUNITY</h3>
+        <h3 style={{ 
+          fontSize: '1.5rem', 
+          fontWeight: 'bold', 
+          marginBottom: '1rem', 
+          color: 'var(--color-text)',
+          textTransform: 'uppercase', 
+          letterSpacing: '0.05em',
+          fontFamily: 'Playfair Display, serif'
+        }}>
+          JOIN DISCORD COMMUNITY
+        </h3>
         <p className="mb-4">
           Experience the Discord bot firsthand by joining our server. Connect with other users, 
           ask questions, and see all the features in action in a real-world environment.
@@ -754,7 +768,15 @@ def main():
       </DiscordServerContainer>
       
       <ViralPostContainer>
-        <h3 className="text-xl font-bold mb-4">Community Recognition</h3>
+        <h3 style={{ 
+          fontSize: '1.25rem', 
+          fontWeight: 'bold', 
+          marginBottom: '1rem', 
+          color: 'var(--color-text)',
+          fontFamily: 'Playfair Display, serif'
+        }}>
+          Community Recognition
+        </h3>
         <p className="mb-4">
           The project gained significant traction when I shared it on Reddit, where many students and educators 
           showed interest in using the bot for educational purposes.
