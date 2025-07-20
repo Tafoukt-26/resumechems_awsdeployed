@@ -25,6 +25,8 @@ const Hero = styled.div`
 `;
 
 const Title = styled.h1`
+  position: relative;
+  z-index: 1;
   font-size: 3rem;
   margin-bottom: 20px;
   color: var(--color-heading);
@@ -38,6 +40,8 @@ const Title = styled.h1`
 `;
 
 const Subtitle = styled.p`
+  position: relative;
+  z-index: 1;
   font-size: 1.2rem;
   color: var(--color-text-light);
   margin-bottom: 30px;

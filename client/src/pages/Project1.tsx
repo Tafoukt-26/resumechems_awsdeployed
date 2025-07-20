@@ -23,6 +23,8 @@ const ProjectHeader = styled.div`
 `;
 
 const ProjectTitle = styled.h1`
+  position: relative;
+  z-index: 1;
   font-size: 2.5rem;
   color: var(--color-heading);
   margin-bottom: 16px;
@@ -30,6 +32,8 @@ const ProjectTitle = styled.h1`
 `;
 
 const ProjectSubtitle = styled.p`
+  position: relative;
+  z-index: 1;
   font-size: 1.2rem;
   color: var(--color-text-light);
   font-family: 'Nunito Sans', sans-serif;
