@@ -414,15 +414,17 @@ const CodeHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 15px;
-  background-color: #f8f9fa;
+  padding: 12px 20px;
+  background-color: var(--color-card);
   border-bottom: 1px solid var(--color-border);
+  min-height: 45px;
 `;
 
 const CodeFileName = styled.span`
-  color: var(--color-heading);
-  font-family: 'Courier New', monospace;
+  color: var(--color-text);
+  font-family: 'Nunito Sans', sans-serif;
   font-weight: bold;
+  font-size: 14px;
 `;
 
 // Helper function to highlight Python syntax
@@ -773,7 +775,16 @@ def main():
       </ViralPostContainer>
       
       <CodeShowcaseContainer>
-        <HighlightTitle style={{ margin: '15px 20px' }}>Source Code</HighlightTitle>
+        <div style={{ 
+          margin: '15px 20px', 
+          fontSize: '1.3rem',
+          color: 'var(--color-text)',
+          fontFamily: 'Playfair Display, serif',
+          fontWeight: 'bold',
+          marginBottom: '15px'
+        }}>
+          Source Code
+        </div>
         <p style={{ margin: '0 20px 15px', color: 'var(--color-text)' }}>
           Below is the source code for my Discord bot, demonstrating how I integrated multiple APIs and 
           implemented advanced features like image processing, PDF reading, and math computation.
