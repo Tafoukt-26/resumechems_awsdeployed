@@ -37,6 +37,17 @@ An innovative interactive portfolio website that transforms professional project
 ## Recent Changes
 
 ### January 20, 2025
+- **Added Beautiful Left-Side Background Pattern**: Implemented elegant Uiverse.io radial gradient pattern
+  - Created sophisticated background decoration with purple theme colors
+  - Added floating accent elements with smooth animations
+  - Positioned decoratively on left side without interfering with content
+  - Responsive design adapts pattern size and opacity for mobile devices
+  - Content automatically adjusts margin to accommodate decoration
+- **Upgraded Theme Toggle to Purple Design**: Replaced simple toggle with sleek animated switch
+  - Applied purple color scheme (#8B5CF6) as requested
+  - Added smooth sliding animations and sun/moon icons
+  - Maintained full accessibility and functionality
+  - Enhanced visual appeal with modern UI design
 - **Enhanced Dark Mode Implementation**: Comprehensive dark mode support across all components
   - Created ThemeContext for managing light/dark mode states with system preference detection
   - Added simplified theme toggle button in header (both desktop and mobile)

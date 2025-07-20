@@ -26,117 +26,106 @@ const BackgroundDecoration = styled.div`
   position: fixed;
   left: 0;
   top: 0;
-  width: 200px;
+  width: 250px;
   height: 100vh;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.05;
-  background: linear-gradient(180deg, 
-    transparent 0%,
-    var(--color-primary) 20%,
-    var(--color-primary-light) 40%,
-    var(--color-primary) 60%,
-    var(--color-primary-dark) 80%,
-    transparent 100%
+  opacity: 0.12;
+  
+  /* Beautiful radial gradient pattern from Uiverse.io */
+  --s: 40px;
+  --c1: var(--color-primary-dark);
+  --c2: var(--color-primary);
+  --_g: radial-gradient(
+    25% 25% at 25% 25%,
+    var(--c1) 99%,
+    rgba(0, 0, 0, 0) 101%
   );
   
+  background: 
+    var(--_g) var(--s) var(--s) / calc(2 * var(--s)) calc(2 * var(--s)),
+    var(--_g) 0 0 / calc(2 * var(--s)) calc(2 * var(--s)),
+    radial-gradient(50% 50%, var(--c2) 98%, rgba(0, 0, 0, 0)) 0 0 / var(--s) var(--s),
+    repeating-conic-gradient(var(--c2) 0 50%, var(--c1) 0 100%) calc(0.5 * var(--s)) 0 / calc(2 * var(--s)) var(--s);
+
+  @media (max-width: 768px) {
+    width: 120px;
+    opacity: 0.08;
+    --s: 25px;
+  }
+  
+  @media (max-width: 480px) {
+    width: 80px;
+    opacity: 0.05;
+    --s: 20px;
+  }
+`;
+
+const FloatingAccent = styled.div`
+  position: fixed;
+  left: 260px;
+  top: 20%;
+  width: 4px;
+  height: 60%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    var(--color-primary) 20%,
+    var(--color-primary-light) 50%,
+    var(--color-primary) 80%,
+    transparent 100%
+  );
+  opacity: 0.15;
+  animation: float 8s ease-in-out infinite;
+
   &::before {
     content: '';
     position: absolute;
-    left: 20px;
-    top: 10%;
-    width: 2px;
-    height: 80%;
-    background: linear-gradient(180deg,
-      transparent 0%,
-      var(--color-primary) 30%,
-      var(--color-primary-light) 50%,
-      var(--color-primary) 70%,
-      transparent 100%
-    );
-    opacity: 0.3;
+    top: 20%;
+    left: -8px;
+    width: 20px;
+    height: 20px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 5s ease-in-out infinite reverse;
   }
-  
+
   &::after {
     content: '';
     position: absolute;
-    left: 40px;
-    top: 15%;
-    width: 60px;
-    height: 60px;
-    border: 2px solid var(--color-primary);
-    border-radius: 50%;
-    opacity: 0.2;
+    top: 60%;
+    left: -6px;
+    width: 16px;
+    height: 16px;
+    background: var(--color-primary-light);
+    transform: rotate(45deg);
+    opacity: 0.4;
     animation: float 6s ease-in-out infinite;
   }
 
   @media (max-width: 768px) {
-    width: 100px;
-    opacity: 0.03;
-    
-    &::before {
-      left: 10px;
-    }
-    
-    &::after {
-      left: 20px;
-      width: 30px;
-      height: 30px;
-    }
-  }
-`;
-
-const GeometricShapes = styled.div`
-  position: fixed;
-  left: 60px;
-  top: 30%;
-  width: 80px;
-  height: 300px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.08;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 20px;
-    height: 20px;
-    background: var(--color-primary);
-    transform: rotate(45deg);
-    animation: float 4s ease-in-out infinite;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 100px;
-    left: 20px;
-    width: 0;
-    height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-bottom: 26px solid var(--color-primary-light);
-    animation: float 5s ease-in-out infinite reverse;
-  }
-
-  @media (max-width: 768px) {
-    left: 30px;
-    width: 40px;
-    height: 200px;
-    opacity: 0.05;
+    left: 130px;
+    width: 2px;
+    opacity: 0.1;
     
     &::before {
       width: 12px;
       height: 12px;
+      left: -6px;
     }
     
     &::after {
-      border-left-width: 8px;
-      border-right-width: 8px;
-      border-bottom-width: 14px;
+      width: 10px;
+      height: 10px;
+      left: -4px;
     }
+  }
+  
+  @media (max-width: 480px) {
+    left: 85px;
+    opacity: 0.08;
   }
 `;
 
@@ -151,7 +140,7 @@ const Content = styled.main`
   
   @media (min-width: 768px) {
     padding: 40px 30px;
-    margin-left: 220px; /* Add left margin to account for decoration */
+    margin-left: 280px; /* Add left margin to account for decoration */
     max-width: 1000px; /* Reduce max-width to maintain balance */
   }
   
@@ -166,6 +155,8 @@ function App() {
       <GlobalStyle />
       <AppContainer>
         <Header />
+        <BackgroundDecoration />
+        <FloatingAccent />
         <Content>
           <Routes>
             <Route path="/" element={<Home />} />
