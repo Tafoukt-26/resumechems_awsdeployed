@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import BackgroundPattern from '../components/BackgroundPattern';
 
 const ProjectContainer = styled.div`
   max-width: 1200px;
@@ -13,10 +14,12 @@ const ProjectContainer = styled.div`
 `;
 
 const ProjectHeader = styled.div`
+  position: relative;
   text-align: center;
   margin-bottom: 60px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
 `;
 
 const ProjectTitle = styled.h1`
@@ -212,6 +215,7 @@ const Project4: React.FC = () => {
   return (
     <ProjectContainer>
       <ProjectHeader>
+        <BackgroundPattern />
         <ProjectTitle>MediTrack</ProjectTitle>
         <ProjectSubtitle>
           Healthcare Analytics Platform for disease tracking, visualization, and real-time insights for medical professionals

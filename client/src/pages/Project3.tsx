@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
+import BackgroundPattern from '../components/BackgroundPattern';
 
 const ProjectContainer = styled.div`
   max-width: 1200px;
@@ -13,10 +14,12 @@ const ProjectContainer = styled.div`
 `;
 
 const ProjectHeader = styled.div`
+  position: relative;
   text-align: center;
   margin-bottom: 60px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
 `;
 
 const ProjectTitle = styled.h1`
@@ -348,6 +351,7 @@ const Project3: React.FC = () => {
   return (
     <ProjectContainer>
       <ProjectHeader>
+        <BackgroundPattern />
         <ProjectTitle>CycleCompass AI</ProjectTitle>
         <ProjectSubtitle>
           Intelligent AI-powered period tracking application with personalized predictions and comprehensive health analytics

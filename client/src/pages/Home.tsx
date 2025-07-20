@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
+import BackgroundPattern from '../components/BackgroundPattern';
 import cvThumbnail from '../assets/images/cv_thumbnail.png';
 import cvFile from '../assets/files/cv_chems_en.pdf';
 
@@ -508,6 +509,7 @@ const Home = () => {
   return (
     <HomeContainer>
       <Hero>
+        <BackgroundPattern />
         <Title>Welcome to My Digital Portfolio</Title>
         <Subtitle>
           Explore my projects, skills, and experiences through an interactive showcase
