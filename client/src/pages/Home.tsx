@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import BackgroundPattern from '../components/BackgroundPattern';
+import { useDeviceDetection } from '../hooks/useDeviceDetection';
+import DeviceAwareComponent from '../components/DeviceAwareComponent';
 import cvThumbnail from '../assets/images/cv_thumbnail.png';
 import cvFile from '../assets/files/cv_chems_en.pdf';
 
@@ -498,6 +500,9 @@ const Home = () => {
   const [showCVModal, setShowCVModal] = useState(false);
   const [isPdfLoading, setIsPdfLoading] = useState(true);
   const [viewMode, setViewMode] = useState<'pdf' | 'text'>('pdf');
+  
+  // Device detection
+  const deviceInfo = useDeviceDetection();
 
   // Reset states when modal opens
   useEffect(() => {
@@ -555,6 +560,11 @@ const Home = () => {
         </FeaturedSection>
         
         <Sidebar>
+          <SidebarWidget>
+            <WidgetTitle>Device Detection Demo</WidgetTitle>
+            <DeviceAwareComponent showDetailedInfo={true} />
+          </SidebarWidget>
+
           <SidebarWidget>
             <WidgetTitle>My Curriculum Vitae</WidgetTitle>
             <CVPreview onClick={() => setShowCVModal(true)}>
