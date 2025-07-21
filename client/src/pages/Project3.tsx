@@ -412,7 +412,7 @@ const Project3: React.FC = () => {
           Intelligent AI-powered period tracking application with personalized predictions and comprehensive health analytics
         </ProjectSubtitle>
         <StatusBadge>Active Development</StatusBadge>
-        <LiveDemoButton href="https://replit.com/@Tahazak/cycleCompass" target="_blank" rel="noopener noreferrer">
+        <LiveDemoButton href="https://replit.com/@Tahazak/cycleCompass" target="_blank" rel="noopener noreferrer" className="text-[12px]">
           View Live Demo
         </LiveDemoButton>
       </ProjectHeader>
