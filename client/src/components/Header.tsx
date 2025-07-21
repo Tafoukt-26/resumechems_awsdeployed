@@ -365,7 +365,7 @@ const Header = () => {
                   to="/project5" 
                   onClick={closeDropdown}
                 >
-                  Planifium Academic
+                  ChAtBot ACADEMIC
                 </DropdownItem>
               </DropdownMenu>
             </DropdownContainer>
@@ -447,7 +447,7 @@ const Header = () => {
                     setIsMobileProjectsDropdownOpen(false);
                   }}
                 >
-                  Planifium Academic
+                  ChAtBot ACADEMIC
                 </NavLink>
               </MobileDropdownMenu>
             </MobileDropdownContainer>

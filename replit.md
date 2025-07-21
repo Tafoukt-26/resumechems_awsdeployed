@@ -37,12 +37,12 @@ An innovative interactive portfolio website that transforms professional project
 ## Recent Changes
 
 ### January 20, 2025
-- **Added Planifium Academic App**: Created comprehensive project showcase for modular AI-powered academic assistant
+- **Added ChAtBot ACADEMIC modulable**: Created comprehensive project showcase for modular AI-powered academic assistant
   - Built detailed Project5.tsx component with pluggable architecture features
   - Highlighted universal integration, configurable knowledge sources, and customizable response formats
   - Included core architecture overview with ChatOrchestrator system and code examples
   - Added development progress tracking with completed, in-progress, and planned features
-  - Updated navigation dropdown to include "Planifium Academic" option
+  - Updated navigation dropdown to include "ChAtBot ACADEMIC" option
   - Added routing support for /project5 path
   - Emphasized framework-agnostic design and drop-in compatibility features
 - **Added Beautiful Header Background Pattern**: Implemented elegant Uiverse.io radial gradient pattern
@@ -102,7 +102,7 @@ Header Navigation:
 │   ├── Zone AI
 │   ├── CycleCompass AI
 │   ├── MediTrack
-│   └── Planifium Academic
+│   └── ChAtBot ACADEMIC
 └── About Me
 ```
 
