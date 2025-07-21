@@ -269,6 +269,34 @@ const DownloadButton = styled.a`
   }
 `;
 
+const LiveDemoButton = styled.a`
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 20px;
+  position: relative;
+  z-index: 2;
+  font-family: 'Nunito Sans', sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    background: linear-gradient(135deg, #5a67d8 0%, #667eea 100%);
+  }
+  
+  &:before {
+    content: '🚀';
+    margin-right: 8px;
+  }
+`;
+
 const ProgressSection = styled.div`
   margin: 40px 0;
   padding: 30px;
@@ -384,6 +412,9 @@ const Project3: React.FC = () => {
           Intelligent AI-powered period tracking application with personalized predictions and comprehensive health analytics
         </ProjectSubtitle>
         <StatusBadge>Active Development</StatusBadge>
+        <LiveDemoButton href="https://replit.com/@Tahazak/cycleCompass" target="_blank" rel="noopener noreferrer">
+          View Live Demo
+        </LiveDemoButton>
       </ProjectHeader>
 
       <ProjectContent>
