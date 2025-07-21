@@ -268,6 +268,9 @@ const Project5: React.FC = () => {
               <TechTag>Next.js 14</TechTag>
               <TechTag>TypeScript</TechTag>
               <TechTag>OpenAI GPT-4</TechTag>
+              <TechTag>LLM Integration</TechTag>
+              <TechTag>Multi-Agent Architecture</TechTag>
+              <TechTag>Agent Orchestration</TechTag>
               <TechTag>Tailwind CSS</TechTag>
               <TechTag>MongoDB</TechTag>
               <TechTag>Node.js</TechTag>
