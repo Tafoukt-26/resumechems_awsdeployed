@@ -58,10 +58,17 @@ const ButtonContainer = styled.div`
   }
 `;
 
-const StatusBadge = styled.div`
+const StatusBadge = styled.div<{ $isDark?: boolean }>`
   display: inline-block;
-  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
-  color: #7c3aed;
+  background: ${props => props.$isDark 
+    ? 'linear-gradient(135deg, #2d1b69 0%, #4c1d95 100%)' 
+    : 'linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%)'
+  };
+  color: ${props => props.$isDark ? '#c4b5fd' : '#7c3aed'};
+  border: ${props => props.$isDark 
+    ? '1px solid rgba(196, 181, 253, 0.2)' 
+    : '1px solid rgba(124, 58, 237, 0.2)'
+  };
   padding: 12px 24px;
   border-radius: 25px;
   font-size: 16px;
@@ -69,20 +76,6 @@ const StatusBadge = styled.div`
   min-width: 140px;
   text-align: center;
   cursor: default;
-  border: 1px solid rgba(124, 58, 237, 0.2);
-  
-  @media (prefers-color-scheme: dark) {
-    background: linear-gradient(135deg, #2d1b69 0%, #4c1d95 100%);
-    color: #c4b5fd;
-    border: 1px solid rgba(196, 181, 253, 0.2);
-  }
-
-  .theme-dark &,
-  [data-theme="dark"] & {
-    background: linear-gradient(135deg, #2d1b69 0%, #4c1d95 100%) !important;
-    color: #c4b5fd !important;
-    border: 1px solid rgba(196, 181, 253, 0.2) !important;
-  }
 `;
 
 const ProjectContent = styled.div`
@@ -437,8 +430,8 @@ const Project3: React.FC = () => {
           Intelligent AI-powered period tracking application with personalized predictions and comprehensive health analytics
         </ProjectSubtitle>
         <ButtonContainer>
-          <StatusBadge>Active Development</StatusBadge>
-          <LiveDemoButton href="https://replit.com/@Tahazak/cycleCompass" target="_blank" rel="noopener noreferrer">
+          <StatusBadge $isDark={isDark}>Active Development</StatusBadge>
+          <LiveDemoButton href="https://cycle-compass-ai.replit.app/" target="_blank" rel="noopener noreferrer">
             View Live Demo
           </LiveDemoButton>
         </ButtonContainer>
