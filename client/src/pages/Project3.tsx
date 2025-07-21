@@ -60,25 +60,28 @@ const ButtonContainer = styled.div`
 
 const StatusBadge = styled.div`
   display: inline-block;
-  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-  color: #1565c0;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+  color: #7c3aed;
   padding: 12px 24px;
   border-radius: 25px;
   font-size: 16px;
   font-weight: 600;
-  transition: all 0.3s ease;
   min-width: 140px;
   text-align: center;
+  cursor: default;
+  border: 1px solid rgba(124, 58, 237, 0.2);
   
   @media (prefers-color-scheme: dark) {
-    background: linear-gradient(135deg, #263238 0%, #37474f 100%);
-    color: #81c784;
+    background: linear-gradient(135deg, #2d1b69 0%, #4c1d95 100%);
+    color: #c4b5fd;
+    border: 1px solid rgba(196, 181, 253, 0.2);
   }
 
   .theme-dark &,
   [data-theme="dark"] & {
-    background: linear-gradient(135deg, #263238 0%, #37474f 100%) !important;
-    color: #81c784 !important;
+    background: linear-gradient(135deg, #2d1b69 0%, #4c1d95 100%) !important;
+    color: #c4b5fd !important;
+    border: 1px solid rgba(196, 181, 253, 0.2) !important;
   }
 `;
 
