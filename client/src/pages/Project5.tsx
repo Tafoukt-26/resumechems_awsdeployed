@@ -137,6 +137,21 @@ const FeatureGrid = styled.div`
   margin-bottom: 30px;
 `;
 
+const KeyFeaturesGrid = styled.div`
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  
+  @media (max-width: 1024px) {
+    flex-direction: column;
+  }
+  
+  > * {
+    flex: 1;
+    min-width: 0;
+  }
+`;
+
 const FeatureCard = styled.div`
   padding: 20px;
   border: 1px solid var(--color-border);
@@ -308,7 +323,7 @@ const Project5: React.FC = () => {
 
           <FeatureSection>
             <FeatureTitle>Key Features</FeatureTitle>
-            <FeatureGrid>
+            <KeyFeaturesGrid>
               <FeatureCard>
                 <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
                 <FeatureDescription>
@@ -329,7 +344,7 @@ const Project5: React.FC = () => {
                   Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
                 </FeatureDescription>
               </FeatureCard>
-            </FeatureGrid>
+            </KeyFeaturesGrid>
           </FeatureSection>
         </div>
       </ProjectContent>
