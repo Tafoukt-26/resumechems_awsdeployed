@@ -271,10 +271,7 @@ const Project5: React.FC = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            I designed and built a <strong>completely modular</strong> conversational AI system that can be seamlessly integrated into any existing web application or codebase. While demonstrated with University of Montreal's academic data through the Planifium API, the architecture is <strong>knowledge-agnostic</strong> and can work with any data source or domain expertise.
-          </p>
-          <p>
-            What started as a university-specific solution evolved into a <strong>plug-and-play AI framework</strong> that developers can integrate into their existing applications with minimal configuration. The system's flexible architecture allows complete customization of knowledge sources, response formats, and conversation flows.
+            What began as a university-specific solution evolved into a <strong>plug-and-play AI framework</strong>. The system's flexible, agent-based architecture allows for complete customization of knowledge sources, response formats, and conversation flows. While demonstrated with University of Montreal's academic data via the Planifium API, the core is <strong>knowledge-agnostic</strong> and ready for any domain.
           </p>
 
           <TechStackContainer>
@@ -287,8 +284,8 @@ const Project5: React.FC = () => {
               <TechTag>Multi-Agent Architecture</TechTag>
               <TechTag>Agent Orchestration</TechTag>
               <TechTag>Tailwind CSS</TechTag>
-              <TechTag>MongoDB</TechTag>
               <TechTag>Node.js</TechTag>
+              <TechTag>MongoDB</TechTag>
               <TechTag>Planifium API</TechTag>
             </TechTags>
           </TechStackContainer>
@@ -296,29 +293,12 @@ const Project5: React.FC = () => {
 
         <div>
           <FeatureSection>
-            <FeatureTitle>Pluggable Architecture</FeatureTitle>
-            <FeatureGrid>
-              <FeatureCard>
-                <FeatureCardTitle>Universal Integration</FeatureCardTitle>
-                <FeatureDescription>
-                  Drop-in compatibility with any existing React/Next.js application. Framework-agnostic core that works with Vue, Angular, or vanilla JavaScript.
-                </FeatureDescription>
-              </FeatureCard>
-              
-              <FeatureCard>
-                <FeatureCardTitle>Configurable Knowledge Sources</FeatureCardTitle>
-                <FeatureDescription>
-                  API-agnostic design works with REST APIs, GraphQL, databases, or static files. Currently using Planifium API but easily swapped for any data source.
-                </FeatureDescription>
-              </FeatureCard>
-              
-              <FeatureCard>
-                <FeatureCardTitle>Customizable Response Formats</FeatureCardTitle>
-                <FeatureDescription>
-                  Fully personalizable response templates and styling. Brand-agnostic interface that adapts to your design system.
-                </FeatureDescription>
-              </FeatureCard>
-            </FeatureGrid>
+            <FeatureTitle>Multi-Agent Orchestration</FeatureTitle>
+            <ProjectDescription>
+              <p>
+                I architected and developed a next-generation conversational AI system built on a true multi-agent paradigm. Each specialized agent—context analyzer, data retriever, intent strategist, and response builder—collaborates in real time to process user queries, enabling advanced reasoning, robust extensibility, and domain-agnostic intelligence. This modular design empowers developers to extend, swap, or enhance any agent independently, making the system adaptable to new data sources and use cases.
+              </p>
+            </ProjectDescription>
           </FeatureSection>
         </div>
 
@@ -326,16 +306,39 @@ const Project5: React.FC = () => {
           <FeatureTitle>Key Features</FeatureTitle>
           <KeyFeaturesGrid>
             <FeatureCard>
-              <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
+              <FeatureCardTitle>Multi-Agent Collaboration</FeatureCardTitle>
               <FeatureDescription>
-                Configurable LLM integration with domain-specific prompt engineering and custom entity extraction rules.
+                Specialized agents (context, data, intent, response) work in concert for accurate, context-aware, and extensible conversational intelligence.
               </FeatureDescription>
             </FeatureCard>
             
             <FeatureCard>
-              <FeatureCardTitle>Developer-Friendly Configuration</FeatureCardTitle>
+              <FeatureCardTitle>Pluggable & Extensible</FeatureCardTitle>
               <FeatureDescription>
-                Simple configuration files to define your knowledge schema with plug-and-play chat components.
+                Easily add, replace, or enhance agents and knowledge sources. Drop-in compatibility with any React/Next.js app; framework-agnostic core supports Vue, Angular, or vanilla JS.
+              </FeatureDescription>
+            </FeatureCard>
+            
+            <FeatureCard>
+              <FeatureCardTitle>Configurable Knowledge Sources</FeatureCardTitle>
+              <FeatureDescription>
+                API-agnostic design works with REST, GraphQL, databases, or static files. Swap data sources with minimal configuration.
+              </FeatureDescription>
+            </FeatureCard>
+          </KeyFeaturesGrid>
+
+          <KeyFeaturesGrid>
+            <FeatureCard>
+              <FeatureCardTitle>Customizable Response Formats</FeatureCardTitle>
+              <FeatureDescription>
+                Fully personalizable templates and styling. Brand-agnostic interface adapts to any design system.
+              </FeatureDescription>
+            </FeatureCard>
+            
+            <FeatureCard>
+              <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
+              <FeatureDescription>
+                Configurable LLM integration with domain-specific prompt engineering and custom entity extraction.
               </FeatureDescription>
             </FeatureCard>
             
@@ -353,13 +356,13 @@ const Project5: React.FC = () => {
         <FeatureTitle>Core Architecture</FeatureTitle>
         <ProjectDescription>
           <p>
-            The <strong>ChatOrchestrator System</strong> serves as the central intelligence hub managing conversation flow and intent analysis. It features an advanced NLP pipeline for accurate user intent recognition, multi-step reasoning for complex academic queries, and structured response generation with source attribution.
+            The <strong>ChatOrchestrator</strong> system is the central intelligence hub, managing conversation flow and intent analysis. It features an advanced NLP pipeline for accurate user intent recognition, multi-step reasoning for complex queries, and structured response generation with source attribution.
           </p>
         </ProjectDescription>
         
         <CodeBlock>
           <CodeHeader>chat-orchestrator.ts</CodeHeader>
-          <pre>{`// Advanced conversation management with AI integration
+          <pre>{`// Advanced conversation management with multi-agent orchestration
 export class ChatOrchestrator {
   private contextAgent: UniversalContextAgent
   private dataRetrieval: SmartDataRetrieval
@@ -374,16 +377,12 @@ export class ChatOrchestrator {
   }
 
   async processMessage(message: string, conversationHistory: any[]): Promise<ChatResponse> {
-    // Step 1: Analyze message with Universal Context Agent
-    const universalContext = await this.contextAgent.analyze(message, conversationHistory || [])
-
-    // Step 2: Smart data retrieval based on intelligent analysis
+    // 1. Context analysis by a dedicated agent
+    const universalContext = await this.contextAgent.analyze(message, conversationHistory)
+    // 2. Data retrieval by a specialized agent
     const contextData = await this.dataRetrieval.fetchData(universalContext)
-
-    // Step 3: Convert to enhanced intent analysis
+    // 3. Intent strategy selection and execution
     const intentAnalysis = convertToIntentAnalysis(universalContext)
-
-    // Step 4: Try intent-specific strategies
     if (intentAnalysis.confidence > 0.3) {
       const bridgeContext = createBridgeContext(universalContext)
       const intentResult = await this.intentStrategies.executeIntent(

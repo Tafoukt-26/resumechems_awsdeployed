@@ -1,0 +1,132 @@
+Here’s a revised and improved version of your portfolio page, with a captivating "Multi-Agent Orchestration" section replacing "Pluggable Architecture," a more compelling "Key Features" section, and clear emphasis on pluggability and innovation:
+
+---
+
+## Multi-Agent Chatbot (University Research Project)
+
+**Modular AI-powered academic assistant with multi-agent orchestration — seamlessly integrates into any application**
+
+---
+
+### Multi-Agent Orchestration
+
+I architected and developed a next-generation conversational AI system built on a true multi-agent paradigm. Each specialized agent—context analyzer, data retriever, intent strategist, and response builder—collaborates in real time to process user queries, enabling advanced reasoning, robust extensibility, and domain-agnostic intelligence. This modular design empowers developers to extend, swap, or enhance any agent independently, making the system adaptable to new data sources, domains, or business logic with minimal effort.
+
+---
+
+### Active Development
+
+What began as a university-specific solution evolved into a plug-and-play AI framework. The system’s flexible, agent-based architecture allows for complete customization of knowledge sources, response formats, and conversation flows. While demonstrated with University of Montreal’s academic data via the Planifium API, the core is knowledge-agnostic and ready for any domain.
+
+---
+
+### Technology Stack
+
+- Next.js 14
+- TypeScript
+- OpenAI GPT-4 (LLM Integration)
+- Multi-Agent Architecture & Orchestration
+- Tailwind CSS
+- Node.js
+- MongoDB
+- Planifium API
+
+---
+
+### Key Features
+
+- **Multi-Agent Collaboration**  
+  Specialized agents (context, data, intent, response) work in concert for accurate, context-aware, and extensible conversational intelligence.
+
+- **Pluggable & Extensible**  
+  Easily add, replace, or enhance agents and knowledge sources. Drop-in compatibility with any React/Next.js app; framework-agnostic core supports Vue, Angular, or vanilla JS.
+
+- **Configurable Knowledge Sources**  
+  API-agnostic design works with REST, GraphQL, databases, or static files. Swap data sources with minimal configuration.
+
+- **Customizable Response Formats**  
+  Fully personalizable templates and styling. Brand-agnostic interface adapts to any design system.
+
+- **Adaptive AI Chat Interface**  
+  Configurable LLM integration with domain-specific prompt engineering and custom entity extraction.
+
+- **Universal Context Management**  
+  Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
+
+---
+
+### Core Architecture
+
+The `ChatOrchestrator` system is the central intelligence hub, managing conversation flow and intent analysis. It features an advanced NLP pipeline for accurate user intent recognition, multi-step reasoning for complex queries, and structured response generation with source attribution.
+
+```typescript
+// Advanced conversation management with multi-agent orchestration
+export class ChatOrchestrator {
+  private contextAgent: UniversalContextAgent
+  private dataRetrieval: SmartDataRetrieval
+  private intentStrategies: IntentStrategies
+  private responseBuilder: ResponseBuilder
+
+  constructor() {
+    this.contextAgent = new UniversalContextAgent()
+    this.dataRetrieval = new SmartDataRetrieval()
+    this.intentStrategies = new IntentStrategies()
+    this.responseBuilder = new ResponseBuilder()
+  }
+
+  async processMessage(message: string, conversationHistory: any[]): Promise<ChatResponse> {
+    // 1. Context analysis by a dedicated agent
+    const universalContext = await this.contextAgent.analyze(message, conversationHistory)
+    // 2. Data retrieval by a specialized agent
+    const contextData = await this.dataRetrieval.fetchData(universalContext)
+    // 3. Intent strategy selection and execution
+    const intentAnalysis = convertToIntentAnalysis(universalContext)
+    if (intentAnalysis.confidence > 0.3) {
+      const bridgeContext = createBridgeContext(universalContext)
+      const intentResult = await this.intentStrategies.executeIntent(
+        intentAnalysis, 
+        message, 
+        contextData.courses || [], 
+        bridgeContext
+      )
+      if (intentResult.handled) {
+        // ... handle planner actions, build response, etc.
+        return { ... }
+      }
+    }
+    // ... fallback logic
+  }
+}
+```
+
+---
+
+### Completed Features
+
+- Core conversational AI with GPT-4 integration
+- Real-time course search and program exploration
+- Advanced schedule conflict detection
+- Responsive chat interface with persistent state
+- Multi-language support and entity extraction
+
+---
+
+### In Progress
+
+- Enhanced calendar integration with external systems
+- Advanced analytics for academic planning insights
+- Mobile app development for cross-platform access
+- Integration with additional university databases
+
+---
+
+### Most Impactful Next Steps
+
+- University System Integration — Direct registration and transcript integration
+- Predictive Academic Analytics — ML models for optimal course sequencing
+- Collaborative Features — Shared planning sessions and peer reviews
+- AI-powered degree completion planning
+
+---
+
+Let me know if you want this further tailored for a specific audience or platform!
