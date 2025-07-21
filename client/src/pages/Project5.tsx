@@ -239,30 +239,35 @@ const ProgressSection = styled.div`
   gap: 30px;
 `;
 
-const ProgressCard = styled.div`
+const ProgressCard = styled.div<{ $isDark?: boolean }>`
   padding: 25px;
   border-radius: 12px;
   border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: ${props => props.$isDark 
+    ? 'linear-gradient(135deg, #090040 0%, #B13BFF 100%)' 
+    : 'linear-gradient(135deg, #F5EFFF 0%, #CDC1FF 100%)'
+  };
+  color: ${props => props.$isDark ? '#ffffff' : 'var(--color-text)'};
 `;
 
-const ProgressTitle = styled.h3`
-  color: var(--color-heading);
+const ProgressTitle = styled.h3<{ $isDark?: boolean }>`
+  color: ${props => props.$isDark ? '#ffffff' : 'var(--color-heading)'};
   font-family: 'Playfair Display', serif;
   margin-bottom: 15px;
   display: flex;
   align-items: center;
   gap: 10px;
+  font-weight: 600;
 `;
 
-const ProgressList = styled.ul`
+const ProgressList = styled.ul<{ $isDark?: boolean }>`
   list-style: none;
   padding: 0;
   
   li {
     padding: 8px 0;
-    color: var(--color-text);
-    border-bottom: 1px solid var(--color-border);
+    color: ${props => props.$isDark ? '#e5e5e5' : 'var(--color-text)'};
+    border-bottom: 1px solid ${props => props.$isDark ? 'rgba(255,255,255,0.2)' : 'var(--color-border)'};
     
     &:last-child {
       border-bottom: none;
@@ -425,9 +430,9 @@ export class ChatOrchestrator {
       </FeatureSection>
 
       <ProgressSection>
-        <ProgressCard>
-          <ProgressTitle>Completed Features</ProgressTitle>
-          <ProgressList>
+        <ProgressCard $isDark={isDark}>
+          <ProgressTitle $isDark={isDark}>Completed Features</ProgressTitle>
+          <ProgressList $isDark={isDark}>
             <li>Core conversational AI with GPT-4 integration</li>
             <li>Real-time course search and program exploration</li>
             <li>Advanced schedule conflict detection</li>
@@ -436,9 +441,9 @@ export class ChatOrchestrator {
           </ProgressList>
         </ProgressCard>
 
-        <ProgressCard>
-          <ProgressTitle>In Progress</ProgressTitle>
-          <ProgressList>
+        <ProgressCard $isDark={isDark}>
+          <ProgressTitle $isDark={isDark}>In Progress</ProgressTitle>
+          <ProgressList $isDark={isDark}>
             <li>Enhanced calendar integration with external systems</li>
             <li>Advanced analytics for academic planning insights</li>
             <li>Mobile app development for cross-platform access</li>
@@ -446,9 +451,9 @@ export class ChatOrchestrator {
           </ProgressList>
         </ProgressCard>
 
-        <ProgressCard>
-          <ProgressTitle>Most Impactful Next Steps</ProgressTitle>
-          <ProgressList>
+        <ProgressCard $isDark={isDark}>
+          <ProgressTitle $isDark={isDark}>Most Impactful Next Steps</ProgressTitle>
+          <ProgressList $isDark={isDark}>
             <li>University System Integration - Direct registration and transcript integration</li>
             <li>Predictive Academic Analytics - ML models for optimal course sequencing</li>
             <li>Collaborative Features - Shared planning sessions and peer reviews</li>
