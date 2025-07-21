@@ -320,33 +320,33 @@ const Project5: React.FC = () => {
               </FeatureCard>
             </FeatureGrid>
           </FeatureSection>
-
-          <FeatureSection>
-            <FeatureTitle>Key Features</FeatureTitle>
-            <KeyFeaturesGrid>
-              <FeatureCard>
-                <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
-                <FeatureDescription>
-                  Configurable LLM integration with domain-specific prompt engineering and custom entity extraction rules.
-                </FeatureDescription>
-              </FeatureCard>
-              
-              <FeatureCard>
-                <FeatureCardTitle>Developer-Friendly Configuration</FeatureCardTitle>
-                <FeatureDescription>
-                  Simple configuration files to define your knowledge schema with plug-and-play chat components.
-                </FeatureDescription>
-              </FeatureCard>
-              
-              <FeatureCard>
-                <FeatureCardTitle>Universal Context Management</FeatureCardTitle>
-                <FeatureDescription>
-                  Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
-                </FeatureDescription>
-              </FeatureCard>
-            </KeyFeaturesGrid>
-          </FeatureSection>
         </div>
+
+        <FeatureSection>
+          <FeatureTitle>Key Features</FeatureTitle>
+          <KeyFeaturesGrid>
+            <FeatureCard>
+              <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
+              <FeatureDescription>
+                Configurable LLM integration with domain-specific prompt engineering and custom entity extraction rules.
+              </FeatureDescription>
+            </FeatureCard>
+            
+            <FeatureCard>
+              <FeatureCardTitle>Developer-Friendly Configuration</FeatureCardTitle>
+              <FeatureDescription>
+                Simple configuration files to define your knowledge schema with plug-and-play chat components.
+              </FeatureDescription>
+            </FeatureCard>
+            
+            <FeatureCard>
+              <FeatureCardTitle>Universal Context Management</FeatureCardTitle>
+              <FeatureDescription>
+                Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
+              </FeatureDescription>
+            </FeatureCard>
+          </KeyFeaturesGrid>
+        </FeatureSection>
       </ProjectContent>
 
       <FeatureSection>
