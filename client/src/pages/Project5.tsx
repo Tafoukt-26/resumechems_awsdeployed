@@ -315,14 +315,12 @@ const Project5: React.FC = () => {
             <TechTitle>Technology Stack</TechTitle>
             <TechTags>
               <TechTag>Next.js 14</TechTag>
+              <TechTag>React</TechTag>
               <TechTag>TypeScript</TechTag>
               <TechTag>OpenAI GPT-4</TechTag>
-              <TechTag>LLM Integration</TechTag>
               <TechTag>Multi-Agent Architecture</TechTag>
-              <TechTag>Agent Orchestration</TechTag>
               <TechTag>Tailwind CSS</TechTag>
               <TechTag>Node.js</TechTag>
-              <TechTag>MongoDB</TechTag>
               <TechTag>Planifium API</TechTag>
             </TechTags>
           </TechStackContainer>
