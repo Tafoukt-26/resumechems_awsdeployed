@@ -186,10 +186,25 @@ const FeatureCardTitle = styled.h4<{ $isDark?: boolean }>`
   font-weight: 600;
 `;
 
-const FeatureDescription = styled.p<{ $isDark?: boolean }>`
+const FeatureDescription = styled.div<{ $isDark?: boolean }>`
   color: ${props => props.$isDark ? '#e5e5e5' : 'var(--color-text)'};
   font-size: 14px;
   line-height: 1.5;
+  
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style-type: disc;
+    
+    li {
+      margin-bottom: 8px;
+      color: ${props => props.$isDark ? '#e5e5e5' : 'var(--color-text)'};
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
 `;
 
 const CodeBlock = styled.div`
@@ -336,21 +351,31 @@ const Project5: React.FC = () => {
           <FeatureCard $isDark={isDark}>
             <FeatureCardTitle $isDark={isDark}>Multi-Agent Collaboration</FeatureCardTitle>
             <FeatureDescription $isDark={isDark}>
-              Specialized agents (context, data, intent, response) work in concert for accurate, context-aware, and extensible conversational intelligence.
+              <ul>
+                <li>Specialized agents for context, data, intent, and response</li>
+                <li>Work in concert for accurate, context-aware, and extensible conversational intelligence</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
           
           <FeatureCard $isDark={isDark}>
             <FeatureCardTitle $isDark={isDark}>Pluggable & Extensible</FeatureCardTitle>
             <FeatureDescription $isDark={isDark}>
-              Easily add, replace, or enhance agents and knowledge sources. Drop-in compatibility with any React/Next.js app; framework-agnostic core supports Vue, Angular, or vanilla JS.
+              <ul>
+                <li>Easily add, replace, or enhance agents and knowledge sources</li>
+                <li>Drop-in compatibility with any React/Next.js app</li>
+                <li>Framework-agnostic core supports Vue, Angular, or vanilla JS</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
           
           <FeatureCard $isDark={isDark}>
             <FeatureCardTitle $isDark={isDark}>Configurable Knowledge Sources</FeatureCardTitle>
             <FeatureDescription $isDark={isDark}>
-              API-agnostic design works with REST, GraphQL, databases, or static files. Swap data sources with minimal configuration.
+              <ul>
+                <li>API-agnostic design works with REST, GraphQL, databases, or static files</li>
+                <li>Swap data sources with minimal configuration</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
         </KeyFeaturesGrid>
@@ -359,21 +384,30 @@ const Project5: React.FC = () => {
           <FeatureCard $isDark={isDark}>
             <FeatureCardTitle $isDark={isDark}>Customizable Response Formats</FeatureCardTitle>
             <FeatureDescription $isDark={isDark}>
-              Fully personalizable templates and styling. Brand-agnostic interface adapts to any design system.
+              <ul>
+                <li>Fully personalizable templates and styling</li>
+                <li>Brand-agnostic interface adapts to any design system</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
           
           <FeatureCard $isDark={isDark}>
             <FeatureCardTitle $isDark={isDark}>Adaptive AI Chat Interface</FeatureCardTitle>
             <FeatureDescription $isDark={isDark}>
-              Configurable LLM integration with domain-specific prompt engineering and custom entity extraction.
+              <ul>
+                <li>Configurable LLM integration</li>
+                <li>Domain-specific prompt engineering and custom entity extraction</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
           
           <FeatureCard $isDark={isDark}>
             <FeatureCardTitle $isDark={isDark}>Universal Context Management</FeatureCardTitle>
             <FeatureDescription $isDark={isDark}>
-              Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
+              <ul>
+                <li>Knowledge-agnostic context understanding</li>
+                <li>Flexible response formatting and multi-domain support</li>
+              </ul>
             </FeatureDescription>
           </FeatureCard>
         </KeyFeaturesGrid>
