@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import BackgroundPattern from '../components/BackgroundPattern';
+import { useTheme } from '../contexts/ThemeContext';
 
 const ProjectContainer = styled.div`
   max-width: 1200px;
@@ -291,16 +292,35 @@ const ProgressGrid = styled.div`
   }
 `;
 
-const ProgressColumn = styled.div``;
+const ProgressColumn = styled.div<{ $isDark?: boolean }>`
+  padding: 20px;
+  border-radius: 12px;
+  background: ${props => props.$isDark 
+    ? 'linear-gradient(135deg, #090040 0%, #B13BFF 100%)' 
+    : 'linear-gradient(135deg, #F5EFFF 0%, #CDC1FF 100%)'
+  };
+  border: 1px solid var(--color-border);
+  
+  h4 {
+    color: ${props => props.$isDark ? '#ffffff' : 'var(--color-heading)'} !important;
+    font-weight: 600;
+  }
+`;
 
-const ProgressItem = styled.div<{ $completed?: boolean }>`
+const ProgressItem = styled.div<{ $completed?: boolean; $isDark?: boolean }>`
   padding: 12px 0;
-  border-bottom: 1px solid var(--color-border);
-  color: ${props => props.$completed ? 'var(--color-text)' : 'var(--color-text-light)'};
+  border-bottom: 1px solid ${props => props.$isDark ? 'rgba(255,255,255,0.2)' : 'var(--color-border)'};
+  color: ${props => props.$isDark 
+    ? (props.$completed ? '#ffffff' : '#e5e5e5') 
+    : (props.$completed ? 'var(--color-text)' : 'var(--color-text-light)')
+  };
 
   &:before {
     content: '${props => props.$completed ? '✓' : '→'}';
-    color: ${props => props.$completed ? 'var(--color-primary)' : 'var(--color-text-light)'};
+    color: ${props => props.$isDark 
+      ? (props.$completed ? '#ffffff' : '#e5e5e5') 
+      : (props.$completed ? 'var(--color-primary)' : 'var(--color-text-light)')
+    };
     font-weight: bold;
     margin-right: 10px;
   }
@@ -352,6 +372,9 @@ const FeatureDescription = styled.p`
 `;
 
 const Project3: React.FC = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  
   return (
     <ProjectContainer>
       <ProjectHeader>
@@ -496,31 +519,31 @@ export class DatabaseService {
       <ProgressSection>
         <SectionTitle>Development Progress</SectionTitle>
         <ProgressGrid>
-          <ProgressColumn>
+          <ProgressColumn $isDark={isDark}>
             <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>Completed Features</h4>
-            <ProgressItem $completed={true}>Core tracking system with real-time calendar</ProgressItem>
-            <ProgressItem $completed={true}>Database optimization with custom Firestore indexes</ProgressItem>
-            <ProgressItem $completed={true}>Privacy-first architecture with data separation</ProgressItem>
-            <ProgressItem $completed={true}>AI prediction framework</ProgressItem>
-            <ProgressItem $completed={true}>User authentication and intelligent onboarding</ProgressItem>
-            <ProgressItem $completed={true}>Advanced analytics and pattern recognition</ProgressItem>
-            <ProgressItem $completed={true}>Real-time data synchronization</ProgressItem>
+            <ProgressItem $completed={true} $isDark={isDark}>Core tracking system with real-time calendar</ProgressItem>
+            <ProgressItem $completed={true} $isDark={isDark}>Database optimization with custom Firestore indexes</ProgressItem>
+            <ProgressItem $completed={true} $isDark={isDark}>Privacy-first architecture with data separation</ProgressItem>
+            <ProgressItem $completed={true} $isDark={isDark}>AI prediction framework</ProgressItem>
+            <ProgressItem $completed={true} $isDark={isDark}>User authentication and intelligent onboarding</ProgressItem>
+            <ProgressItem $completed={true} $isDark={isDark}>Advanced analytics and pattern recognition</ProgressItem>
+            <ProgressItem $completed={true} $isDark={isDark}>Real-time data synchronization</ProgressItem>
           </ProgressColumn>
 
-          <ProgressColumn>
+          <ProgressColumn $isDark={isDark}>
             <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>In Progress</h4>
-            <ProgressItem>AI Chat Interface for health queries</ProgressItem>
-            <ProgressItem>Enhanced ML Models for improved accuracy</ProgressItem>
-            <ProgressItem>Advanced data visualization</ProgressItem>
-            <ProgressItem>Adaptive UI with user behavior learning</ProgressItem>
+            <ProgressItem $isDark={isDark}>AI Chat Interface for health queries</ProgressItem>
+            <ProgressItem $isDark={isDark}>Enhanced ML Models for improved accuracy</ProgressItem>
+            <ProgressItem $isDark={isDark}>Advanced data visualization</ProgressItem>
+            <ProgressItem $isDark={isDark}>Adaptive UI with user behavior learning</ProgressItem>
           </ProgressColumn>
 
-          <ProgressColumn>
+          <ProgressColumn $isDark={isDark}>
             <h4 style={{ color: 'var(--color-heading)', marginBottom: '15px' }}>Planned Features</h4>
-            <ProgressItem>AI Assistant Agents for health coaching</ProgressItem>
-            <ProgressItem>Wearable Integration for real-time data</ProgressItem>
-            <ProgressItem>Telemedicine Integration</ProgressItem>
-            <ProgressItem>Research Platform for medical research</ProgressItem>
+            <ProgressItem $isDark={isDark}>AI Assistant Agents for health coaching</ProgressItem>
+            <ProgressItem $isDark={isDark}>Wearable Integration for real-time data</ProgressItem>
+            <ProgressItem $isDark={isDark}>Telemedicine Integration</ProgressItem>
+            <ProgressItem $isDark={isDark}>Research Platform for medical research</ProgressItem>
           </ProgressColumn>
         </ProgressGrid>
       </ProgressSection>

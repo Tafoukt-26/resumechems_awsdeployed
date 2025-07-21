@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import BackgroundPattern from '../components/BackgroundPattern';
+import { useTheme } from '../contexts/ThemeContext';
 
 const ProjectContainer = styled.div`
   max-width: 1200px;
@@ -189,11 +190,15 @@ const FeatureGrid = styled.div`
   margin-top: 20px;
 `;
 
-const FeatureCard = styled.div`
+const FeatureCard = styled.div<{ $isDark?: boolean }>`
   padding: 20px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: var(--color-background);
+  background: ${props => props.$isDark 
+    ? 'linear-gradient(135deg, #090040 0%, #B13BFF 100%)' 
+    : 'linear-gradient(135deg, #F5EFFF 0%, #CDC1FF 100%)'
+  };
+  color: ${props => props.$isDark ? '#ffffff' : 'var(--color-text)'};
 `;
 
 const FeatureIcon = styled.div`
@@ -202,11 +207,12 @@ const FeatureIcon = styled.div`
   color: var(--color-primary);
 `;
 
-const FeatureTitle = styled.h4`
+const FeatureTitle = styled.h4<{ $isDark?: boolean }>`
   font-size: 1.1rem;
-  color: var(--color-heading);
+  color: ${props => props.$isDark ? '#ffffff' : 'var(--color-heading)'};
   margin-bottom: 10px;
   font-family: 'Playfair Display', serif;
+  font-weight: 600;
 `;
 
 const FeatureDescription = styled.p`
@@ -216,6 +222,9 @@ const FeatureDescription = styled.p`
 `;
 
 const Project4: React.FC = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  
   return (
     <ProjectContainer>
       <ProjectHeader>
@@ -269,9 +278,9 @@ const Project4: React.FC = () => {
       <FeatureSection>
         <SectionTitle>Core Capabilities</SectionTitle>
         <FeatureGrid>
-          <FeatureCard>
+          <FeatureCard $isDark={isDark}>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Real-time Firebase Synchronization</FeatureTitle>
+            <FeatureTitle $isDark={isDark}>Real-time Firebase Synchronization</FeatureTitle>
             <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
               Live data updates across all components
               <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: '10px 0 0 0' }}>
@@ -283,9 +292,9 @@ const Project4: React.FC = () => {
             </div>
           </FeatureCard>
           
-          <FeatureCard>
+          <FeatureCard $isDark={isDark}>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Advanced Reporting</FeatureTitle>
+            <FeatureTitle $isDark={isDark}>Advanced Reporting</FeatureTitle>
             <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
               <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
                 <li><strong>Statistical Dashboard:</strong> Customizable filters and comprehensive data views</li>
@@ -296,9 +305,9 @@ const Project4: React.FC = () => {
             </div>
           </FeatureCard>
           
-          <FeatureCard>
+          <FeatureCard $isDark={isDark}>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Security & Access</FeatureTitle>
+            <FeatureTitle $isDark={isDark}>Security & Access</FeatureTitle>
             <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
               <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
                 <li><strong>Firebase Authentication:</strong> Enterprise-grade user management and security</li>
@@ -314,9 +323,9 @@ const Project4: React.FC = () => {
         <SectionTitle>Most Impactful Next Steps</SectionTitle>
         
         <FeatureGrid>
-          <FeatureCard>
+          <FeatureCard $isDark={isDark}>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Geographic Mapping</FeatureTitle>
+            <FeatureTitle $isDark={isDark}>Geographic Mapping</FeatureTitle>
             <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
               <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
                 <li><strong>Visual disease outbreak mapping</strong> with GIS integration</li>
@@ -326,9 +335,9 @@ const Project4: React.FC = () => {
             </div>
           </FeatureCard>
           
-          <FeatureCard>
+          <FeatureCard $isDark={isDark}>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Role-based Access</FeatureTitle>
+            <FeatureTitle $isDark={isDark}>Role-based Access</FeatureTitle>
             <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
               <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
                 <li><strong>Enterprise security</strong> with granular permissions</li>
@@ -338,9 +347,9 @@ const Project4: React.FC = () => {
             </div>
           </FeatureCard>
           
-          <FeatureCard>
+          <FeatureCard $isDark={isDark}>
             <FeatureIcon>⟐</FeatureIcon>
-            <FeatureTitle>Advanced PDF Reports</FeatureTitle>
+            <FeatureTitle $isDark={isDark}>Advanced PDF Reports</FeatureTitle>
             <div style={{ color: 'var(--color-text)', fontSize: '14px', lineHeight: '1.5' }}>
               <ul style={{ listStyle: 'disc', paddingLeft: '20px', margin: 0 }}>
                 <li><strong>Professional epidemiological reports</strong> with statistical analysis</li>
