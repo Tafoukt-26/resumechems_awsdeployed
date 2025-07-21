@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import BackgroundPattern from '../components/BackgroundPattern';
+import { useTheme } from '../contexts/ThemeContext';
 
 const ProjectContainer = styled.div`
   max-width: 1200px;
@@ -160,11 +161,15 @@ const KeyFeaturesGrid = styled.div`
   }
 `;
 
-const FeatureCard = styled.div`
+const FeatureCard = styled.div<{ $isDark?: boolean }>`
   padding: 20px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: var(--color-background);
+  background: ${props => props.$isDark 
+    ? 'linear-gradient(135deg, #090040 0%, #B13BFF 100%)' 
+    : 'linear-gradient(135deg, #F5EFFF 0%, #CDC1FF 100%)'
+  };
+  color: ${props => props.$isDark ? '#ffffff' : 'var(--color-text)'};
 `;
 
 const FeatureIcon = styled.div`
@@ -173,15 +178,16 @@ const FeatureIcon = styled.div`
   color: var(--color-primary);
 `;
 
-const FeatureCardTitle = styled.h4`
+const FeatureCardTitle = styled.h4<{ $isDark?: boolean }>`
   font-size: 1.1rem;
-  color: var(--color-heading);
+  color: ${props => props.$isDark ? '#ffffff' : 'var(--color-heading)'};
   margin-bottom: 10px;
   font-family: 'Playfair Display', serif;
+  font-weight: 600;
 `;
 
-const FeatureDescription = styled.p`
-  color: var(--color-text);
+const FeatureDescription = styled.p<{ $isDark?: boolean }>`
+  color: ${props => props.$isDark ? '#e5e5e5' : 'var(--color-text)'};
   font-size: 14px;
   line-height: 1.5;
 `;
@@ -265,6 +271,9 @@ const ProgressList = styled.ul`
 `;
 
 const Project5: React.FC = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  
   return (
     <ProjectContainer>
       <ProjectHeader>
@@ -319,46 +328,46 @@ const Project5: React.FC = () => {
       <FeatureSection>
         <FeatureTitle>Key Features</FeatureTitle>
         <KeyFeaturesGrid>
-          <FeatureCard>
-            <FeatureCardTitle>Multi-Agent Collaboration</FeatureCardTitle>
-            <FeatureDescription>
+          <FeatureCard $isDark={isDark}>
+            <FeatureCardTitle $isDark={isDark}>Multi-Agent Collaboration</FeatureCardTitle>
+            <FeatureDescription $isDark={isDark}>
               Specialized agents (context, data, intent, response) work in concert for accurate, context-aware, and extensible conversational intelligence.
             </FeatureDescription>
           </FeatureCard>
           
-          <FeatureCard>
-            <FeatureCardTitle>Pluggable & Extensible</FeatureCardTitle>
-            <FeatureDescription>
+          <FeatureCard $isDark={isDark}>
+            <FeatureCardTitle $isDark={isDark}>Pluggable & Extensible</FeatureCardTitle>
+            <FeatureDescription $isDark={isDark}>
               Easily add, replace, or enhance agents and knowledge sources. Drop-in compatibility with any React/Next.js app; framework-agnostic core supports Vue, Angular, or vanilla JS.
             </FeatureDescription>
           </FeatureCard>
           
-          <FeatureCard>
-            <FeatureCardTitle>Configurable Knowledge Sources</FeatureCardTitle>
-            <FeatureDescription>
+          <FeatureCard $isDark={isDark}>
+            <FeatureCardTitle $isDark={isDark}>Configurable Knowledge Sources</FeatureCardTitle>
+            <FeatureDescription $isDark={isDark}>
               API-agnostic design works with REST, GraphQL, databases, or static files. Swap data sources with minimal configuration.
             </FeatureDescription>
           </FeatureCard>
         </KeyFeaturesGrid>
 
         <KeyFeaturesGrid>
-          <FeatureCard>
-            <FeatureCardTitle>Customizable Response Formats</FeatureCardTitle>
-            <FeatureDescription>
+          <FeatureCard $isDark={isDark}>
+            <FeatureCardTitle $isDark={isDark}>Customizable Response Formats</FeatureCardTitle>
+            <FeatureDescription $isDark={isDark}>
               Fully personalizable templates and styling. Brand-agnostic interface adapts to any design system.
             </FeatureDescription>
           </FeatureCard>
           
-          <FeatureCard>
-            <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
-            <FeatureDescription>
+          <FeatureCard $isDark={isDark}>
+            <FeatureCardTitle $isDark={isDark}>Adaptive AI Chat Interface</FeatureCardTitle>
+            <FeatureDescription $isDark={isDark}>
               Configurable LLM integration with domain-specific prompt engineering and custom entity extraction.
             </FeatureDescription>
           </FeatureCard>
           
-          <FeatureCard>
-            <FeatureCardTitle>Universal Context Management</FeatureCardTitle>
-            <FeatureDescription>
+          <FeatureCard $isDark={isDark}>
+            <FeatureCardTitle $isDark={isDark}>Universal Context Management</FeatureCardTitle>
+            <FeatureDescription $isDark={isDark}>
               Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
             </FeatureDescription>
           </FeatureCard>
