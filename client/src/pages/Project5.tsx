@@ -81,11 +81,19 @@ const ProjectDescription = styled.div`
   
   ul {
     margin: 20px 0;
-    padding-left: 20px;
+    padding-left: 30px;
+    list-style-type: disc;
     
     li {
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       color: var(--color-text);
+      font-family: 'Nunito Sans', sans-serif;
+      line-height: 1.6;
+      
+      strong {
+        color: var(--color-heading);
+        font-weight: 600;
+      }
     }
   }
 `;
