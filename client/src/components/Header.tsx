@@ -365,7 +365,7 @@ const Header = () => {
                   to="/project5" 
                   onClick={closeDropdown}
                 >
-                  ChAtBot ACADEMIC
+                  Multi-Agent Chatbot
                 </DropdownItem>
               </DropdownMenu>
             </DropdownContainer>
@@ -447,7 +447,7 @@ const Header = () => {
                     setIsMobileProjectsDropdownOpen(false);
                   }}
                 >
-                  ChAtBot ACADEMIC
+                  Multi-Agent Chatbot
                 </NavLink>
               </MobileDropdownMenu>
             </MobileDropdownContainer>

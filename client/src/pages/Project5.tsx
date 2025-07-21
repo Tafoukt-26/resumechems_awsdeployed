@@ -246,7 +246,7 @@ const Project5: React.FC = () => {
     <ProjectContainer>
       <ProjectHeader>
         <BackgroundPattern />
-        <ProjectTitle>ChAtBot ACADEMIC modulable</ProjectTitle>
+        <ProjectTitle>Multi-Agent Chatbot (University Research Project)</ProjectTitle>
         <ProjectSubtitle>
           Modular AI-powered academic assistant with pluggable architecture - easily integrates into any existing application
         </ProjectSubtitle>
