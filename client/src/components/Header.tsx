@@ -304,7 +304,7 @@ const Header = () => {
     };
   }, []);
   
-  const isProjectActive = location.pathname === '/project1' || location.pathname === '/project2' || location.pathname === '/project3' || location.pathname === '/project4';
+  const isProjectActive = location.pathname === '/project1' || location.pathname === '/project2' || location.pathname === '/project3' || location.pathname === '/project4' || location.pathname === '/project5';
   
   return (
     <HeaderContainer>
@@ -360,6 +360,12 @@ const Header = () => {
                   onClick={closeDropdown}
                 >
                   MediTrack
+                </DropdownItem>
+                <DropdownItem 
+                  to="/project5" 
+                  onClick={closeDropdown}
+                >
+                  Planifium Academic
                 </DropdownItem>
               </DropdownMenu>
             </DropdownContainer>
@@ -433,6 +439,15 @@ const Header = () => {
                   }}
                 >
                   MediTrack
+                </NavLink>
+                <NavLink 
+                  to="/project5" 
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileProjectsDropdownOpen(false);
+                  }}
+                >
+                  Planifium Academic
                 </NavLink>
               </MobileDropdownMenu>
             </MobileDropdownContainer>

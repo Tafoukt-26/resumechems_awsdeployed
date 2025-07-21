@@ -1,0 +1,60 @@
+**Planifium Academic App**
+Modular AI-powered academic assistant with pluggable architecture - easily integrates into any existing application with customizable knowledge sources and response formats
+
+**Active Development**
+
+I designed and built a **completely modular** conversational AI system that can be seamlessly integrated into any existing web application or codebase. While demonstrated with University of Montreal's academic data through the Planifium API, the architecture is **knowledge-agnostic** and can work with any data source or domain expertise.
+
+What started as a university-specific solution evolved into a **plug-and-play AI framework** that developers can integrate into their existing applications with minimal configuration. The system's flexible architecture allows complete customization of knowledge sources, response formats, and conversation flows.
+
+**Technology Stack**
+**Next.js 14**
+**TypeScript**
+**OpenAI GPT-4**
+**Tailwind CSS**
+**Configurable APIs**
+**Node.js**
+**Modular Architecture**
+
+**🔌 Pluggable Architecture**
+
+**⟐ Universal Integration**
+* **Drop-in compatibility** with any existing React/Next.js application
+* **Framework-agnostic** core that works with Vue, Angular, or vanilla JavaScript
+* **Minimal setup** - integrate with just a few configuration files
+* **Existing codebase preservation** - no need to rebuild your current application
+
+**⟐ Configurable Knowledge Sources**
+* **API-agnostic design** - works with REST APIs, GraphQL, databases, or static files
+* **Currently using Planifium API** for university data, but easily swapped for:
+  - E-commerce product catalogs
+  - Legal document databases
+  - Medical knowledge bases
+  - Corporate documentation systems
+  - Any structured or unstructured data source
+
+**⟐ Customizable Response Formats**
+* **Fully personalizable** response templates and styling
+* **Brand-agnostic** interface that adapts to your design system
+* **Configurable conversation flows** for different use cases
+* **Custom entity extraction** rules for domain-specific terminology
+
+**Key Features**
+
+**🤖 Adaptive AI Chat Interface**
+* **Configurable LLM integration** - works with OpenAI, Claude, or custom models
+* **Domain-specific prompt engineering** that adapts to your knowledge base
+* **Custom entity extraction** rules for any business domain
+* **Conversation memory** that persists across sessions and applications
+
+**🔧 Developer-Friendly Configuration**
+* **Simple configuration files** to define your knowledge schema
+* **Custom intent recognition** patterns for your specific use case
+* **Flexible data mapping** between your APIs and the AI system
+* **Plug-and-play chat components** with customizable styling
+
+**🎯 Universal Context Management**
+* **Knowledge-agnostic** context understanding
+* **Custom data retrieval** strategies for any backend system
+* **Flexible response formatting** that matches your application's needs
+* **Multi-domain support** within a single implementation
