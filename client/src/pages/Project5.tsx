@@ -361,35 +361,43 @@ const Project5: React.FC = () => {
           <CodeHeader>chat-orchestrator.ts</CodeHeader>
           <pre>{`// Advanced conversation management with AI integration
 export class ChatOrchestrator {
-  private contextAgent: UniversalContextAgent;
-  private dataRetrieval: SmartDataRetrieval;
-  private responseBuilder: ResponseBuilder;
+  private contextAgent: UniversalContextAgent
+  private dataRetrieval: SmartDataRetrieval
+  private intentStrategies: IntentStrategies
+  private responseBuilder: ResponseBuilder
 
-  async processMessage(message: string, userId: string): Promise<ChatResponse> {
-    // Step 1: Analyze user intent and extract entities
-    const context = await this.contextAgent.analyzeIntent(message);
-    
-    // Step 2: Retrieve relevant data based on context
-    const data = await this.dataRetrieval.fetchContextualData(context);
-    
-    // Step 3: Generate intelligent response
-    const response = await this.responseBuilder.generateResponse(
-      context, 
-      data, 
-      this.getConversationHistory(userId)
-    );
-
-    return {
-      message: response.content,
-      sources: response.sources,
-      actions: response.suggestedActions,
-      context: context.extractedEntities
-    };
+  constructor() {
+    this.contextAgent = new UniversalContextAgent()
+    this.dataRetrieval = new SmartDataRetrieval()
+    this.intentStrategies = new IntentStrategies()
+    this.responseBuilder = new ResponseBuilder()
   }
 
-  private async getConversationHistory(userId: string): Promise<Message[]> {
-    // Efficient conversation memory with context optimization
-    return this.storage.getRecentMessages(userId, 10);
+  async processMessage(message: string, conversationHistory: any[]): Promise<ChatResponse> {
+    // Step 1: Analyze message with Universal Context Agent
+    const universalContext = await this.contextAgent.analyze(message, conversationHistory || [])
+
+    // Step 2: Smart data retrieval based on intelligent analysis
+    const contextData = await this.dataRetrieval.fetchData(universalContext)
+
+    // Step 3: Convert to enhanced intent analysis
+    const intentAnalysis = convertToIntentAnalysis(universalContext)
+
+    // Step 4: Try intent-specific strategies
+    if (intentAnalysis.confidence > 0.3) {
+      const bridgeContext = createBridgeContext(universalContext)
+      const intentResult = await this.intentStrategies.executeIntent(
+        intentAnalysis, 
+        message, 
+        contextData.courses || [], 
+        bridgeContext
+      )
+      if (intentResult.handled) {
+        // ... handle planner actions, build response, etc.
+        return { ... }
+      }
+    }
+    // ... fallback logic
   }
 }`}</pre>
         </CodeBlock>
