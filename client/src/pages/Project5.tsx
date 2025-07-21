@@ -314,55 +314,56 @@ const Project5: React.FC = () => {
           </FeatureSection>
         </div>
 
-        <FeatureSection>
-          <FeatureTitle>Key Features</FeatureTitle>
-          <KeyFeaturesGrid>
-            <FeatureCard>
-              <FeatureCardTitle>Multi-Agent Collaboration</FeatureCardTitle>
-              <FeatureDescription>
-                Specialized agents (context, data, intent, response) work in concert for accurate, context-aware, and extensible conversational intelligence.
-              </FeatureDescription>
-            </FeatureCard>
-            
-            <FeatureCard>
-              <FeatureCardTitle>Pluggable & Extensible</FeatureCardTitle>
-              <FeatureDescription>
-                Easily add, replace, or enhance agents and knowledge sources. Drop-in compatibility with any React/Next.js app; framework-agnostic core supports Vue, Angular, or vanilla JS.
-              </FeatureDescription>
-            </FeatureCard>
-            
-            <FeatureCard>
-              <FeatureCardTitle>Configurable Knowledge Sources</FeatureCardTitle>
-              <FeatureDescription>
-                API-agnostic design works with REST, GraphQL, databases, or static files. Swap data sources with minimal configuration.
-              </FeatureDescription>
-            </FeatureCard>
-          </KeyFeaturesGrid>
-
-          <KeyFeaturesGrid>
-            <FeatureCard>
-              <FeatureCardTitle>Customizable Response Formats</FeatureCardTitle>
-              <FeatureDescription>
-                Fully personalizable templates and styling. Brand-agnostic interface adapts to any design system.
-              </FeatureDescription>
-            </FeatureCard>
-            
-            <FeatureCard>
-              <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
-              <FeatureDescription>
-                Configurable LLM integration with domain-specific prompt engineering and custom entity extraction.
-              </FeatureDescription>
-            </FeatureCard>
-            
-            <FeatureCard>
-              <FeatureCardTitle>Universal Context Management</FeatureCardTitle>
-              <FeatureDescription>
-                Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
-              </FeatureDescription>
-            </FeatureCard>
-          </KeyFeaturesGrid>
-        </FeatureSection>
       </ProjectContent>
+
+      <FeatureSection>
+        <FeatureTitle>Key Features</FeatureTitle>
+        <KeyFeaturesGrid>
+          <FeatureCard>
+            <FeatureCardTitle>Multi-Agent Collaboration</FeatureCardTitle>
+            <FeatureDescription>
+              Specialized agents (context, data, intent, response) work in concert for accurate, context-aware, and extensible conversational intelligence.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureCardTitle>Pluggable & Extensible</FeatureCardTitle>
+            <FeatureDescription>
+              Easily add, replace, or enhance agents and knowledge sources. Drop-in compatibility with any React/Next.js app; framework-agnostic core supports Vue, Angular, or vanilla JS.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureCardTitle>Configurable Knowledge Sources</FeatureCardTitle>
+            <FeatureDescription>
+              API-agnostic design works with REST, GraphQL, databases, or static files. Swap data sources with minimal configuration.
+            </FeatureDescription>
+          </FeatureCard>
+        </KeyFeaturesGrid>
+
+        <KeyFeaturesGrid>
+          <FeatureCard>
+            <FeatureCardTitle>Customizable Response Formats</FeatureCardTitle>
+            <FeatureDescription>
+              Fully personalizable templates and styling. Brand-agnostic interface adapts to any design system.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
+            <FeatureDescription>
+              Configurable LLM integration with domain-specific prompt engineering and custom entity extraction.
+            </FeatureDescription>
+          </FeatureCard>
+          
+          <FeatureCard>
+            <FeatureCardTitle>Universal Context Management</FeatureCardTitle>
+            <FeatureDescription>
+              Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
+            </FeatureDescription>
+          </FeatureCard>
+        </KeyFeaturesGrid>
+      </FeatureSection>
 
       <FeatureSection>
         <FeatureTitle>Core Architecture</FeatureTitle>
