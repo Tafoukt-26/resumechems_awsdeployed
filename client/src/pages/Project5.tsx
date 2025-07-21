@@ -308,11 +308,11 @@ const Project5: React.FC = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            What began as a university-specific solution evolved into a <strong>plug-and-play AI framework</strong>. The system's flexible, agent-based architecture allows for complete customization of knowledge sources, response formats, and conversation flows. While demonstrated with University of Montreal's academic data via the Planifium API, the core is <strong>knowledge-agnostic</strong> and ready for any domain.
+            A <strong>plug-and-play AI framework</strong> that evolved from university-specific needs into a knowledge-agnostic solution. The agent-based architecture enables complete customization of knowledge sources, response formats, and conversation flows across any domain.
           </p>
           
           <p>
-            <strong>Model Context Protocol (MCP) Integration:</strong> MCP, or the Model Context Protocol, is an open standard that aims to standardize how AI systems interact with external tools and data sources. It allows applications to provide context and capabilities to AI models, enabling them to perform more complex tasks and provide more accurate results. Essentially, it acts as a universal translator, facilitating seamless communication between AI models and various systems. Our multi-agent chatbot leverages MCP to create robust, scalable connections between different AI agents and external knowledge bases.
+            <strong>Model Context Protocol (MCP) Integration:</strong> Built on the open MCP standard that standardizes AI-system interactions with external tools and data sources. MCP acts as a universal translator, enabling seamless communication between AI models and various systems. Our implementation leverages MCP to create robust, scalable connections between multiple AI agents and external knowledge bases, delivering enhanced contextual understanding and task performance.
           </p>
 
           <TechStackContainer>
