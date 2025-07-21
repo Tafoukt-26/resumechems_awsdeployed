@@ -295,9 +295,13 @@ const Project5: React.FC = () => {
           <FeatureSection>
             <FeatureTitle>Multi-Agent Orchestration</FeatureTitle>
             <ProjectDescription>
-              <p>
-                I architected and developed a next-generation conversational AI system built on a true multi-agent paradigm. Each specialized agent—context analyzer, data retriever, intent strategist, and response builder—collaborates in real time to process user queries, enabling advanced reasoning, robust extensibility, and domain-agnostic intelligence. This modular design empowers developers to extend, swap, or enhance any agent independently, making the system adaptable to new data sources and use cases.
-              </p>
+              <ul>
+                <li>I <strong>architected and developed</strong> a next-generation conversational AI system built on a <strong>true multi-agent paradigm</strong></li>
+                <li>Each <strong>specialized agent</strong>—context analyzer, data retriever, intent strategist, and response builder—<strong>collaborates in real time</strong> to process user queries</li>
+                <li>Enables <strong>advanced reasoning</strong>, <strong>robust extensibility</strong>, and <strong>domain-agnostic intelligence</strong> through distributed processing</li>
+                <li><strong>Modular design</strong> empowers developers to <strong>extend, swap, or enhance any agent independently</strong></li>
+                <li>Makes the system <strong>adaptable to new data sources</strong> and use cases without architectural changes</li>
+              </ul>
             </ProjectDescription>
           </FeatureSection>
         </div>
