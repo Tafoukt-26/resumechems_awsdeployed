@@ -561,11 +561,6 @@ const Home = () => {
         
         <Sidebar>
           <SidebarWidget>
-            <WidgetTitle>Device Detection Demo</WidgetTitle>
-            <DeviceAwareComponent showDetailedInfo={true} />
-          </SidebarWidget>
-
-          <SidebarWidget>
             <WidgetTitle>My Curriculum Vitae</WidgetTitle>
             <CVPreview onClick={() => setShowCVModal(true)}>
               <img src={cvThumbnail} alt="CV Preview" />
