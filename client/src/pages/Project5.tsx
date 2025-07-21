@@ -281,10 +281,9 @@ const Project5: React.FC = () => {
 
         <div>
           <FeatureSection>
-            <FeatureTitle>🔌 Pluggable Architecture</FeatureTitle>
+            <FeatureTitle>Pluggable Architecture</FeatureTitle>
             <FeatureGrid>
               <FeatureCard>
-                <FeatureIcon>⟐</FeatureIcon>
                 <FeatureCardTitle>Universal Integration</FeatureCardTitle>
                 <FeatureDescription>
                   Drop-in compatibility with any existing React/Next.js application. Framework-agnostic core that works with Vue, Angular, or vanilla JavaScript.
@@ -292,7 +291,6 @@ const Project5: React.FC = () => {
               </FeatureCard>
               
               <FeatureCard>
-                <FeatureIcon>⟐</FeatureIcon>
                 <FeatureCardTitle>Configurable Knowledge Sources</FeatureCardTitle>
                 <FeatureDescription>
                   API-agnostic design works with REST APIs, GraphQL, databases, or static files. Currently using Planifium API but easily swapped for any data source.
@@ -300,7 +298,6 @@ const Project5: React.FC = () => {
               </FeatureCard>
               
               <FeatureCard>
-                <FeatureIcon>⟐</FeatureIcon>
                 <FeatureCardTitle>Customizable Response Formats</FeatureCardTitle>
                 <FeatureDescription>
                   Fully personalizable response templates and styling. Brand-agnostic interface that adapts to your design system.
@@ -310,10 +307,9 @@ const Project5: React.FC = () => {
           </FeatureSection>
 
           <FeatureSection>
-            <FeatureTitle>🤖 Key Features</FeatureTitle>
+            <FeatureTitle>Key Features</FeatureTitle>
             <FeatureGrid>
               <FeatureCard>
-                <FeatureIcon>🤖</FeatureIcon>
                 <FeatureCardTitle>Adaptive AI Chat Interface</FeatureCardTitle>
                 <FeatureDescription>
                   Configurable LLM integration with domain-specific prompt engineering and custom entity extraction rules.
@@ -321,7 +317,6 @@ const Project5: React.FC = () => {
               </FeatureCard>
               
               <FeatureCard>
-                <FeatureIcon>🔧</FeatureIcon>
                 <FeatureCardTitle>Developer-Friendly Configuration</FeatureCardTitle>
                 <FeatureDescription>
                   Simple configuration files to define your knowledge schema with plug-and-play chat components.
@@ -329,7 +324,6 @@ const Project5: React.FC = () => {
               </FeatureCard>
               
               <FeatureCard>
-                <FeatureIcon>🎯</FeatureIcon>
                 <FeatureCardTitle>Universal Context Management</FeatureCardTitle>
                 <FeatureDescription>
                   Knowledge-agnostic context understanding with flexible response formatting and multi-domain support.
@@ -388,7 +382,7 @@ export class ChatOrchestrator {
 
       <ProgressSection>
         <ProgressCard>
-          <ProgressTitle>✅ Completed Features</ProgressTitle>
+          <ProgressTitle>Completed Features</ProgressTitle>
           <ProgressList>
             <li>Core conversational AI with GPT-4 integration</li>
             <li>Real-time course search and program exploration</li>
@@ -399,7 +393,7 @@ export class ChatOrchestrator {
         </ProgressCard>
 
         <ProgressCard>
-          <ProgressTitle>🚧 In Progress</ProgressTitle>
+          <ProgressTitle>In Progress</ProgressTitle>
           <ProgressList>
             <li>Enhanced calendar integration with external systems</li>
             <li>Advanced analytics for academic planning insights</li>
@@ -409,7 +403,7 @@ export class ChatOrchestrator {
         </ProgressCard>
 
         <ProgressCard>
-          <ProgressTitle>🎯 Most Impactful Next Steps</ProgressTitle>
+          <ProgressTitle>Most Impactful Next Steps</ProgressTitle>
           <ProgressList>
             <li>University System Integration - Direct registration and transcript integration</li>
             <li>Predictive Academic Analytics - ML models for optimal course sequencing</li>
