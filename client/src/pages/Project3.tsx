@@ -43,15 +43,43 @@ const ProjectSubtitle = styled.p`
   line-height: 1.6;
 `;
 
+const ButtonContainer = styled.div`
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 10px;
+  }
+`;
+
 const StatusBadge = styled.div`
   display: inline-block;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 14px;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  color: #1565c0;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
   font-weight: 600;
-  margin-top: 16px;
+  transition: all 0.3s ease;
+  min-width: 140px;
+  text-align: center;
+  
+  @media (prefers-color-scheme: dark) {
+    background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+    color: #81c784;
+  }
+
+  .theme-dark &,
+  [data-theme="dark"] & {
+    background: linear-gradient(135deg, #263238 0%, #37474f 100%) !important;
+    color: #81c784 !important;
+  }
 `;
 
 const ProjectContent = styled.div`
@@ -278,22 +306,16 @@ const LiveDemoButton = styled.a`
   text-decoration: none;
   font-size: 16px;
   font-weight: 600;
-  margin-top: 20px;
-  position: relative;
-  z-index: 2;
   font-family: 'Nunito Sans', sans-serif;
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  min-width: 140px;
+  text-align: center;
   
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
     background: linear-gradient(135deg, #5a67d8 0%, #667eea 100%);
-  }
-  
-  &:before {
-    content: '🚀';
-    margin-right: 8px;
   }
 `;
 
@@ -411,10 +433,12 @@ const Project3: React.FC = () => {
         <ProjectSubtitle>
           Intelligent AI-powered period tracking application with personalized predictions and comprehensive health analytics
         </ProjectSubtitle>
-        <StatusBadge>Active Development</StatusBadge>
-        <LiveDemoButton href="https://replit.com/@Tahazak/cycleCompass" target="_blank" rel="noopener noreferrer" className="text-[12px]">
-          View Live Demo
-        </LiveDemoButton>
+        <ButtonContainer>
+          <StatusBadge>Active Development</StatusBadge>
+          <LiveDemoButton href="https://replit.com/@Tahazak/cycleCompass" target="_blank" rel="noopener noreferrer">
+            View Live Demo
+          </LiveDemoButton>
+        </ButtonContainer>
       </ProjectHeader>
 
       <ProjectContent>
