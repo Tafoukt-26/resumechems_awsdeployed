@@ -310,6 +310,10 @@ const Project5: React.FC = () => {
           <p>
             What began as a university-specific solution evolved into a <strong>plug-and-play AI framework</strong>. The system's flexible, agent-based architecture allows for complete customization of knowledge sources, response formats, and conversation flows. While demonstrated with University of Montreal's academic data via the Planifium API, the core is <strong>knowledge-agnostic</strong> and ready for any domain.
           </p>
+          
+          <p>
+            <strong>Model Context Protocol (MCP) Integration:</strong> MCP, or the Model Context Protocol, is an open standard that aims to standardize how AI systems interact with external tools and data sources. It allows applications to provide context and capabilities to AI models, enabling them to perform more complex tasks and provide more accurate results. Essentially, it acts as a universal translator, facilitating seamless communication between AI models and various systems. Our multi-agent chatbot leverages MCP to create robust, scalable connections between different AI agents and external knowledge bases.
+          </p>
 
           <TechStackContainer>
             <TechTitle>Technology Stack</TechTitle>
@@ -321,10 +325,18 @@ const Project5: React.FC = () => {
               <TechTag>LLM Integration</TechTag>
               <TechTag>Multi-Agent Architecture</TechTag>
               <TechTag>Agent Orchestration</TechTag>
+              <TechTag>MCP (Model Context Protocol)</TechTag>
+              <TechTag>AI Framework</TechTag>
+              <TechTag>Conversational AI</TechTag>
+              <TechTag>Natural Language Processing</TechTag>
+              <TechTag>Context Management</TechTag>
               <TechTag>Tailwind CSS</TechTag>
               <TechTag>Node.js</TechTag>
               <TechTag>MongoDB</TechTag>
               <TechTag>Planifium API</TechTag>
+              <TechTag>REST APIs</TechTag>
+              <TechTag>Responsive Design</TechTag>
+              <TechTag>Real-time Communication</TechTag>
             </TechTags>
           </TechStackContainer>
         </ProjectDescription>
