@@ -84,6 +84,25 @@ const GameSection = styled.div`
   align-items: center;
 `;
 
+const ThemeToggle = styled.button<{ $isLight: boolean }>`
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+  color: ${props => props.$isLight ? '#7C3AED' : '#1a0d2e'};
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+`;
+
 const GameWrapper = styled.div<{ $isLight: boolean }>`
   background: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
   border: 4px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
@@ -529,6 +548,10 @@ const GameWorld = () => {
     }
   };
 
+  const toggleTheme = () => {
+    setIsLightMode(!isLightMode);
+  };
+
   const restartGame = () => {
     gameStateRef.current = {
       snake: [{ x: 10, y: 7 }], // Start within canvas bounds
@@ -551,6 +574,7 @@ const GameWorld = () => {
     // Initialize theme state
     const updateTheme = () => {
       const isLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      console.log('Theme detected:', isLight ? 'light' : 'dark');
       setIsLightMode(isLight);
     };
     
@@ -582,6 +606,7 @@ const GameWorld = () => {
     // Listen for theme changes and update state
     const themeMediaQuery = window.matchMedia('(prefers-color-scheme: light)');
     const handleThemeChange = (e: MediaQueryListEvent) => {
+      console.log('Theme changed to:', e.matches ? 'light' : 'dark');
       setIsLightMode(e.matches);
     };
 
@@ -600,11 +625,15 @@ const GameWorld = () => {
 
   // Redraw game when theme changes
   useEffect(() => {
+    console.log('isLightMode state changed to:', isLightMode);
     drawGame();
   }, [isLightMode]);
 
   return (
     <GameContainer $isLight={isLightMode}>
+      <ThemeToggle onClick={toggleTheme} $isLight={isLightMode}>
+        {isLightMode ? 'DARK MODE' : 'LIGHT MODE'}
+      </ThemeToggle>
       <InstructionsPanel $isLight={isLightMode}>
         <h2>Snake Game</h2>
         
