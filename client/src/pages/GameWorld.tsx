@@ -9,21 +9,49 @@ const GameContainer = styled.div`
   justify-content: center;
   min-height: 100vh;
   padding: 20px;
-  background: #2d1b3d;
-  color: #b19cd9;
+  background: var(--snake-bg-primary, #2d1b3d);
+  color: var(--snake-text-primary, #b19cd9);
   font-family: 'Orbitron', monospace;
   overflow: hidden;
   
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+  
+  /* Light mode colors */
+  @media (prefers-color-scheme: light) {
+    --snake-bg-primary: #E5D9F2;
+    --snake-bg-secondary: #F5EFFF;
+    --snake-border-color: #CDC1FF;
+    --snake-text-primary: #6B46C1;
+    --snake-text-secondary: #7C3AED;
+    --snake-canvas-bg: #F5EFFF;
+    --snake-grid-color: #E0D5F0;
+    --snake-snake-head: #7C3AED;
+    --snake-snake-body: rgba(124, 58, 237, 0.8);
+    --snake-food-color: rgba(203, 193, 255, 0.9);
+    --snake-glow-color: #CDC1FF;
+  }
+  
+  /* Dark mode colors (default) */
+  --snake-bg-primary: #2d1b3d;
+  --snake-bg-secondary: #1a0d2e;
+  --snake-border-color: #b19cd9;
+  --snake-text-primary: #b19cd9;
+  --snake-text-secondary: #e6d6ff;
+  --snake-canvas-bg: #0f0620;
+  --snake-grid-color: #2a1a3a;
+  --snake-snake-head: #e6d6ff;
+  --snake-snake-body: rgba(177, 156, 217, 0.8);
+  --snake-food-color: rgba(212, 181, 255, 0.9);
+  --snake-glow-color: #d4b5ff;
 `;
 
 const GameWrapper = styled.div`
-  background: #1a0d2e;
-  border: 4px solid #b19cd9;
+  background: var(--snake-bg-secondary, #1a0d2e);
+  border: 4px solid var(--snake-border-color, #b19cd9);
   border-radius: 20px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 0 30px #b19cd9;
+  box-shadow: 0 0 30px var(--snake-border-color, #b19cd9);
   position: relative;
 `;
 
@@ -60,8 +88,8 @@ const GrowthMessage = styled.div`
 `;
 
 const GameCanvas = styled.canvas`
-  background: #0f0620;
-  border: 2px solid #b19cd9;
+  background: var(--snake-canvas-bg, #0f0620);
+  border: 2px solid var(--snake-border-color, #b19cd9);
   display: block;
   margin: 0 auto;
   image-rendering: pixelated;
@@ -79,13 +107,13 @@ const ProjectPopup = styled.div<{ show: boolean }>`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: #1a0d2e;
-  border: 3px solid #b19cd9;
+  background: var(--snake-bg-secondary, #1a0d2e);
+  border: 3px solid var(--snake-border-color, #b19cd9);
   border-radius: 10px;
   padding: 20px;
   max-width: 500px;
   z-index: 1000;
-  box-shadow: 0 0 50px #b19cd9;
+  box-shadow: 0 0 50px var(--snake-border-color, #b19cd9);
   display: ${props => props.show ? 'block' : 'none'};
   animation: ${props => props.show ? 'popupAppear 0.3s ease-out' : 'none'};
   
@@ -101,7 +129,7 @@ const ProjectPopup = styled.div<{ show: boolean }>`
   }
   
   h3 {
-    color: #e6d6ff;
+    color: var(--snake-text-secondary, #e6d6ff);
     margin-bottom: 10px;
     font-size: 18px;
     text-transform: uppercase;
@@ -111,11 +139,12 @@ const ProjectPopup = styled.div<{ show: boolean }>`
     font-size: 12px;
     line-height: 1.4;
     margin-bottom: 8px;
+    color: var(--snake-text-primary, #b19cd9);
   }
 `;
 
 const TechStack = styled.div`
-  color: #d4b5ff;
+  color: var(--snake-glow-color, #d4b5ff);
   font-size: 10px;
   margin-top: 10px;
   font-style: italic;
@@ -123,8 +152,8 @@ const TechStack = styled.div`
 
 const CloseButton = styled.button`
   background: transparent;
-  border: 1px solid #b19cd9;
-  color: #b19cd9;
+  border: 1px solid var(--snake-border-color, #b19cd9);
+  color: var(--snake-border-color, #b19cd9);
   padding: 8px 16px;
   margin-top: 15px;
   cursor: pointer;
@@ -134,8 +163,8 @@ const CloseButton = styled.button`
   transition: all 0.2s;
   
   &:hover {
-    background: #b19cd9;
-    color: #1a0d2e;
+    background: var(--snake-border-color, #b19cd9);
+    color: var(--snake-bg-secondary, #1a0d2e);
   }
 `;
 
@@ -144,14 +173,14 @@ const VictoryScreen = styled.div<{ show: boolean }>`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: #1a0d2e;
-  border: 4px solid #b19cd9;
+  background: var(--snake-bg-secondary, #1a0d2e);
+  border: 4px solid var(--snake-border-color, #b19cd9);
   border-radius: 15px;
   padding: 30px;
   text-align: center;
   z-index: 1001;
   display: ${props => props.show ? 'block' : 'none'};
-  box-shadow: 0 0 60px #b19cd9;
+  box-shadow: 0 0 60px var(--snake-border-color, #b19cd9);
   animation: ${props => props.show ? 'victory 0.5s ease-out' : 'none'};
   
   @keyframes victory {
@@ -168,15 +197,19 @@ const VictoryScreen = styled.div<{ show: boolean }>`
   h2 {
     font-size: 24px;
     margin-bottom: 15px;
-    color: #e6d6ff;
+    color: var(--snake-text-secondary, #e6d6ff);
     text-transform: uppercase;
+  }
+  
+  p {
+    color: var(--snake-text-primary, #b19cd9);
   }
 `;
 
 const RestartButton = styled.button`
   background: transparent;
-  border: 2px solid #b19cd9;
-  color: #b19cd9;
+  border: 2px solid var(--snake-border-color, #b19cd9);
+  color: var(--snake-border-color, #b19cd9);
   padding: 12px 24px;
   margin: 10px;
   cursor: pointer;
@@ -186,8 +219,8 @@ const RestartButton = styled.button`
   transition: all 0.3s;
   
   &:hover {
-    background: #b19cd9;
-    color: #1a0d2e;
+    background: var(--snake-border-color, #b19cd9);
+    color: var(--snake-bg-secondary, #1a0d2e);
   }
 `;
 
@@ -252,6 +285,33 @@ const GameWorld = () => {
     setTimeout(() => setGrowthClass(''), 2000);
   };
 
+  // Get current theme colors based on system preference
+  const getThemeColors = () => {
+    const isLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    
+    if (isLight) {
+      return {
+        canvasBg: '#F5EFFF',
+        gridColor: '#E0D5F0',
+        snakeHead: '#7C3AED',
+        snakeBody: 'rgba(124, 58, 237, 0.8)',
+        foodColor: 'rgba(203, 193, 255, 0.9)',
+        glowColor: '#CDC1FF',
+        textColor: '#7C3AED'
+      };
+    } else {
+      return {
+        canvasBg: '#0f0620',
+        gridColor: '#2a1a3a',
+        snakeHead: '#e6d6ff',
+        snakeBody: 'rgba(177, 156, 217, 0.8)',
+        foodColor: 'rgba(212, 181, 255, 0.9)',
+        glowColor: '#d4b5ff',
+        textColor: '#ffffff'
+      };
+    }
+  };
+
   const generateFood = () => {
     const { snake } = gameStateRef.current;
     const canvasWidth = 400;
@@ -283,13 +343,14 @@ const GameWorld = () => {
     const canvasHeight = canvas.height;
     const maxX = Math.floor(canvasWidth / gridSize);
     const maxY = Math.floor(canvasHeight / gridSize);
+    const colors = getThemeColors();
     
-    // Clear canvas
-    ctx.fillStyle = '#0f0620';
+    // Clear canvas with theme-appropriate background
+    ctx.fillStyle = colors.canvasBg;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
     
     // Draw grid lines based on actual canvas dimensions
-    ctx.strokeStyle = '#2a1a3a';
+    ctx.strokeStyle = colors.gridColor;
     ctx.lineWidth = 0.5;
     for (let i = 0; i <= maxX; i++) {
       ctx.beginPath();
@@ -304,21 +365,23 @@ const GameWorld = () => {
       ctx.stroke();
     }
     
-    // Draw snake
+    // Draw snake with theme colors
     snake.forEach((segment, index) => {
       const brightness = Math.max(0.4, 1 - (index * 0.1));
       
       if (index === 0) {
-        ctx.fillStyle = '#e6d6ff';
+        ctx.fillStyle = colors.snakeHead;
       } else {
-        ctx.fillStyle = `rgba(177, 156, 217, ${brightness})`;
+        // Parse the rgba color and adjust alpha for brightness
+        const bodyColor = colors.snakeBody.replace(/[\d\.]+\)$/g, `${brightness})`);
+        ctx.fillStyle = bodyColor;
       }
       
       ctx.fillRect(segment.x * gridSize + 1, segment.y * gridSize + 1, gridSize - 2, gridSize - 2);
       
-      // Add eyes to head
+      // Add eyes to head with contrasting color
       if (index === 0) {
-        ctx.fillStyle = '#1a0d2e';
+        ctx.fillStyle = colors.canvasBg;
         const eyeSize = 3;
         const headCenterX = segment.x * gridSize + gridSize / 2;
         const headCenterY = segment.y * gridSize + gridSize / 2;
@@ -328,26 +391,28 @@ const GameWorld = () => {
       }
     });
     
-    // Draw food
+    // Draw food with theme colors
     if (currentProject < projects.length && !gameCompleted) {
       const pulseIntensity = 0.7 + 0.3 * Math.sin(Date.now() * 0.008);
       const glowIntensity = 0.5 + 0.5 * Math.sin(Date.now() * 0.012);
       
       // Draw outer glow effect
-      ctx.shadowColor = '#d4b5ff';
+      ctx.shadowColor = colors.glowColor;
       ctx.shadowBlur = 8 * glowIntensity;
-      ctx.fillStyle = `rgba(212, 181, 255, ${pulseIntensity * 0.3})`;
+      const outerFoodColor = colors.foodColor.replace(/[\d\.]+\)$/g, `${pulseIntensity * 0.3})`);
+      ctx.fillStyle = outerFoodColor;
       ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize, gridSize);
       
       // Draw inner background
       ctx.shadowBlur = 0;
-      ctx.fillStyle = `rgba(212, 181, 255, ${pulseIntensity})`;
+      const innerFoodColor = colors.foodColor.replace(/[\d\.]+\)$/g, `${pulseIntensity})`);
+      ctx.fillStyle = innerFoodColor;
       ctx.fillRect(food.x * gridSize + 3, food.y * gridSize + 3, gridSize - 6, gridSize - 6);
       
       // Draw elegant project symbol with enhanced typography
-      ctx.shadowColor = '#ffffff';
+      ctx.shadowColor = colors.textColor;
       ctx.shadowBlur = 3;
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = colors.textColor;
       ctx.font = '16px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -468,7 +533,14 @@ const GameWorld = () => {
       }
     };
 
+    // Listen for theme changes and redraw game
+    const themeMediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const handleThemeChange = () => {
+      drawGame();
+    };
+
     document.addEventListener('keydown', handleKeyPress);
+    themeMediaQuery.addEventListener('change', handleThemeChange);
     
     // Initialize game
     generateFood();
@@ -476,6 +548,7 @@ const GameWorld = () => {
     
     return () => {
       document.removeEventListener('keydown', handleKeyPress);
+      themeMediaQuery.removeEventListener('change', handleThemeChange);
     };
   }, []);
 
