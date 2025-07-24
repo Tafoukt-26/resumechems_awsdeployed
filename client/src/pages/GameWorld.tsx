@@ -606,53 +606,45 @@ const GameWorld = () => {
   return (
     <GameContainer $isLight={isLightMode}>
       <InstructionsPanel $isLight={isLightMode}>
-        <h2>🎮 Game Instructions</h2>
+        <h2>Snake Game</h2>
         
         <InstructionItem $isLight={isLightMode}>
-          <span>🎯</span>
+          <span></span>
           <div>
             <strong>OBJECTIVE</strong>
-            <p>Collect all 5 project symbols to explore my complete portfolio and win the game!</p>
+            <p>Eating all the prizes</p>
           </div>
         </InstructionItem>
 
         <InstructionItem $isLight={isLightMode}>
-          <span>🕹️</span>
+          <span>↑</span>
           <div>
-            <strong>CONTROLS</strong>
-            <p>Use arrow keys (↑↓←→) to move the snake step-by-step around the game area.</p>
+            <strong>MOVE UP</strong>
+            <p>Press up arrow key</p>
           </div>
         </InstructionItem>
 
         <InstructionItem $isLight={isLightMode}>
-          <span>⭐</span>
+          <span>↓</span>
           <div>
-            <strong>COLLECT PROJECTS</strong>
-            <p>Each symbol represents a different project: ★ ◆ ❖ ♦ ⬟</p>
+            <strong>MOVE DOWN</strong>
+            <p>Press down arrow key</p>
           </div>
         </InstructionItem>
 
         <InstructionItem $isLight={isLightMode}>
-          <span>🐍</span>
+          <span>←</span>
           <div>
-            <strong>SNAKE GROWTH</strong>
-            <p>Your snake grows longer with each project collected, making navigation more challenging!</p>
+            <strong>MOVE LEFT</strong>
+            <p>Press left arrow key</p>
           </div>
         </InstructionItem>
 
         <InstructionItem $isLight={isLightMode}>
-          <span>📖</span>
+          <span>→</span>
           <div>
-            <strong>PROJECT INFO</strong>
-            <p>Each collected project displays detailed information including tech stack and descriptions.</p>
-          </div>
-        </InstructionItem>
-
-        <InstructionItem $isLight={isLightMode}>
-          <span>🏆</span>
-          <div>
-            <strong>VICTORY</strong>
-            <p>Complete the portfolio by collecting all 5 projects to unlock the victory screen!</p>
+            <strong>MOVE RIGHT</strong>
+            <p>Press right arrow key</p>
           </div>
         </InstructionItem>
       </InstructionsPanel>
