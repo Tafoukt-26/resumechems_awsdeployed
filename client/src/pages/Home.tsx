@@ -149,69 +149,39 @@ const ProjectsGrid = styled.div`
   }
 `;
 
-const ProjectCircle = styled.article`
-  position: relative;
+const ProjectCardWrapper = styled.div`
+  background: linear-gradient(135deg, #fffffff5, #3a4b8a, #ffffff98);
+  padding: 1px;
+  border-radius: 1.2rem;
+  box-shadow: 0px 1rem 1.5rem -0.9rem #000000e1;
+  max-width: 300px;
   width: 100%;
-  aspect-ratio: 1;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  
-  &:before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
   
   &:hover {
-    transform: translateY(-10px) scale(1.05);
-    box-shadow: var(--shadow-large);
-    
-    &:before {
-      opacity: 1;
-    }
+    transform: translateY(-8px);
+    box-shadow: 0px 1.5rem 2rem -0.5rem #000000e1;
   }
-  
-  &:nth-child(1) {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  }
-  
-  &:nth-child(2) {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  }
-  
-  &:nth-child(3) {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  }
-  
-  &:nth-child(4) {
-    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-  }
-  
-  &:nth-child(5) {
-    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-  }
+`;
+
+const ProjectCard = styled.div`
+  font-size: 1rem;
+  color: #bec4cf;
+  background: linear-gradient(135deg, #0d1120 0%, #3a4b8a 43%, #0d1120 100%);
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 200px;
+  justify-content: center;
 `;
 
 const ProjectIcon = styled.div`
   font-size: 3rem;
-  color: white;
+  color: #ffffff;
   margin-bottom: 15px;
   opacity: 0.9;
   
@@ -223,7 +193,7 @@ const ProjectIcon = styled.div`
 
 const ProjectTitle = styled.h3`
   font-size: 1.3rem;
-  color: white;
+  color: #ffffff;
   font-weight: 700;
   margin-bottom: 8px;
   line-height: 1.2;
@@ -235,16 +205,12 @@ const ProjectTitle = styled.h3`
 
 const ProjectCategory = styled.p`
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #bec4cf;
   font-weight: 500;
   
   @media (max-width: 768px) {
     font-size: 0.8rem;
   }
-`;
-
-const ProjectDescription = styled.p`
-  display: none;
 `;
 
 // Sidebar Components
@@ -614,45 +580,55 @@ const Home = () => {
           <SectionTitle>Featured Projects</SectionTitle>
           
           <ProjectsGrid>
-            <ProjectCircle as={Link} to="/project1">
-              <ProjectIcon>
-                <i className="fas fa-robot"></i>
-              </ProjectIcon>
-              <ProjectTitle>Discord Bot</ProjectTitle>
-              <ProjectCategory>AI & Chat Integration</ProjectCategory>
-            </ProjectCircle>
+            <ProjectCardWrapper as={Link} to="/project1">
+              <ProjectCard>
+                <ProjectIcon>
+                  <i className="fas fa-robot"></i>
+                </ProjectIcon>
+                <ProjectTitle>Discord Bot</ProjectTitle>
+                <ProjectCategory>AI & Chat Integration</ProjectCategory>
+              </ProjectCard>
+            </ProjectCardWrapper>
             
-            <ProjectCircle as={Link} to="/project2">
-              <ProjectIcon>
-                <i className="fas fa-users"></i>
-              </ProjectIcon>
-              <ProjectTitle>Zone AI</ProjectTitle>
-              <ProjectCategory>Social Media Platform</ProjectCategory>
-            </ProjectCircle>
+            <ProjectCardWrapper as={Link} to="/project2">
+              <ProjectCard>
+                <ProjectIcon>
+                  <i className="fas fa-users"></i>
+                </ProjectIcon>
+                <ProjectTitle>Zone AI</ProjectTitle>
+                <ProjectCategory>Social Media Platform</ProjectCategory>
+              </ProjectCard>
+            </ProjectCardWrapper>
             
-            <ProjectCircle as={Link} to="/project3">
-              <ProjectIcon>
-                <i className="fas fa-calendar-alt"></i>
-              </ProjectIcon>
-              <ProjectTitle>CycleCompass AI</ProjectTitle>
-              <ProjectCategory>Health & AI Tracking</ProjectCategory>
-            </ProjectCircle>
+            <ProjectCardWrapper as={Link} to="/project3">
+              <ProjectCard>
+                <ProjectIcon>
+                  <i className="fas fa-calendar-alt"></i>
+                </ProjectIcon>
+                <ProjectTitle>CycleCompass AI</ProjectTitle>
+                <ProjectCategory>Health & AI Tracking</ProjectCategory>
+              </ProjectCard>
+            </ProjectCardWrapper>
             
-            <ProjectCircle as={Link} to="/project4">
-              <ProjectIcon>
-                <i className="fas fa-heartbeat"></i>
-              </ProjectIcon>
-              <ProjectTitle>MediTrack</ProjectTitle>
-              <ProjectCategory>Healthcare Analytics</ProjectCategory>
-            </ProjectCircle>
+            <ProjectCardWrapper as={Link} to="/project4">
+              <ProjectCard>
+                <ProjectIcon>
+                  <i className="fas fa-heartbeat"></i>
+                </ProjectIcon>
+                <ProjectTitle>MediTrack</ProjectTitle>
+                <ProjectCategory>Healthcare Analytics</ProjectCategory>
+              </ProjectCard>
+            </ProjectCardWrapper>
             
-            <ProjectCircle as={Link} to="/project5">
-              <ProjectIcon>
-                <i className="fas fa-brain"></i>
-              </ProjectIcon>
-              <ProjectTitle>Multi-Agent Chatbot</ProjectTitle>
-              <ProjectCategory>University Research</ProjectCategory>
-            </ProjectCircle>
+            <ProjectCardWrapper as={Link} to="/project5">
+              <ProjectCard>
+                <ProjectIcon>
+                  <i className="fas fa-brain"></i>
+                </ProjectIcon>
+                <ProjectTitle>Multi-Agent Chatbot</ProjectTitle>
+                <ProjectCategory>University Research</ProjectCategory>
+              </ProjectCard>
+            </ProjectCardWrapper>
           </ProjectsGrid>
         </FeaturedSection>
         
