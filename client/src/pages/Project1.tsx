@@ -42,6 +42,37 @@ const ProjectSubtitle = styled.p`
   line-height: 1.6;
 `;
 
+const ButtonContainer = styled.div`
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+`;
+
+const JoinDiscordButton = styled.a`
+  display: inline-block;
+  background: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Nunito Sans', sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+  min-width: 140px;
+  text-align: center;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(88, 101, 242, 0.6);
+    background: linear-gradient(135deg, #4752C4 0%, #3C449C 100%);
+  }
+`;
+
 const ProjectContent = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -675,6 +706,11 @@ def main():
         <BackgroundPattern />
         <ProjectTitle>Discord AI Assistant Bot</ProjectTitle>
         <ProjectSubtitle>A multi-functional Discord bot powered by OpenAI and other AI services</ProjectSubtitle>
+        <ButtonContainer>
+          <JoinDiscordButton href="https://discord.gg/63pdCQtnW6" target="_blank" rel="noopener noreferrer">
+            🔊 Join the Discord Bot
+          </JoinDiscordButton>
+        </ButtonContainer>
       </ProjectHeader>
       
       <ProjectContent>

@@ -49,6 +49,8 @@ An innovative interactive portfolio website that transforms professional project
   - **Expanded Technology Stack**: Added 9 new technology keywords including MCP, AI Framework, Conversational AI, Natural Language Processing, Context Management, REST APIs, Responsive Design, and Real-time Communication
   - **Added Live Demo Button**: Implemented "View Live Demo" button linking to deployed Multi-Agent Chatbot at https://better-studium.replit.app/
   - **Enhanced Button Styling**: Updated StatusBadge and added responsive button container with consistent purple theme and hover effects
+  - **Added Discord Bot Button**: Implemented "Join the Discord Bot" button in Project1.tsx header section linking to Discord server (https://discord.gg/63pdCQtnW6)
+  - **Consistent Button Design**: Applied Discord blue gradient theme (#5865F2) with hover animations matching other project demo buttons
 - **Added Beautiful Header Background Pattern**: Implemented elegant Uiverse.io radial gradient pattern
   - Created sophisticated background decoration with purple theme colors
   - Positioned horizontally behind page titles and headers (not in About Me or Game pages)
