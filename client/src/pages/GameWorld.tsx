@@ -4,7 +4,6 @@ import styled from 'styled-components';
 
 const GameContainer = styled.div<{ $isLight: boolean }>`
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
@@ -13,8 +12,76 @@ const GameContainer = styled.div<{ $isLight: boolean }>`
   color: ${props => props.$isLight ? '#6B46C1' : '#b19cd9'};
   font-family: 'Orbitron', monospace;
   overflow: hidden;
+  gap: 40px;
   
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+  
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    gap: 20px;
+  }
+`;
+
+const InstructionsPanel = styled.div<{ $isLight: boolean }>`
+  background: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
+  border: 3px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+  border-radius: 15px;
+  padding: 25px;
+  max-width: 300px;
+  box-shadow: 0 0 20px ${props => props.$isLight ? 'rgba(205, 193, 255, 0.3)' : 'rgba(177, 156, 217, 0.3)'};
+  
+  h2 {
+    color: ${props => props.$isLight ? '#7C3AED' : '#e6d6ff'};
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  @media (max-width: 1024px) {
+    max-width: 100%;
+    order: 2;
+  }
+`;
+
+const InstructionItem = styled.div<{ $isLight: boolean }>`
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  padding: 12px;
+  background: ${props => props.$isLight ? 'rgba(229, 217, 242, 0.3)' : 'rgba(45, 27, 61, 0.5)'};
+  border-left: 3px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+  border-radius: 5px;
+  
+  span {
+    font-size: 18px;
+    margin-right: 10px;
+    min-width: 25px;
+  }
+  
+  div {
+    flex: 1;
+    
+    strong {
+      color: ${props => props.$isLight ? '#7C3AED' : '#e6d6ff'};
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    
+    p {
+      font-size: 11px;
+      line-height: 1.3;
+      color: ${props => props.$isLight ? '#6B46C1' : '#b19cd9'};
+      margin: 0;
+    }
+  }
+`;
+
+const GameSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 `;
 
 const GameWrapper = styled.div<{ $isLight: boolean }>`
@@ -538,17 +605,69 @@ const GameWorld = () => {
 
   return (
     <GameContainer $isLight={isLightMode}>
-      <GameWrapper $isLight={isLightMode}>
-        <NokiaHeader>CHEMS-EDDOHA'S PORTFOLIO</NokiaHeader>
-        <ScoreDisplay>Projects Collected: {score}/5</ScoreDisplay>
-        <GrowthMessage className={growthClass}>🐍 Snake grew longer! +1 segment</GrowthMessage>
-        <GameCanvas ref={canvasRef} width="400" height="300" $isLight={isLightMode} />
-        <Instructions>
-          🐍 Use arrow keys to move step-by-step • Collect all 5 projects to win!<br />
-          Each project reveals key information about my work<br />
-          <strong>Snake Length: {snakeLength}</strong>
-        </Instructions>
-      </GameWrapper>
+      <InstructionsPanel $isLight={isLightMode}>
+        <h2>🎮 Game Instructions</h2>
+        
+        <InstructionItem $isLight={isLightMode}>
+          <span>🎯</span>
+          <div>
+            <strong>OBJECTIVE</strong>
+            <p>Collect all 5 project symbols to explore my complete portfolio and win the game!</p>
+          </div>
+        </InstructionItem>
+
+        <InstructionItem $isLight={isLightMode}>
+          <span>🕹️</span>
+          <div>
+            <strong>CONTROLS</strong>
+            <p>Use arrow keys (↑↓←→) to move the snake step-by-step around the game area.</p>
+          </div>
+        </InstructionItem>
+
+        <InstructionItem $isLight={isLightMode}>
+          <span>⭐</span>
+          <div>
+            <strong>COLLECT PROJECTS</strong>
+            <p>Each symbol represents a different project: ★ ◆ ❖ ♦ ⬟</p>
+          </div>
+        </InstructionItem>
+
+        <InstructionItem $isLight={isLightMode}>
+          <span>🐍</span>
+          <div>
+            <strong>SNAKE GROWTH</strong>
+            <p>Your snake grows longer with each project collected, making navigation more challenging!</p>
+          </div>
+        </InstructionItem>
+
+        <InstructionItem $isLight={isLightMode}>
+          <span>📖</span>
+          <div>
+            <strong>PROJECT INFO</strong>
+            <p>Each collected project displays detailed information including tech stack and descriptions.</p>
+          </div>
+        </InstructionItem>
+
+        <InstructionItem $isLight={isLightMode}>
+          <span>🏆</span>
+          <div>
+            <strong>VICTORY</strong>
+            <p>Complete the portfolio by collecting all 5 projects to unlock the victory screen!</p>
+          </div>
+        </InstructionItem>
+      </InstructionsPanel>
+
+      <GameSection>
+        <GameWrapper $isLight={isLightMode}>
+          <NokiaHeader>CHEMS-EDDOHA'S PORTFOLIO</NokiaHeader>
+          <ScoreDisplay>Projects Collected: {score}/5</ScoreDisplay>
+          <GrowthMessage className={growthClass}>🐍 Snake grew longer! +1 segment</GrowthMessage>
+          <GameCanvas ref={canvasRef} width="400" height="300" $isLight={isLightMode} />
+          <Instructions>
+            <strong>Snake Length: {snakeLength} segments</strong>
+          </Instructions>
+        </GameWrapper>
+      </GameSection>
 
       <ProjectPopup show={showPopup} $isLight={isLightMode}>
         {currentProject && (
