@@ -133,71 +133,118 @@ const SectionTitle = styled.h2`
   }
 `;
 
-const ArticlesList = styled.div`
+const ProjectsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+  
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+`;
+
+const ProjectCircle = styled.article`
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border-radius: 50%;
   display: flex;
   flex-direction: column;
-  gap: 40px;
-`;
-
-const Article = styled.article`
-  background-color: var(--color-card);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: all 0.3s;
-  box-shadow: var(--shadow-card);
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
-  }
-`;
-
-// Removed ArticleImage, ArticleOverlay, and IconContainer styles as they're no longer needed
-
-const ArticleContent = styled.div`
-  padding: 30px;
-`;
-
-const ArticleTitle = styled.h3`
-  font-size: 1.5rem;
-  margin-bottom: 12px;
-  color: var(--color-heading);
-  transition: color 0.2s;
-  
-  &:hover {
-    color: var(--color-primary-dark);
-  }
-`;
-
-const ArticleDescription = styled.p`
-  color: var(--color-text);
-  margin-bottom: 20px;
-  line-height: 1.6;
-`;
-
-const ReadMoreLink = styled(Link)`
-  display: inline-flex;
+  justify-content: center;
   align-items: center;
-  color: var(--color-primary-dark);
-  font-weight: 600;
-  transition: all 0.2s;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
+  text-align: center;
+  padding: 20px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
   
   &:hover {
-    color: var(--color-primary-dark);
-    border-bottom: 1px solid var(--color-primary-dark);
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: var(--shadow-large);
+    
+    &:before {
+      opacity: 1;
+    }
   }
   
-  i {
-    margin-left: 6px;
-    font-size: 14px;
-    transition: transform 0.2s;
+  &:nth-child(1) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   }
   
-  &:hover i {
-    transform: translateX(3px);
+  &:nth-child(2) {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   }
+  
+  &:nth-child(3) {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+  
+  &:nth-child(4) {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  }
+  
+  &:nth-child(5) {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  }
+`;
+
+const ProjectIcon = styled.div`
+  font-size: 3rem;
+  color: white;
+  margin-bottom: 15px;
+  opacity: 0.9;
+  
+  @media (max-width: 768px) {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+`;
+
+const ProjectTitle = styled.h3`
+  font-size: 1.3rem;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.2;
+  
+  @media (max-width: 768px) {
+    font-size: 1.1rem;
+  }
+`;
+
+const ProjectCategory = styled.p`
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  
+  @media (max-width: 768px) {
+    font-size: 0.8rem;
+  }
+`;
+
+const ProjectDescription = styled.p`
+  display: none;
 `;
 
 // Sidebar Components
@@ -566,31 +613,47 @@ const Home = () => {
         <FeaturedSection>
           <SectionTitle>Featured Projects</SectionTitle>
           
-          <ArticlesList>
-            <Article>
-              <ArticleContent>
-                <ArticleTitle>Discord Bot Using LLM API</ArticleTitle>
-                <ArticleDescription>
-                  A Discord bot using GPT APIs with natural language processing, image generation, mathematical reasoning, and OCR capabilities to enhance user interactions.
-                </ArticleDescription>
-                <ReadMoreLink to="/project1">
-                  Read Case Study <i className="fas fa-arrow-right"></i>
-                </ReadMoreLink>
-              </ArticleContent>
-            </Article>
+          <ProjectsGrid>
+            <ProjectCircle as={Link} to="/project1">
+              <ProjectIcon>
+                <i className="fas fa-robot"></i>
+              </ProjectIcon>
+              <ProjectTitle>Discord Bot</ProjectTitle>
+              <ProjectCategory>AI & Chat Integration</ProjectCategory>
+            </ProjectCircle>
             
-            <Article>
-              <ArticleContent>
-                <ArticleTitle>Zone AI – Social Media for Students</ArticleTitle>
-                <ArticleDescription>
-                  A social media platform for students with AI-powered study tools. Features include video/audio calls, note-taking, calendar, file management and Moodle API integration.
-                </ArticleDescription>
-                <ReadMoreLink to="/project2">
-                  Read Case Study <i className="fas fa-arrow-right"></i>
-                </ReadMoreLink>
-              </ArticleContent>
-            </Article>
-          </ArticlesList>
+            <ProjectCircle as={Link} to="/project2">
+              <ProjectIcon>
+                <i className="fas fa-users"></i>
+              </ProjectIcon>
+              <ProjectTitle>Zone AI</ProjectTitle>
+              <ProjectCategory>Social Media Platform</ProjectCategory>
+            </ProjectCircle>
+            
+            <ProjectCircle as={Link} to="/project3">
+              <ProjectIcon>
+                <i className="fas fa-calendar-alt"></i>
+              </ProjectIcon>
+              <ProjectTitle>CycleCompass AI</ProjectTitle>
+              <ProjectCategory>Health & AI Tracking</ProjectCategory>
+            </ProjectCircle>
+            
+            <ProjectCircle as={Link} to="/project4">
+              <ProjectIcon>
+                <i className="fas fa-heartbeat"></i>
+              </ProjectIcon>
+              <ProjectTitle>MediTrack</ProjectTitle>
+              <ProjectCategory>Healthcare Analytics</ProjectCategory>
+            </ProjectCircle>
+            
+            <ProjectCircle as={Link} to="/project5">
+              <ProjectIcon>
+                <i className="fas fa-brain"></i>
+              </ProjectIcon>
+              <ProjectTitle>Multi-Agent Chatbot</ProjectTitle>
+              <ProjectCategory>University Research</ProjectCategory>
+            </ProjectCircle>
+          </ProjectsGrid>
         </FeaturedSection>
         
         <Sidebar>
