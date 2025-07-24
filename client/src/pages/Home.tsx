@@ -616,87 +616,112 @@ const Home = () => {
                 </CVHeader>
                 
                 <CVSection>
-                  <CVSectionTitle>Formation</CVSectionTitle>
+                  <CVSectionTitle>Education</CVSectionTitle>
                   <CVList>
-                    <li>Baccalauréat en Informatique, Université de Montréal, Montréal (Prévu en Mai 2025)</li>
-                    <li>Bac: Math-Info, CNED, France (Obtention en Juin 2021)</li>
+                    <li>Bachelor's in Computer Science, University of Montreal, Montreal (Expected August 2025)</li>
+                    <li>High School Diploma: Math-Computer Science, CNED, France (Obtained June 2021)</li>
                   </CVList>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Expérience Professionnelle</CVSectionTitle>
+                  <CVSectionTitle>Professional Experience</CVSectionTitle>
                   <CVItem>
                     <CVItemTitle>
-                      <span>Stage en recherche en informatique</span>
-                      <span>Université de Montréal, Montréal</span>
+                      <span>Multi-Agent Chatbot Research Project</span>
+                      <span>University of Montreal, Montreal</span>
                     </CVItemTitle>
-                    <CVItemSubtitle>Juin 2023 - Juillet 2023</CVItemSubtitle>
+                    <CVItemSubtitle>May 2025 - Present</CVItemSubtitle>
                     <CVList>
-                      <li>Assisté les chercheurs en trouvant et en résumant des articles.</li>
-                      <li>Offert des idées précieuses et amélioré mes compétences en recherche.</li>
+                      <li>Architected a next-generation conversational AI system using multi-agent paradigm with specialized agents for context analysis, data retrieval, intent strategy, and response building.</li>
+                      <li>Implemented Model Context Protocol (MCP) integration for standardized AI-system interactions with external tools and data sources.</li>
+                      <li>Built modular architecture using Next.js, TypeScript, any LLM model, and NoSql Database (Firebase).</li>
+                      <li>Developed advanced NLP pipeline with multi-step reasoning for complex queries and real-time course search capabilities.</li>
                     </CVList>
                   </CVItem>
                   
                   <CVItem>
                     <CVItemTitle>
-                      <span>Assistance technique</span>
-                      <span>Université de Montréal, Montréal</span>
+                      <span>Computer Science Research Internship</span>
+                      <span>University of Montreal, Montreal</span>
                     </CVItemTitle>
-                    <CVItemSubtitle>Janvier 2022 - Décembre 2022</CVItemSubtitle>
+                    <CVItemSubtitle>June 2023 - July 2023</CVItemSubtitle>
                     <CVList>
-                      <li>Prendre en charge les problèmes de connexion au réseau en effectuant les vérifications nécessaires.</li>
-                      <li>Configurer et mettre en place les nouveaux équipements en réalisant des tests de fonctionnement.</li>
+                      <li>Assisted researchers by finding and summarizing articles.</li>
+                      <li>Provided valuable ideas and improved my research skills.</li>
+                    </CVList>
+                  </CVItem>
+                  
+                  <CVItem>
+                    <CVItemTitle>
+                      <span>Technical Support</span>
+                      <span>University of Montreal, Montreal</span>
+                    </CVItemTitle>
+                    <CVItemSubtitle>January 2022 - December 2022</CVItemSubtitle>
+                    <CVList>
+                      <li>Handled network connection issues by performing necessary checks.</li>
+                      <li>Configured and set up new equipment by conducting functionality tests.</li>
+                    </CVList>
+                  </CVItem>
+                  
+                  <CVItem>
+                    <CVItemTitle>
+                      <span>Cashier (Part-time)</span>
+                      <span>Couche-Tard, Montreal</span>
+                    </CVItemTitle>
+                    <CVItemSubtitle>September 2022 - September 2024</CVItemSubtitle>
+                    <CVList>
+                      <li>Developed strong communication and multitasking abilities. Delivered exceptional customer service by efficiently resolving concerns and maintaining positive interactions with diverse clientele.</li>
                     </CVList>
                   </CVItem>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Compétences Techniques</CVSectionTitle>
+                  <CVSectionTitle>Technical Skills</CVSectionTitle>
                   <CVList>
-                    <li>Langages de Programmation: Python, C, Java, JavaScript, HTML/CSS, SQL/NoSQL, R, Haskell</li>
-                    <li>Technologies et Outils: Visual Studio, Linux, SQL, GIT, Office 360 Suite</li>
-                    <li>Autres compétences: Algorithmes, Manipulation des données, Affinage et Déploiement de Modèles, modèles LLM open source, RAG</li>
+                    <li>Programming Languages: Python, C, Java, JavaScript, HTML/CSS, SQL/NoSQL, R, Haskell, TypeScript</li>
+                    <li>Technologies and Tools: Visual Studio, Linux, SQL, GIT, Office 365 Suite, Next.js, React, Node.js, MongoDB</li>
+                    <li>Other Skills: Algorithms, Data Manipulation, Model Fine-Tuning and Deployment, Open Source LLM Models, RAG, Multi-Agent Architecture, Model Context Protocol (MCP)</li>
                   </CVList>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Projets Personnels</CVSectionTitle>
+                  <CVSectionTitle>Personal Projects</CVSectionTitle>
                   <CVItem>
                     <CVItemTitle>
                       <span>Discord Bot Using LLM API</span>
-                      <span>hiver 2023</span>
+                      <span>Winter 2023</span>
                     </CVItemTitle>
                     <CVList>
-                      <li>Développé un bot Discord utilisant GPT-3.5/GPT-4 API.</li>
-                      <li>Fine-Tuning et déploiement du modèle; traitement des images, PDF, audios, fichiers Excel, et tous les fichiers en UTF-8.</li>
-                      <li>Implémentation des commandes: !t2i (génération d'image), !wa (API WolframAlpha pour de meilleurs raisonnements mathématiques), !mp (API Mathpix pour une meilleure reconnaissance des structures chimiques et des équations mathématiques en OCR).</li>
-                      <li>Acquis 2M de vues, présenté sur Reddit avec des milliers de demandes d'étudiants pour utiliser le bot.</li>
-                      <li>Intégré Google OCR API.</li>
+                      <li>Developed a Discord bot using GPT-3.5/GPT-4 API.</li>
+                      <li>Fine-tuned and deployed the model; processing images, PDFs, audio, Excel files, and all UTF-8 files.</li>
+                      <li>Implemented commands: !t2i (image generation), !wa (WolframAlpha API for better mathematical reasoning), !mp (Mathpix API for better recognition of chemical structures and mathematical equations with OCR).</li>
+                      <li>Gained 2M views, featured on Reddit with thousands of student requests to use the bot.</li>
+                      <li>Integrated Google OCR API.</li>
                     </CVList>
                   </CVItem>
                   
                   <CVItem>
                     <CVItemTitle>
                       <span>Zone AI – Social Media Project for Students</span>
-                      <span>été 2023 - présent</span>
+                      <span>Summer 2023 - present</span>
                     </CVItemTitle>
                     <CVList>
-                      <li>Lancé une plateforme de réseaux sociaux axée sur les étudiants.</li>
-                      <li>Intégré des outils d'IA pour l'assistance aux études et le déploiement.</li>
-                      <li>Utilisé Next.js, Node.js, React, JavaScript, Python, Tailwind, Firestore.</li>
-                      <li>Fonctionnalités: appel vidéo/audio, prise de notes, agenda, gestionnaire de fichiers, communication textuelle.</li>
-                      <li>Intégré avec l'API Moodle pour l'assistance aux cours.</li>
+                      <li>Launched a social media platform focused on students.</li>
+                      <li>Integrated AI tools for study assistance and deployment.</li>
+                      <li>Used Next.js, Node.js, React, JavaScript, Python, Tailwind, Firestore.</li>
+                      <li>Features: video/audio calls, note-taking, calendar, file manager, text communication.</li>
+                      <li>Integrated with Moodle API for course assistance.</li>
                     </CVList>
                   </CVItem>
                 </CVSection>
                 
                 <CVSection>
-                  <CVSectionTitle>Langues</CVSectionTitle>
+                  <CVSectionTitle>Languages</CVSectionTitle>
                   <CVList>
-                    <li>Français: Expérimenté (C2)</li>
-                    <li>Anglais: Expérimenté (C2)</li>
-                    <li>Arabe: Expérimenté (C2)</li>
-                    <li>Korean: Débutante (A1)</li>
+                    <li>French: Native (C2)</li>
+                    <li>English: Fluent (C2)</li>
+                    <li>Arabic: Native (C2)</li>
+                    <li>Korean: Basic (A1)</li>
                   </CVList>
                 </CVSection>
                 
