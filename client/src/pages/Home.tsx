@@ -135,7 +135,7 @@ const SectionTitle = styled.h2`
 
 const ProjectsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
   margin-top: 40px;
   
@@ -149,67 +149,83 @@ const ProjectsGrid = styled.div`
   }
 `;
 
-const ProjectCardWrapper = styled.div`
-  background: linear-gradient(135deg, #fffffff5, #3a4b8a, #ffffff98);
-  padding: 1px;
-  border-radius: 1.2rem;
-  box-shadow: 0px 1rem 1.5rem -0.9rem #000000e1;
-  max-width: 300px;
-  width: 100%;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
+const ProjectCard = styled(Link)`
+  max-width: 100%;
+  padding: 1.5rem;
+  background-color: var(--color-card, white);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: block;
   
   &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0px 1.5rem 2rem -0.5rem #000000e1;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
   }
-`;
-
-const ProjectCard = styled.div`
-  font-size: 1rem;
-  color: #bec4cf;
-  background: linear-gradient(135deg, #0d1120 0%, #3a4b8a 43%, #0d1120 100%);
-  padding: 1.5rem;
-  border-radius: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-height: 200px;
-  justify-content: center;
+  
+  @media (prefers-color-scheme: dark) {
+    background-color: #1f2937;
+    border-color: #374151;
+  }
 `;
 
 const ProjectIcon = styled.div`
-  font-size: 3rem;
-  color: #ffffff;
-  margin-bottom: 15px;
-  opacity: 0.9;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
   
-  @media (max-width: 768px) {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
+  i {
+    font-size: 1.75rem;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    color: #9ca3af;
   }
 `;
 
-const ProjectTitle = styled.h3`
-  font-size: 1.3rem;
-  color: #ffffff;
-  font-weight: 700;
-  margin-bottom: 8px;
-  line-height: 1.2;
+const ProjectTitle = styled.h5`
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--color-heading, #111827);
   
-  @media (max-width: 768px) {
-    font-size: 1.1rem;
+  @media (prefers-color-scheme: dark) {
+    color: white;
   }
 `;
 
-const ProjectCategory = styled.p`
-  font-size: 0.9rem;
-  color: #bec4cf;
+const ProjectDescription = styled.p`
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.5;
+  
+  @media (prefers-color-scheme: dark) {
+    color: #9ca3af;
+  }
+`;
+
+const ProjectLink = styled.div`
+  display: inline-flex;
   font-weight: 500;
+  align-items: center;
+  color: #2563eb;
+  transition: text-decoration 0.2s;
   
-  @media (max-width: 768px) {
-    font-size: 0.8rem;
+  &:hover {
+    text-decoration: underline;
+  }
+  
+  svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: 0.625rem;
+    margin-right: 0.625rem;
   }
 `;
 
@@ -580,55 +596,85 @@ const Home = () => {
           <SectionTitle>Featured Projects</SectionTitle>
           
           <ProjectsGrid>
-            <ProjectCardWrapper as={Link} to="/project1">
-              <ProjectCard>
-                <ProjectIcon>
-                  <i className="fas fa-robot"></i>
-                </ProjectIcon>
-                <ProjectTitle>Discord Bot</ProjectTitle>
-                <ProjectCategory>AI & Chat Integration</ProjectCategory>
-              </ProjectCard>
-            </ProjectCardWrapper>
+            <ProjectCard to="/project1">
+              <ProjectIcon>
+                <i className="fas fa-robot"></i>
+              </ProjectIcon>
+              <ProjectTitle>Discord Bot Using LLM API</ProjectTitle>
+              <ProjectDescription>
+                A Discord bot using GPT APIs with natural language processing, image generation, mathematical reasoning, and OCR capabilities to enhance user interactions.
+              </ProjectDescription>
+              <ProjectLink>
+                Read Case Study
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
+                  <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11v4.833A1.166 1.166 0 0 1 13.833 17H2.167A1.167 1.167 0 0 1 1 15.833V4.167A1.166 1.166 0 0 1 2.167 3h4.618m4.447-2H17v5.768M9.111 8.889l7.778-7.778"/>
+                </svg>
+              </ProjectLink>
+            </ProjectCard>
             
-            <ProjectCardWrapper as={Link} to="/project2">
-              <ProjectCard>
-                <ProjectIcon>
-                  <i className="fas fa-users"></i>
-                </ProjectIcon>
-                <ProjectTitle>Zone AI</ProjectTitle>
-                <ProjectCategory>Social Media Platform</ProjectCategory>
-              </ProjectCard>
-            </ProjectCardWrapper>
+            <ProjectCard to="/project2">
+              <ProjectIcon>
+                <i className="fas fa-users"></i>
+              </ProjectIcon>
+              <ProjectTitle>Zone AI – Social Media for Students</ProjectTitle>
+              <ProjectDescription>
+                A social media platform for students with AI-powered study tools. Features include video/audio calls, note-taking, calendar, file management and Moodle API integration.
+              </ProjectDescription>
+              <ProjectLink>
+                Read Case Study
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
+                  <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11v4.833A1.166 1.166 0 0 1 13.833 17H2.167A1.167 1.167 0 0 1 1 15.833V4.167A1.166 1.166 0 0 1 2.167 3h4.618m4.447-2H17v5.768M9.111 8.889l7.778-7.778"/>
+                </svg>
+              </ProjectLink>
+            </ProjectCard>
             
-            <ProjectCardWrapper as={Link} to="/project3">
-              <ProjectCard>
-                <ProjectIcon>
-                  <i className="fas fa-calendar-alt"></i>
-                </ProjectIcon>
-                <ProjectTitle>CycleCompass AI</ProjectTitle>
-                <ProjectCategory>Health & AI Tracking</ProjectCategory>
-              </ProjectCard>
-            </ProjectCardWrapper>
+            <ProjectCard to="/project3">
+              <ProjectIcon>
+                <i className="fas fa-calendar-alt"></i>
+              </ProjectIcon>
+              <ProjectTitle>CycleCompass AI</ProjectTitle>
+              <ProjectDescription>
+                An AI-powered period tracking application with intelligent prediction algorithms, pattern recognition, and personalized health insights for women's wellness.
+              </ProjectDescription>
+              <ProjectLink>
+                Read Case Study
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
+                  <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11v4.833A1.166 1.166 0 0 1 13.833 17H2.167A1.167 1.167 0 0 1 1 15.833V4.167A1.166 1.166 0 0 1 2.167 3h4.618m4.447-2H17v5.768M9.111 8.889l7.778-7.778"/>
+                </svg>
+              </ProjectLink>
+            </ProjectCard>
             
-            <ProjectCardWrapper as={Link} to="/project4">
-              <ProjectCard>
-                <ProjectIcon>
-                  <i className="fas fa-heartbeat"></i>
-                </ProjectIcon>
-                <ProjectTitle>MediTrack</ProjectTitle>
-                <ProjectCategory>Healthcare Analytics</ProjectCategory>
-              </ProjectCard>
-            </ProjectCardWrapper>
+            <ProjectCard to="/project4">
+              <ProjectIcon>
+                <i className="fas fa-heartbeat"></i>
+              </ProjectIcon>
+              <ProjectTitle>MediTrack Healthcare Analytics</ProjectTitle>
+              <ProjectDescription>
+                A comprehensive healthcare data management platform with real-time analytics, Firebase authentication, and multilingual support for tracking 9+ diseases.
+              </ProjectDescription>
+              <ProjectLink>
+                Read Case Study
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
+                  <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11v4.833A1.166 1.166 0 0 1 13.833 17H2.167A1.167 1.167 0 0 1 1 15.833V4.167A1.166 1.166 0 0 1 2.167 3h4.618m4.447-2H17v5.768M9.111 8.889l7.778-7.778"/>
+                </svg>
+              </ProjectLink>
+            </ProjectCard>
             
-            <ProjectCardWrapper as={Link} to="/project5">
-              <ProjectCard>
-                <ProjectIcon>
-                  <i className="fas fa-brain"></i>
-                </ProjectIcon>
-                <ProjectTitle>Multi-Agent Chatbot</ProjectTitle>
-                <ProjectCategory>University Research</ProjectCategory>
-              </ProjectCard>
-            </ProjectCardWrapper>
+            <ProjectCard to="/project5">
+              <ProjectIcon>
+                <i className="fas fa-brain"></i>
+              </ProjectIcon>
+              <ProjectTitle>Multi-Agent Chatbot</ProjectTitle>
+              <ProjectDescription>
+                University research project featuring modular AI architecture with MCP integration, universal compatibility, and configurable knowledge sources for academic assistance.
+              </ProjectDescription>
+              <ProjectLink>
+                Read Case Study
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
+                  <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11v4.833A1.166 1.166 0 0 1 13.833 17H2.167A1.167 1.167 0 0 1 1 15.833V4.167A1.166 1.166 0 0 1 2.167 3h4.618m4.447-2H17v5.768M9.111 8.889l7.778-7.778"/>
+                </svg>
+              </ProjectLink>
+            </ProjectCard>
           </ProjectsGrid>
         </FeaturedSection>
         
