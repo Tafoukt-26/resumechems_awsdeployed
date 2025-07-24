@@ -47,6 +47,8 @@ An innovative interactive portfolio website that transforms professional project
   - Emphasized framework-agnostic design and drop-in compatibility features
   - **Enhanced MCP Integration**: Added comprehensive Model Context Protocol (MCP) description explaining its role as universal translator for AI systems and external tools
   - **Expanded Technology Stack**: Added 9 new technology keywords including MCP, AI Framework, Conversational AI, Natural Language Processing, Context Management, REST APIs, Responsive Design, and Real-time Communication
+  - **Added Live Demo Button**: Implemented "View Live Demo" button linking to deployed Multi-Agent Chatbot at https://better-studium.replit.app/
+  - **Enhanced Button Styling**: Updated StatusBadge and added responsive button container with consistent purple theme and hover effects
 - **Added Beautiful Header Background Pattern**: Implemented elegant Uiverse.io radial gradient pattern
   - Created sophisticated background decoration with purple theme colors
   - Positioned horizontally behind page titles and headers (not in About Me or Game pages)

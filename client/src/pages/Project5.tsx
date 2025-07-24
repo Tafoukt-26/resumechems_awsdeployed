@@ -43,15 +43,57 @@ const ProjectSubtitle = styled.p`
   line-height: 1.6;
 `;
 
-const StatusBadge = styled.div`
+const ButtonContainer = styled.div`
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+`;
+
+const StatusBadge = styled.div<{ $isDark?: boolean }>`
+  display: inline-block;
+  background: ${props => props.$isDark 
+    ? 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%)' 
+    : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+  };
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 140px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+  }
+`;
+
+const LiveDemoButton = styled.a`
   display: inline-block;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 16px;
   font-weight: 600;
-  margin-top: 16px;
+  font-family: 'Nunito Sans', sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  min-width: 140px;
+  text-align: center;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    background: linear-gradient(135deg, #5a67d8 0%, #667eea 100%);
+  }
 `;
 
 const ProjectContent = styled.div`
@@ -302,7 +344,12 @@ const Project5: React.FC = () => {
         <ProjectSubtitle>
           Modular AI-powered academic assistant with pluggable architecture - easily integrates into any existing application
         </ProjectSubtitle>
-        <StatusBadge>Active Development</StatusBadge>
+        <ButtonContainer>
+          <StatusBadge $isDark={isDark}>Active Development</StatusBadge>
+          <LiveDemoButton href="https://better-studium.replit.app/" target="_blank" rel="noopener noreferrer">
+            View Live Demo
+          </LiveDemoButton>
+        </ButtonContainer>
       </ProjectHeader>
 
       <ProjectContent>
