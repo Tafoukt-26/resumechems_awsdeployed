@@ -135,13 +135,13 @@ const SectionTitle = styled.h2`
 
 const ProjectsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 30px;
   margin-top: 40px;
   
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px;
+    gap: 30px;
   }
   
   @media (min-width: 1200px) {
@@ -150,7 +150,8 @@ const ProjectsGrid = styled.div`
 `;
 
 const ProjectCard = styled(Link)`
-  max-width: 100%;
+  width: 100%;
+  aspect-ratio: 1;
   padding: 1.5rem;
   background-color: var(--color-card, white);
   border: 1px solid var(--color-border, #e5e7eb);
@@ -158,7 +159,9 @@ const ProjectCard = styled(Link)`
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
   text-decoration: none;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   
   &:hover {
     transform: translateY(-2px);
@@ -177,6 +180,7 @@ const ProjectIcon = styled.div`
   height: 1.75rem;
   color: #6b7280;
   margin-bottom: 0.75rem;
+  flex-shrink: 0;
   
   i {
     font-size: 1.75rem;
@@ -189,10 +193,12 @@ const ProjectIcon = styled.div`
 
 const ProjectTitle = styled.h5`
   margin-bottom: 0.5rem;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--color-heading, #111827);
+  line-height: 1.3;
+  flex-shrink: 0;
   
   @media (prefers-color-scheme: dark) {
     color: white;
@@ -201,9 +207,15 @@ const ProjectTitle = styled.h5`
 
 const ProjectDescription = styled.p`
   margin-bottom: 0.75rem;
+  font-size: 0.75rem;
   font-weight: 400;
   color: #6b7280;
-  line-height: 1.5;
+  line-height: 1.4;
+  flex-grow: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
   
   @media (prefers-color-scheme: dark) {
     color: #9ca3af;
@@ -213,9 +225,11 @@ const ProjectDescription = styled.p`
 const ProjectLink = styled.div`
   display: inline-flex;
   font-weight: 500;
+  font-size: 0.875rem;
   align-items: center;
   color: #2563eb;
   transition: text-decoration 0.2s;
+  flex-shrink: 0;
   
   &:hover {
     text-decoration: underline;
