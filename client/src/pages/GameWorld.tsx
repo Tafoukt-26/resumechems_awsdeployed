@@ -2,56 +2,28 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
-const GameContainer = styled.div`
+const GameContainer = styled.div<{ $isLight: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
   padding: 20px;
-  background: var(--snake-bg-primary, #2d1b3d);
-  color: var(--snake-text-primary, #b19cd9);
+  background: ${props => props.$isLight ? '#E5D9F2' : '#2d1b3d'};
+  color: ${props => props.$isLight ? '#6B46C1' : '#b19cd9'};
   font-family: 'Orbitron', monospace;
   overflow: hidden;
   
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-  
-  /* Light mode colors */
-  @media (prefers-color-scheme: light) {
-    --snake-bg-primary: #E5D9F2;
-    --snake-bg-secondary: #F5EFFF;
-    --snake-border-color: #CDC1FF;
-    --snake-text-primary: #6B46C1;
-    --snake-text-secondary: #7C3AED;
-    --snake-canvas-bg: #F5EFFF;
-    --snake-grid-color: #E0D5F0;
-    --snake-snake-head: #7C3AED;
-    --snake-snake-body: rgba(124, 58, 237, 0.8);
-    --snake-food-color: rgba(203, 193, 255, 0.9);
-    --snake-glow-color: #CDC1FF;
-  }
-  
-  /* Dark mode colors (default) */
-  --snake-bg-primary: #2d1b3d;
-  --snake-bg-secondary: #1a0d2e;
-  --snake-border-color: #b19cd9;
-  --snake-text-primary: #b19cd9;
-  --snake-text-secondary: #e6d6ff;
-  --snake-canvas-bg: #0f0620;
-  --snake-grid-color: #2a1a3a;
-  --snake-snake-head: #e6d6ff;
-  --snake-snake-body: rgba(177, 156, 217, 0.8);
-  --snake-food-color: rgba(212, 181, 255, 0.9);
-  --snake-glow-color: #d4b5ff;
 `;
 
-const GameWrapper = styled.div`
-  background: var(--snake-bg-secondary, #1a0d2e);
-  border: 4px solid var(--snake-border-color, #b19cd9);
+const GameWrapper = styled.div<{ $isLight: boolean }>`
+  background: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
+  border: 4px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   border-radius: 20px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 0 30px var(--snake-border-color, #b19cd9);
+  box-shadow: 0 0 30px ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   position: relative;
 `;
 
@@ -87,9 +59,9 @@ const GrowthMessage = styled.div`
   }
 `;
 
-const GameCanvas = styled.canvas`
-  background: var(--snake-canvas-bg, #0f0620);
-  border: 2px solid var(--snake-border-color, #b19cd9);
+const GameCanvas = styled.canvas<{ $isLight: boolean }>`
+  background: ${props => props.$isLight ? '#F5EFFF' : '#0f0620'};
+  border: 2px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   display: block;
   margin: 0 auto;
   image-rendering: pixelated;
@@ -102,18 +74,18 @@ const Instructions = styled.div`
   max-width: 400px;
 `;
 
-const ProjectPopup = styled.div<{ show: boolean }>`
+const ProjectPopup = styled.div<{ show: boolean; $isLight: boolean }>`
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: var(--snake-bg-secondary, #1a0d2e);
-  border: 3px solid var(--snake-border-color, #b19cd9);
+  background: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
+  border: 3px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   border-radius: 10px;
   padding: 20px;
   max-width: 500px;
   z-index: 1000;
-  box-shadow: 0 0 50px var(--snake-border-color, #b19cd9);
+  box-shadow: 0 0 50px ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   display: ${props => props.show ? 'block' : 'none'};
   animation: ${props => props.show ? 'popupAppear 0.3s ease-out' : 'none'};
   
@@ -129,7 +101,7 @@ const ProjectPopup = styled.div<{ show: boolean }>`
   }
   
   h3 {
-    color: var(--snake-text-secondary, #e6d6ff);
+    color: ${props => props.$isLight ? '#7C3AED' : '#e6d6ff'};
     margin-bottom: 10px;
     font-size: 18px;
     text-transform: uppercase;
@@ -139,21 +111,21 @@ const ProjectPopup = styled.div<{ show: boolean }>`
     font-size: 12px;
     line-height: 1.4;
     margin-bottom: 8px;
-    color: var(--snake-text-primary, #b19cd9);
+    color: ${props => props.$isLight ? '#6B46C1' : '#b19cd9'};
   }
 `;
 
-const TechStack = styled.div`
-  color: var(--snake-glow-color, #d4b5ff);
+const TechStack = styled.div<{ $isLight: boolean }>`
+  color: ${props => props.$isLight ? '#CDC1FF' : '#d4b5ff'};
   font-size: 10px;
   margin-top: 10px;
   font-style: italic;
 `;
 
-const CloseButton = styled.button`
+const CloseButton = styled.button<{ $isLight: boolean }>`
   background: transparent;
-  border: 1px solid var(--snake-border-color, #b19cd9);
-  color: var(--snake-border-color, #b19cd9);
+  border: 1px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+  color: ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   padding: 8px 16px;
   margin-top: 15px;
   cursor: pointer;
@@ -163,24 +135,24 @@ const CloseButton = styled.button`
   transition: all 0.2s;
   
   &:hover {
-    background: var(--snake-border-color, #b19cd9);
-    color: var(--snake-bg-secondary, #1a0d2e);
+    background: ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+    color: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
   }
 `;
 
-const VictoryScreen = styled.div<{ show: boolean }>`
+const VictoryScreen = styled.div<{ show: boolean; $isLight: boolean }>`
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: var(--snake-bg-secondary, #1a0d2e);
-  border: 4px solid var(--snake-border-color, #b19cd9);
+  background: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
+  border: 4px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   border-radius: 15px;
   padding: 30px;
   text-align: center;
   z-index: 1001;
   display: ${props => props.show ? 'block' : 'none'};
-  box-shadow: 0 0 60px var(--snake-border-color, #b19cd9);
+  box-shadow: 0 0 60px ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   animation: ${props => props.show ? 'victory 0.5s ease-out' : 'none'};
   
   @keyframes victory {
@@ -197,19 +169,19 @@ const VictoryScreen = styled.div<{ show: boolean }>`
   h2 {
     font-size: 24px;
     margin-bottom: 15px;
-    color: var(--snake-text-secondary, #e6d6ff);
+    color: ${props => props.$isLight ? '#7C3AED' : '#e6d6ff'};
     text-transform: uppercase;
   }
   
   p {
-    color: var(--snake-text-primary, #b19cd9);
+    color: ${props => props.$isLight ? '#6B46C1' : '#b19cd9'};
   }
 `;
 
-const RestartButton = styled.button`
+const RestartButton = styled.button<{ $isLight: boolean }>`
   background: transparent;
-  border: 2px solid var(--snake-border-color, #b19cd9);
-  color: var(--snake-border-color, #b19cd9);
+  border: 2px solid ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+  color: ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
   padding: 12px 24px;
   margin: 10px;
   cursor: pointer;
@@ -219,8 +191,8 @@ const RestartButton = styled.button`
   transition: all 0.3s;
   
   &:hover {
-    background: var(--snake-border-color, #b19cd9);
-    color: var(--snake-bg-secondary, #1a0d2e);
+    background: ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+    color: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
   }
 `;
 
@@ -267,6 +239,7 @@ const GameWorld = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [showVictory, setShowVictory] = useState(false);
   const [growthClass, setGrowthClass] = useState('');
+  const [isLightMode, setIsLightMode] = useState(false);
   
   // Game state refs
   const gameStateRef = useRef({
@@ -285,11 +258,9 @@ const GameWorld = () => {
     setTimeout(() => setGrowthClass(''), 2000);
   };
 
-  // Get current theme colors based on system preference
+  // Get current theme colors
   const getThemeColors = () => {
-    const isLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    
-    if (isLight) {
+    if (isLightMode) {
       return {
         canvasBg: '#F5EFFF',
         gridColor: '#E0D5F0',
@@ -510,6 +481,14 @@ const GameWorld = () => {
   };
 
   useEffect(() => {
+    // Initialize theme state
+    const updateTheme = () => {
+      const isLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      setIsLightMode(isLight);
+    };
+    
+    updateTheme(); // Set initial theme
+    
     const handleKeyPress = (e: KeyboardEvent) => {
       if (!gameStateRef.current.gameRunning) return;
       
@@ -533,10 +512,10 @@ const GameWorld = () => {
       }
     };
 
-    // Listen for theme changes and redraw game
+    // Listen for theme changes and update state
     const themeMediaQuery = window.matchMedia('(prefers-color-scheme: light)');
-    const handleThemeChange = () => {
-      drawGame();
+    const handleThemeChange = (e: MediaQueryListEvent) => {
+      setIsLightMode(e.matches);
     };
 
     document.addEventListener('keydown', handleKeyPress);
@@ -552,13 +531,18 @@ const GameWorld = () => {
     };
   }, []);
 
+  // Redraw game when theme changes
+  useEffect(() => {
+    drawGame();
+  }, [isLightMode]);
+
   return (
-    <GameContainer>
-      <GameWrapper>
+    <GameContainer $isLight={isLightMode}>
+      <GameWrapper $isLight={isLightMode}>
         <NokiaHeader>CHEMS-EDDOHA'S PORTFOLIO</NokiaHeader>
         <ScoreDisplay>Projects Collected: {score}/5</ScoreDisplay>
         <GrowthMessage className={growthClass}>🐍 Snake grew longer! +1 segment</GrowthMessage>
-        <GameCanvas ref={canvasRef} width="400" height="300" />
+        <GameCanvas ref={canvasRef} width="400" height="300" $isLight={isLightMode} />
         <Instructions>
           🐍 Use arrow keys to move step-by-step • Collect all 5 projects to win!<br />
           Each project reveals key information about my work<br />
@@ -566,26 +550,26 @@ const GameWorld = () => {
         </Instructions>
       </GameWrapper>
 
-      <ProjectPopup show={showPopup}>
+      <ProjectPopup show={showPopup} $isLight={isLightMode}>
         {currentProject && (
           <>
             <h3>{currentProject.name}</h3>
             <p>{currentProject.description}</p>
-            <TechStack>{currentProject.tech}</TechStack>
-            <CloseButton onClick={closePopup}>
+            <TechStack $isLight={isLightMode}>{currentProject.tech}</TechStack>
+            <CloseButton onClick={closePopup} $isLight={isLightMode}>
               {gameStateRef.current.currentProject >= projects.length ? 'Complete Portfolio!' : 'Continue Game'}
             </CloseButton>
           </>
         )}
       </ProjectPopup>
 
-      <VictoryScreen show={showVictory}>
+      <VictoryScreen show={showVictory} $isLight={isLightMode}>
         <h2>🎉 Mission Complete!</h2>
         <p>You've explored all my projects!</p>
         <p>Ready to learn more about my work?</p>
         <p><strong>Final Snake Length: {snakeLength} segments</strong></p>
-        <RestartButton onClick={restartGame}>Play Again</RestartButton>
-        <RestartButton onClick={() => window.open('mailto:chems.ennajari@gmail.com', '_blank')}>
+        <RestartButton onClick={restartGame} $isLight={isLightMode}>Play Again</RestartButton>
+        <RestartButton onClick={() => window.open('mailto:chems.ennajari@gmail.com', '_blank')} $isLight={isLightMode}>
           Contact Me
         </RestartButton>
       </VictoryScreen>
