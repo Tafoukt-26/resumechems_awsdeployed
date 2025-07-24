@@ -197,31 +197,31 @@ const projects = [
     name: "Discord AI Assistant Bot",
     description: "Multi-functional Discord bot powered by OpenAI and other AI services. Features file processing, OCR capabilities, and mathematical problem-solving with 500+ upvotes on Reddit.",
     tech: "Python • Discord.py • OpenAI API • Google Cloud Vision • Mathpix • Wolfram Alpha",
-    symbol: "🤖"
+    symbol: "★"
   },
   {
     name: "Zone AI - Social Media for Students", 
     description: "Innovative social media platform designed for students with AI integration. Features video/audio calls, note-taking, schedule management, and Moodle integration.",
     tech: "Next.js • Node.js • React • Python • Tailwind CSS • Firestore • Moodle API",
-    symbol: "🌐"
+    symbol: "◆"
   },
   {
     name: "CycleCompass AI",
     description: "AI-powered period tracking application with personalized predictions and comprehensive health analytics. Uses machine learning for cycle predictions and pattern recognition.",
     tech: "Next.js 15 • React 19 • TypeScript • Firebase • Firestore • Tailwind CSS • Framer Motion",
-    symbol: "🧬"
+    symbol: "❖"
   },
   {
     name: "MediTrack Healthcare Platform",
     description: "Healthcare analytics platform for disease tracking and real-time insights for medical professionals. Features bilingual support and enterprise-grade security.",
     tech: "React.js • TypeScript • Firebase • Express.js • Tailwind CSS • Chart.js • Firestore",
-    symbol: "🏥"
+    symbol: "♦"
   },
   {
     name: "Multi-Agent Chatbot",
     description: "Modular AI framework with pluggable architecture built on Model Context Protocol (MCP). Features specialized agents for context, data retrieval, and response building.",
     tech: "Next.js 14 • TypeScript • OpenAI GPT-4 • MCP • Multi-Agent Architecture • MongoDB",
-    symbol: "🧠"
+    symbol: "⬟"
   }
 ];
 
@@ -330,19 +330,36 @@ const GameWorld = () => {
     
     // Draw food
     if (currentProject < projects.length && !gameCompleted) {
-      const pulseIntensity = 0.8 + 0.2 * Math.sin(Date.now() * 0.01);
-      ctx.fillStyle = `rgba(212, 181, 255, ${pulseIntensity})`;
-      ctx.fillRect(food.x * gridSize + 2, food.y * gridSize + 2, gridSize - 4, gridSize - 4);
+      const pulseIntensity = 0.7 + 0.3 * Math.sin(Date.now() * 0.008);
+      const glowIntensity = 0.5 + 0.5 * Math.sin(Date.now() * 0.012);
       
-      // Draw project symbol
-      ctx.fillStyle = '#e6d6ff';
-      ctx.font = '12px monospace';
+      // Draw outer glow effect
+      ctx.shadowColor = '#d4b5ff';
+      ctx.shadowBlur = 8 * glowIntensity;
+      ctx.fillStyle = `rgba(212, 181, 255, ${pulseIntensity * 0.3})`;
+      ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize, gridSize);
+      
+      // Draw inner background
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = `rgba(212, 181, 255, ${pulseIntensity})`;
+      ctx.fillRect(food.x * gridSize + 3, food.y * gridSize + 3, gridSize - 6, gridSize - 6);
+      
+      // Draw elegant project symbol with enhanced typography
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 3;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '16px serif';
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.fillText(
         projects[currentProject].symbol,
         food.x * gridSize + gridSize/2,
-        food.y * gridSize + gridSize/2 + 4
+        food.y * gridSize + gridSize/2
       );
+      
+      // Reset shadow effects
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
     }
   };
 
