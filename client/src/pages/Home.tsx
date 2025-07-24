@@ -135,27 +135,32 @@ const SectionTitle = styled.h2`
 
 const ProjectsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
   margin-top: 30px;
   max-width: 100%;
   justify-items: center;
   
   @media (max-width: 767px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  @media (max-width: 480px) {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 15px;
   }
 `;
 
 const ProjectCard = styled(Link)`
   width: 100%;
-  max-width: 200px;
+  max-width: 180px;
   aspect-ratio: 1;
-  padding: 1.2rem;
-  background-color: var(--color-card, white);
-  border: 1px solid var(--color-border, #e5e7eb);
+  padding: 1rem;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
   transition: all 0.3s ease;
   text-decoration: none;
   display: flex;
@@ -164,30 +169,21 @@ const ProjectCard = styled(Link)`
   
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-medium);
     text-decoration: none;
-  }
-  
-  @media (prefers-color-scheme: dark) {
-    background-color: #1f2937;
-    border-color: #374151;
   }
 `;
 
 const ProjectIcon = styled.div`
   width: 1.5rem;
   height: 1.5rem;
-  color: #6b7280;
+  color: var(--color-text-light);
   margin-bottom: 0.75rem;
   flex-shrink: 0;
   text-align: center;
   
   i {
     font-size: 1.5rem;
-  }
-  
-  @media (prefers-color-scheme: dark) {
-    color: #9ca3af;
   }
 `;
 
@@ -196,21 +192,17 @@ const ProjectTitle = styled.h5`
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: var(--color-heading, #111827);
+  color: var(--color-heading);
   line-height: 1.2;
   flex-shrink: 0;
   text-align: center;
-  
-  @media (prefers-color-scheme: dark) {
-    color: white;
-  }
 `;
 
 const ProjectDescription = styled.p`
   margin-bottom: 0.75rem;
   font-size: 0.7rem;
   font-weight: 400;
-  color: #6b7280;
+  color: var(--color-text);
   line-height: 1.3;
   flex-grow: 1;
   overflow: hidden;
@@ -218,10 +210,6 @@ const ProjectDescription = styled.p`
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   text-align: center;
-  
-  @media (prefers-color-scheme: dark) {
-    color: #9ca3af;
-  }
 `;
 
 const ProjectLink = styled.div`
@@ -230,7 +218,7 @@ const ProjectLink = styled.div`
   font-size: 0.75rem;
   align-items: center;
   justify-content: center;
-  color: #2563eb;
+  color: var(--color-primary-dark);
   transition: text-decoration 0.2s;
   flex-shrink: 0;
   text-align: center;
