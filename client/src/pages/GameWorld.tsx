@@ -237,14 +237,14 @@ const GameWorld = () => {
   
   // Game state refs
   const gameStateRef = useRef({
-    snake: [{ x: 10, y: 10 }],
+    snake: [{ x: 10, y: 7 }], // Start within canvas bounds (400/20=20, 300/20=15)
     food: { x: 0, y: 0 },
     score: 0,
     currentProject: 0,
     gameRunning: true,
     gameCompleted: false,
     gridSize: 20,
-    tileCount: 20
+    tileCount: 20 // This is now unused, kept for compatibility
   });
 
   const showGrowthEffect = () => {
@@ -253,12 +253,18 @@ const GameWorld = () => {
   };
 
   const generateFood = () => {
-    const { tileCount, snake } = gameStateRef.current;
+    const { snake } = gameStateRef.current;
+    const canvasWidth = 400;
+    const canvasHeight = 300;
+    const gridSize = 20;
+    const maxX = Math.floor(canvasWidth / gridSize);
+    const maxY = Math.floor(canvasHeight / gridSize);
+    
     let newFood: { x: number; y: number };
     do {
       newFood = {
-        x: Math.floor(Math.random() * tileCount),
-        y: Math.floor(Math.random() * tileCount)
+        x: Math.floor(Math.random() * maxX),
+        y: Math.floor(Math.random() * maxY)
       };
     } while (snake.some(segment => segment.x === newFood.x && segment.y === newFood.y));
     
@@ -273,20 +279,28 @@ const GameWorld = () => {
     if (!ctx) return;
     
     const { snake, food, currentProject, gameCompleted, gridSize } = gameStateRef.current;
+    const canvasWidth = canvas.width;
+    const canvasHeight = canvas.height;
+    const maxX = Math.floor(canvasWidth / gridSize);
+    const maxY = Math.floor(canvasHeight / gridSize);
     
     // Clear canvas
     ctx.fillStyle = '#0f0620';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
     
-    // Draw grid lines
+    // Draw grid lines based on actual canvas dimensions
     ctx.strokeStyle = '#2a1a3a';
     ctx.lineWidth = 0.5;
-    for (let i = 0; i <= 20; i++) {
+    for (let i = 0; i <= maxX; i++) {
       ctx.beginPath();
       ctx.moveTo(i * gridSize, 0);
-      ctx.lineTo(i * gridSize, canvas.height);
+      ctx.lineTo(i * gridSize, canvasHeight);
+      ctx.stroke();
+    }
+    for (let i = 0; i <= maxY; i++) {
+      ctx.beginPath();
       ctx.moveTo(0, i * gridSize);
-      ctx.lineTo(canvas.width, i * gridSize);
+      ctx.lineTo(canvasWidth, i * gridSize);
       ctx.stroke();
     }
     
@@ -335,11 +349,17 @@ const GameWorld = () => {
   const moveSnake = (newDx: number, newDy: number) => {
     if (!gameStateRef.current.gameRunning) return;
     
-    const { snake, food, tileCount } = gameStateRef.current;
+    const { snake, food } = gameStateRef.current;
+    const canvasWidth = 400;
+    const canvasHeight = 300;
+    const gridSize = 20;
+    const maxX = Math.floor(canvasWidth / gridSize);
+    const maxY = Math.floor(canvasHeight / gridSize);
+    
     const head = { x: snake[0].x + newDx, y: snake[0].y + newDy };
     
-    // Boundary check
-    if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) return;
+    // Boundary check - ensure snake stays within canvas bounds
+    if (head.x < 0 || head.x >= maxX || head.y < 0 || head.y >= maxY) return;
     
     // Self collision check
     for (let segment of snake) {
@@ -391,7 +411,7 @@ const GameWorld = () => {
 
   const restartGame = () => {
     gameStateRef.current = {
-      snake: [{ x: 10, y: 10 }],
+      snake: [{ x: 10, y: 7 }], // Start within canvas bounds
       food: { x: 0, y: 0 },
       score: 0,
       currentProject: 0,
