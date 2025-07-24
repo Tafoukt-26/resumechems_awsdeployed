@@ -1,6 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Phaser from 'phaser';
 import styled from 'styled-components';
 
 const GameContainer = styled.div`
@@ -8,481 +7,478 @@ const GameContainer = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
+  min-height: 100vh;
   padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-  font-family: 'Nunito Sans', sans-serif;
-  
-  @media (min-width: 768px) {
-    padding: 40px 30px;
-  }
-`;
-
-const GameTitle = styled.h1`
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-  color: var(--color-heading);
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-`;
-
-const GameDescription = styled.p`
-  max-width: 800px;
-  text-align: center;
-  margin-bottom: 30px;
-  color: var(--color-text);
-  font-size: 1.2rem;
-  font-family: 'Nunito Sans', sans-serif;
-`;
-
-const GameLayout = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-`;
-
-const GameInstructionsPanel = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  width: 100%;
-  max-width: 900px;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const GameCanvasContainer = styled.div`
-  border: 4px solid var(--color-primary-dark);
-  border-radius: 10px;
+  background: #2d1b3d;
+  color: #b19cd9;
+  font-family: 'Orbitron', monospace;
   overflow: hidden;
-  box-shadow: var(--shadow-medium);
-  width: 100%;
-  max-width: 900px;
-  height: 650px;
-  transition: transform 0.3s, box-shadow 0.3s;
-  background-color: var(--color-background);
   
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-large);
-  }
-  
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
 `;
 
-const ControlsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-bottom: 20px;
-  width: 100%;
-`;
-
-const ControlBox = styled.div`
-  background-color: var(--color-background);
-  padding: 16px;
-  border-radius: 12px;
-  box-shadow: var(--shadow-soft);
-  border-left: 3px solid var(--color-primary-dark);
-  border: 1px solid var(--color-border);
-`;
-
-const ControlTitle = styled.h3`
-  color: var(--color-heading);
-  font-weight: bold;
-  margin-bottom: 15px;
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-`;
-
-const ControlsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  text-align: center;
-`;
-
-const ControlButton = styled.div`
-  background-color: var(--color-accent);
-  padding: 8px;
-  border-radius: 4px;
-  color: var(--color-text);
-  font-weight: bold;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.2s, box-shadow 0.2s;
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-medium);
-    background-color: var(--color-primary-light);
-  }
-`;
-
-const FeaturesContainer = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 24px;
-  max-width: 1000px;
-  width: 100%;
-  margin-top: 30px;
-`;
-
-const FeatureBox = styled.div`
-  background-color: var(--color-background);
+const GameWrapper = styled.div`
+  background: #1a0d2e;
+  border: 4px solid #b19cd9;
+  border-radius: 20px;
   padding: 20px;
-  border-radius: 12px;
   text-align: center;
-  box-shadow: var(--shadow-soft);
-  border-top: 2px solid var(--color-primary);
-  transition: transform 0.3s, box-shadow 0.3s;
-  border: 1px solid var(--color-border);
+  box-shadow: 0 0 30px #b19cd9;
+  position: relative;
+`;
+
+const NokiaHeader = styled.div`
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+`;
+
+const ScoreDisplay = styled.div`
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: 900;
+`;
+
+const GrowthMessage = styled.div`
+  color: #90ee90;
+  font-size: 12px;
+  margin-bottom: 5px;
+  opacity: 0;
   
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
+  &.show {
+    animation: growthAnim 2s ease-out;
+  }
+  
+  @keyframes growthAnim {
+    0% { opacity: 0; transform: translateY(10px); }
+    20% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
   }
 `;
 
-const FeatureIcon = styled.div`
-  color: var(--color-primary-dark);
-  font-size: 1.3rem;
-  margin-bottom: 10px;
+const GameCanvas = styled.canvas`
+  background: #0f0620;
+  border: 2px solid #b19cd9;
+  display: block;
+  margin: 0 auto;
+  image-rendering: pixelated;
 `;
 
-const FeatureTitle = styled.h3`
-  color: var(--color-heading);
-  font-weight: bold;
-  margin-bottom: 10px;
-  font-size: 1.1rem;
-  font-family: 'Playfair Display', serif;
+const Instructions = styled.div`
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.8;
+  max-width: 400px;
 `;
 
-const FeatureDescription = styled.p`
-  font-size: 0.9rem;
-  color: var(--color-text);
-  line-height: 1.5;
-  font-family: 'Nunito Sans', sans-serif;
+const ProjectPopup = styled.div<{ show: boolean }>`
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a0d2e;
+  border: 3px solid #b19cd9;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 500px;
+  z-index: 1000;
+  box-shadow: 0 0 50px #b19cd9;
+  display: ${props => props.show ? 'block' : 'none'};
+  animation: ${props => props.show ? 'popupAppear 0.3s ease-out' : 'none'};
+  
+  @keyframes popupAppear {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  
+  h3 {
+    color: #e6d6ff;
+    margin-bottom: 10px;
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+  
+  p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
 `;
+
+const TechStack = styled.div`
+  color: #d4b5ff;
+  font-size: 10px;
+  margin-top: 10px;
+  font-style: italic;
+`;
+
+const CloseButton = styled.button`
+  background: transparent;
+  border: 1px solid #b19cd9;
+  color: #b19cd9;
+  padding: 8px 16px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  text-transform: uppercase;
+  font-size: 10px;
+  transition: all 0.2s;
+  
+  &:hover {
+    background: #b19cd9;
+    color: #1a0d2e;
+  }
+`;
+
+const VictoryScreen = styled.div<{ show: boolean }>`
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a0d2e;
+  border: 4px solid #b19cd9;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  z-index: 1001;
+  display: ${props => props.show ? 'block' : 'none'};
+  box-shadow: 0 0 60px #b19cd9;
+  animation: ${props => props.show ? 'victory 0.5s ease-out' : 'none'};
+  
+  @keyframes victory {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  
+  h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #e6d6ff;
+    text-transform: uppercase;
+  }
+`;
+
+const RestartButton = styled.button`
+  background: transparent;
+  border: 2px solid #b19cd9;
+  color: #b19cd9;
+  padding: 12px 24px;
+  margin: 10px;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: all 0.3s;
+  
+  &:hover {
+    background: #b19cd9;
+    color: #1a0d2e;
+  }
+`;
+
+// Project data matching your original Snake game
+const projects = [
+  {
+    name: "Discord AI Assistant Bot",
+    description: "Multi-functional Discord bot powered by OpenAI and other AI services. Features file processing, OCR capabilities, and mathematical problem-solving with 500+ upvotes on Reddit.",
+    tech: "Python • Discord.py • OpenAI API • Google Cloud Vision • Mathpix • Wolfram Alpha",
+    symbol: "🤖"
+  },
+  {
+    name: "Zone AI - Social Media for Students", 
+    description: "Innovative social media platform designed for students with AI integration. Features video/audio calls, note-taking, schedule management, and Moodle integration.",
+    tech: "Next.js • Node.js • React • Python • Tailwind CSS • Firestore • Moodle API",
+    symbol: "🌐"
+  },
+  {
+    name: "CycleCompass AI",
+    description: "AI-powered period tracking application with personalized predictions and comprehensive health analytics. Uses machine learning for cycle predictions and pattern recognition.",
+    tech: "Next.js 15 • React 19 • TypeScript • Firebase • Firestore • Tailwind CSS • Framer Motion",
+    symbol: "🧬"
+  },
+  {
+    name: "MediTrack Healthcare Platform",
+    description: "Healthcare analytics platform for disease tracking and real-time insights for medical professionals. Features bilingual support and enterprise-grade security.",
+    tech: "React.js • TypeScript • Firebase • Express.js • Tailwind CSS • Chart.js • Firestore",
+    symbol: "🏥"
+  },
+  {
+    name: "Multi-Agent Chatbot",
+    description: "Modular AI framework with pluggable architecture built on Model Context Protocol (MCP). Features specialized agents for context, data retrieval, and response building.",
+    tech: "Next.js 14 • TypeScript • OpenAI GPT-4 • MCP • Multi-Agent Architecture • MongoDB",
+    symbol: "🧠"
+  }
+];
 
 const GameWorld = () => {
   const navigate = useNavigate();
-  const gameRef = useRef<Phaser.Game | null>(null);
-  const gameContainerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [score, setScore] = useState(0);
+  const [snakeLength, setSnakeLength] = useState(1);
+  const [currentProject, setCurrentProject] = useState<any>(null);
+  const [showPopup, setShowPopup] = useState(false);
+  const [showVictory, setShowVictory] = useState(false);
+  const [growthClass, setGrowthClass] = useState('');
+  
+  // Game state refs
+  const gameStateRef = useRef({
+    snake: [{ x: 10, y: 10 }],
+    food: { x: 0, y: 0 },
+    score: 0,
+    currentProject: 0,
+    gameRunning: true,
+    gameCompleted: false,
+    gridSize: 20,
+    tileCount: 20
+  });
+
+  const showGrowthEffect = () => {
+    setGrowthClass('show');
+    setTimeout(() => setGrowthClass(''), 2000);
+  };
+
+  const generateFood = () => {
+    const { tileCount, snake } = gameStateRef.current;
+    let newFood: { x: number; y: number };
+    do {
+      newFood = {
+        x: Math.floor(Math.random() * tileCount),
+        y: Math.floor(Math.random() * tileCount)
+      };
+    } while (snake.some(segment => segment.x === newFood.x && segment.y === newFood.y));
+    
+    gameStateRef.current.food = newFood;
+  };
+
+  const drawGame = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    const { snake, food, currentProject, gameCompleted, gridSize } = gameStateRef.current;
+    
+    // Clear canvas
+    ctx.fillStyle = '#0f0620';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Draw grid lines
+    ctx.strokeStyle = '#2a1a3a';
+    ctx.lineWidth = 0.5;
+    for (let i = 0; i <= 20; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * gridSize, 0);
+      ctx.lineTo(i * gridSize, canvas.height);
+      ctx.moveTo(0, i * gridSize);
+      ctx.lineTo(canvas.width, i * gridSize);
+      ctx.stroke();
+    }
+    
+    // Draw snake
+    snake.forEach((segment, index) => {
+      const brightness = Math.max(0.4, 1 - (index * 0.1));
+      
+      if (index === 0) {
+        ctx.fillStyle = '#e6d6ff';
+      } else {
+        ctx.fillStyle = `rgba(177, 156, 217, ${brightness})`;
+      }
+      
+      ctx.fillRect(segment.x * gridSize + 1, segment.y * gridSize + 1, gridSize - 2, gridSize - 2);
+      
+      // Add eyes to head
+      if (index === 0) {
+        ctx.fillStyle = '#1a0d2e';
+        const eyeSize = 3;
+        const headCenterX = segment.x * gridSize + gridSize / 2;
+        const headCenterY = segment.y * gridSize + gridSize / 2;
+        
+        ctx.fillRect(headCenterX - 4, headCenterY - 3, eyeSize, eyeSize);
+        ctx.fillRect(headCenterX + 1, headCenterY - 3, eyeSize, eyeSize);
+      }
+    });
+    
+    // Draw food
+    if (currentProject < projects.length && !gameCompleted) {
+      const pulseIntensity = 0.8 + 0.2 * Math.sin(Date.now() * 0.01);
+      ctx.fillStyle = `rgba(212, 181, 255, ${pulseIntensity})`;
+      ctx.fillRect(food.x * gridSize + 2, food.y * gridSize + 2, gridSize - 4, gridSize - 4);
+      
+      // Draw project symbol
+      ctx.fillStyle = '#e6d6ff';
+      ctx.font = '12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        projects[currentProject].symbol,
+        food.x * gridSize + gridSize/2,
+        food.y * gridSize + gridSize/2 + 4
+      );
+    }
+  };
+
+  const moveSnake = (newDx: number, newDy: number) => {
+    if (!gameStateRef.current.gameRunning) return;
+    
+    const { snake, food, tileCount } = gameStateRef.current;
+    const head = { x: snake[0].x + newDx, y: snake[0].y + newDy };
+    
+    // Boundary check
+    if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) return;
+    
+    // Self collision check
+    for (let segment of snake) {
+      if (head.x === segment.x && head.y === segment.y) return;
+    }
+    
+    // Valid move
+    snake.unshift(head);
+    
+    // Check food collision
+    if (head.x === food.x && head.y === food.y) {
+      const newScore = gameStateRef.current.score + 1;
+      gameStateRef.current.score = newScore;
+      setScore(newScore);
+      setSnakeLength(snake.length);
+      showGrowthEffect();
+      
+      // Show project popup
+      setCurrentProject(projects[gameStateRef.current.currentProject]);
+      setShowPopup(true);
+      gameStateRef.current.gameRunning = false;
+      
+      gameStateRef.current.currentProject++;
+      
+      if (gameStateRef.current.currentProject < projects.length) {
+        generateFood();
+      } else {
+        gameStateRef.current.gameCompleted = true;
+      }
+    } else {
+      snake.pop();
+    }
+    
+    drawGame();
+  };
+
+  const closePopup = () => {
+    setShowPopup(false);
+    
+    if (gameStateRef.current.gameCompleted) {
+      setTimeout(() => {
+        setShowVictory(true);
+      }, 500);
+    } else {
+      gameStateRef.current.gameRunning = true;
+      drawGame();
+    }
+  };
+
+  const restartGame = () => {
+    gameStateRef.current = {
+      snake: [{ x: 10, y: 10 }],
+      food: { x: 0, y: 0 },
+      score: 0,
+      currentProject: 0,
+      gameRunning: true,
+      gameCompleted: false,
+      gridSize: 20,
+      tileCount: 20
+    };
+    setScore(0);
+    setSnakeLength(1);
+    setShowVictory(false);
+    generateFood();
+    drawGame();
+  };
 
   useEffect(() => {
-    if (gameRef.current) {
-      return;
-    }
-
-    // Game configuration
-    const config: Phaser.Types.Core.GameConfig = {
-      type: Phaser.AUTO,
-      width: 900,
-      height: 650,
-      parent: 'game-container',
-      scale: {
-        mode: Phaser.Scale.FIT,
-        autoCenter: Phaser.Scale.CENTER_BOTH
-      },
-      physics: {
-        default: 'arcade',
-        arcade: {
-          gravity: { y: 350, x: 0 },
-          debug: false
-        }
-      },
-      scene: {
-        preload: preload,
-        create: create,
-        update: update
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (!gameStateRef.current.gameRunning) return;
+      
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+      }
+      
+      switch (e.key) {
+        case 'ArrowUp':
+          moveSnake(0, -1);
+          break;
+        case 'ArrowDown':
+          moveSnake(0, 1);
+          break;
+        case 'ArrowLeft':
+          moveSnake(-1, 0);
+          break;
+        case 'ArrowRight':
+          moveSnake(1, 0);
+          break;
       }
     };
 
-    // Create a new Phaser game instance
-    gameRef.current = new Phaser.Game(config);
-
-    // Game variables
-    let player: Phaser.Physics.Arcade.Sprite;
-    let platforms: Phaser.Physics.Arcade.StaticGroup;
-    let cursors: Phaser.Types.Input.Keyboard.CursorKeys;
-    let projectZones: Phaser.Physics.Arcade.StaticGroup;
-    let projectTexts: Phaser.GameObjects.Text[] = [];
-    let projectHelpText: Phaser.GameObjects.Text;
-    let jumpKeyJustPressed: boolean = false; // Track jump key press state
-
-    // Define game functions
-    function preload(this: Phaser.Scene) {
-      // Load assets with improved visuals
-      this.load.image('sky', 'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/skies/deep-space.jpg');
-      this.load.image('ground', 'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/sprites/platform.png');
-      this.load.image('project', 'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/sprites/gem.png');
-      this.load.spritesheet('dude', 'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/sprites/dude.png', 
-        { frameWidth: 32, frameHeight: 48 }
-      );
-    }
-
-    function create(this: Phaser.Scene) {
-      // Background with tiling and scrolling effect
-      const bg = this.add.tileSprite(0, 0, 900, 650, 'sky')
-        .setOrigin(0, 0)
-        .setScrollFactor(0, 0);
-      
-      // Add some ambiance with a subtle scroll effect
-      this.events.on('update', function() {
-        bg.tilePositionX += 0.1;
-      });
-
-      // Make platforms have a distinct color
-      platforms = this.physics.add.staticGroup();
-      const platformColor = 0x44aa44; // Green platforms
-      
-      // Bottom platform
-      const bottomPlatform = platforms.create(450, 630, 'ground');
-      bottomPlatform.setScale(2.2, 1).refreshBody();
-      bottomPlatform.setTint(platformColor);
-      
-      // Add other platforms with the same styling
-      const platformConfigs = [
-        { x: 650, y: 480, scaleX: 1, scaleY: 1 },
-        { x: 100, y: 400, scaleX: 1, scaleY: 1 },
-        { x: 370, y: 340, scaleX: 0.6, scaleY: 1 },
-        { x: 680, y: 250, scaleX: 0.5, scaleY: 1 },
-        { x: 70, y: 220, scaleX: 0.5, scaleY: 1 }
-      ];
-      
-      platformConfigs.forEach(config => {
-        const plat = platforms.create(config.x, config.y, 'ground');
-        if (config.scaleX !== 1 || config.scaleY !== 1) {
-          plat.setScale(config.scaleX, config.scaleY).refreshBody();
-        }
-        plat.setTint(platformColor);
-      });
-
-      // Player with particles for jump effects
-      player = this.physics.add.sprite(450, 550, 'dude');
-      player.setBounce(0.2);
-      player.setCollideWorldBounds(true);
-      player.setData('canDoubleJump', false);
-      
-      // Player animations
-      this.anims.create({
-        key: 'left',
-        frames: this.anims.generateFrameNumbers('dude', { start: 0, end: 3 }),
-        frameRate: 10,
-        repeat: -1
-      });
-
-      this.anims.create({
-        key: 'turn',
-        frames: [{ key: 'dude', frame: 4 }],
-        frameRate: 20
-      });
-
-      this.anims.create({
-        key: 'right',
-        frames: this.anims.generateFrameNumbers('dude', { start: 5, end: 8 }),
-        frameRate: 10,
-        repeat: -1
-      });
-      
-      // Animated project gems (make them pulse/glow)
-      projectZones = this.physics.add.staticGroup();
-      
-      // Discord Bot Project (left side)
-      const project1 = projectZones.create(70, 170, 'project').setScale(0.5).refreshBody();
-      project1.setData('projectId', 1);
-      project1.setTint(0x4488ff); // Blue tint for Discord Bot
-      
-      // Zone AI Project (right side)
-      const project2 = projectZones.create(680, 200, 'project').setScale(0.5).refreshBody();
-      project2.setData('projectId', 2);
-      project2.setTint(0xff44ff); // Purple tint for Zone AI
-      
-      // Add pulsing animation to project gems
-      this.tweens.add({
-        targets: [project1, project2],
-        scale: 0.6,
-        duration: 800,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.easeInOut'
-      });
-      
-      // Add text labels for projects - improved visibility
-      projectTexts.push(this.add.text(20, 130, 'Discord Bot', { 
-        fontSize: '16px', 
-        color: '#ffffff',
-        backgroundColor: '#000000',
-        padding: { x: 8, y: 4 }
-      }));
-      
-      projectTexts.push(this.add.text(630, 160, 'Zone AI', { 
-        fontSize: '16px', 
-        color: '#ffffff',
-        backgroundColor: '#000000',
-        padding: { x: 8, y: 4 }
-      }));
-      
-      // Help text at the bottom with improved styling
-      projectHelpText = this.add.text(450, 600, 'Use arrow keys to move, press SPACE near a project to view details', { 
-        fontSize: '16px', 
-        color: '#ffffff',
-        backgroundColor: '#000000',
-        padding: { x: 8, y: 4 }
-      }).setOrigin(0.5, 0.5);
-
-      // Input
-      cursors = this.input.keyboard?.createCursorKeys() || {} as Phaser.Types.Input.Keyboard.CursorKeys;
-
-      // Colliders
-      this.physics.add.collider(player, platforms);
-      
-      // Custom interaction with project zones
-      this.physics.add.overlap(
-        player, 
-        projectZones, 
-        (obj1, obj2) => {
-          const projectZone = obj2 as unknown as Phaser.GameObjects.GameObject;
-          handleProjectInteraction(undefined, projectZone);
-        }, 
-        undefined, 
-        this
-      );
-    }
-
-    function update(this: Phaser.Scene) {
-      // Track if jump key was just pressed this frame
-      jumpKeyJustPressed = Phaser.Input.Keyboard.JustDown(cursors.up!);
-      
-      // Player movement - increased movement speed
-      if (cursors.left?.isDown) {
-        player.setVelocityX(-180); // Faster horizontal movement
-        player.anims.play('left', true);
-      } else if (cursors.right?.isDown) {
-        player.setVelocityX(180); // Faster horizontal movement
-        player.anims.play('right', true);
-      } else {
-        player.setVelocityX(0);
-        player.anims.play('turn');
-      }
-
-      // Improved jumping with reliable double jump
-      if (player.body) {
-        // If touching ground, enable jumping
-        if (player.body.touching.down) {
-          player.setData('canDoubleJump', true);
-          
-          // Jump when up key is pressed
-          if (cursors.up?.isDown) {
-            player.setVelocityY(-450);
-            
-            // Flash the player briefly to indicate jump
-            this.tweens.add({
-              targets: player,
-              alpha: 0.7,
-              duration: 100,
-              yoyo: true,
-            });
-          }
-        } 
-        // Allow double jump if in air, have double jump available, and key was just pressed
-        else if (player.getData('canDoubleJump') && jumpKeyJustPressed) {
-          player.setVelocityY(-400);
-          player.setData('canDoubleJump', false);
-          
-          // Flash the player with different color for double jump
-          this.tweens.add({
-            targets: player,
-            alpha: 0.5,
-            duration: 150,
-            yoyo: true,
-          });
-        }
-      }
-    }
-
-    function handleProjectInteraction(
-      _: any, 
-      projectZone: Phaser.GameObjects.GameObject
-    ) {
-      // Display hint when near a project
-      projectHelpText.setText('Press SPACE to view project details');
-      
-      // Check for space key to interact
-      if (cursors.space?.isDown) {
-        const projectId = projectZone.getData('projectId');
-        
-        // Use the navigate function to go to the project page
-        if (projectId === 1) {
-          gameRef.current?.destroy(true);
-          navigate('/project1');
-        } else if (projectId === 2) {
-          gameRef.current?.destroy(true);
-          navigate('/project2');
-        }
-      }
-    }
-
-    // Cleanup when component unmounts
+    document.addEventListener('keydown', handleKeyPress);
+    
+    // Initialize game
+    generateFood();
+    drawGame();
+    
     return () => {
-      if (gameRef.current) {
-        gameRef.current.destroy(true);
-        gameRef.current = null;
-      }
+      document.removeEventListener('keydown', handleKeyPress);
     };
-  }, [navigate]);
+  }, []);
 
   return (
     <GameContainer>
-      <GameTitle>My Projects Adventure</GameTitle>
-      <GameDescription>
-        Discover my personal projects with my retro game
-      </GameDescription>
-      
-      <GameLayout>
-        <GameCanvasContainer ref={gameContainerRef} id="game-container" />
-        
-        <GameInstructionsPanel>
-          <ControlBox>
-            <ControlTitle>Movement Controls</ControlTitle>
-            <ControlsGrid>
-              <div></div>
-              <ControlButton>↑</ControlButton>
-              <div></div>
-              <ControlButton>←</ControlButton>
-              <ControlButton>↓</ControlButton>
-              <ControlButton>→</ControlButton>
-            </ControlsGrid>
-          </ControlBox>
-          
-          <ControlBox>
-            <ControlTitle>Action Controls</ControlTitle>
-            <ControlsGrid>
-              <ControlButton>SPACE</ControlButton>
-            </ControlsGrid>
-          </ControlBox>
-          
-          <FeatureBox>
-            <FeatureIcon><i className="fas fa-gamepad"></i></FeatureIcon>
-            <FeatureTitle>Platform Gameplay</FeatureTitle>
-            <FeatureDescription>Jump between platforms to reach each project marker in this 2D game world.</FeatureDescription>
-          </FeatureBox>
-        </GameInstructionsPanel>
-      </GameLayout>
+      <GameWrapper>
+        <NokiaHeader>CHEMS-EDDOHA'S PORTFOLIO</NokiaHeader>
+        <ScoreDisplay>Projects Collected: {score}/5</ScoreDisplay>
+        <GrowthMessage className={growthClass}>🐍 Snake grew longer! +1 segment</GrowthMessage>
+        <GameCanvas ref={canvasRef} width="400" height="300" />
+        <Instructions>
+          🐍 Use arrow keys to move step-by-step • Collect all 5 projects to win!<br />
+          Each project reveals key information about my work<br />
+          <strong>Snake Length: {snakeLength}</strong>
+        </Instructions>
+      </GameWrapper>
+
+      <ProjectPopup show={showPopup}>
+        {currentProject && (
+          <>
+            <h3>{currentProject.name}</h3>
+            <p>{currentProject.description}</p>
+            <TechStack>{currentProject.tech}</TechStack>
+            <CloseButton onClick={closePopup}>
+              {gameStateRef.current.currentProject >= projects.length ? 'Complete Portfolio!' : 'Continue Game'}
+            </CloseButton>
+          </>
+        )}
+      </ProjectPopup>
+
+      <VictoryScreen show={showVictory}>
+        <h2>🎉 Mission Complete!</h2>
+        <p>You've explored all my projects!</p>
+        <p>Ready to learn more about my work?</p>
+        <p><strong>Final Snake Length: {snakeLength} segments</strong></p>
+        <RestartButton onClick={restartGame}>Play Again</RestartButton>
+        <RestartButton onClick={() => window.open('mailto:chems.ennajari@gmail.com', '_blank')}>
+          Contact Me
+        </RestartButton>
+      </VictoryScreen>
     </GameContainer>
   );
 };
