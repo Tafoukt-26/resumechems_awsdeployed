@@ -85,6 +85,55 @@ const GameSection = styled.div`
   align-items: center;
 `;
 
+const MobileControls = styled.div<{ $isLight: boolean }>`
+  display: none;
+  margin-top: 20px;
+  
+  @media (max-width: 768px) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    width: 150px;
+    height: 150px;
+  }
+`;
+
+const ControlButton = styled.button<{ $isLight: boolean; $position: string }>`
+  background: ${props => props.$isLight ? '#CDC1FF' : '#b19cd9'};
+  border: 2px solid ${props => props.$isLight ? '#7C3AED' : '#e6d6ff'};
+  color: ${props => props.$isLight ? '#7C3AED' : '#1a0d2e'};
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-family: 'Orbitron', monospace;
+  
+  ${props => {
+    switch(props.$position) {
+      case 'up': return 'grid-column: 2; grid-row: 1;';
+      case 'left': return 'grid-column: 1; grid-row: 2;';
+      case 'right': return 'grid-column: 3; grid-row: 2;';
+      case 'down': return 'grid-column: 2; grid-row: 3;';
+      default: return '';
+    }
+  }}
+  
+  &:active {
+    transform: scale(0.95);
+    background: ${props => props.$isLight ? '#7C3AED' : '#e6d6ff'};
+    color: ${props => props.$isLight ? '#F5EFFF' : '#1a0d2e'};
+  }
+  
+  &:hover {
+    opacity: 0.8;
+  }
+`;
+
 
 
 const GameWrapper = styled.div<{ $isLight: boolean }>`
@@ -534,6 +583,23 @@ const GameWorld = () => {
     }
   };
 
+  const handleMobileControl = (direction: string) => {
+    switch (direction) {
+      case 'up':
+        moveSnake(0, -1);
+        break;
+      case 'down':
+        moveSnake(0, 1);
+        break;
+      case 'left':
+        moveSnake(-1, 0);
+        break;
+      case 'right':
+        moveSnake(1, 0);
+        break;
+    }
+  };
+
   const restartGame = () => {
     gameStateRef.current = {
       snake: [{ x: 10, y: 7 }], // Start within canvas bounds
@@ -637,6 +703,14 @@ const GameWorld = () => {
             <p>Press right arrow key</p>
           </div>
         </InstructionItem>
+
+        <InstructionItem $isLight={isLightMode}>
+          <span>📱</span>
+          <div>
+            <strong>MOBILE CONTROLS</strong>
+            <p>Touch controls appear on mobile devices</p>
+          </div>
+        </InstructionItem>
       </InstructionsPanel>
 
       <GameSection>
@@ -649,6 +723,37 @@ const GameWorld = () => {
             <strong>Snake Length: {snakeLength} segments</strong>
           </Instructions>
         </GameWrapper>
+        
+        <MobileControls $isLight={isLightMode}>
+          <ControlButton 
+            $isLight={isLightMode} 
+            $position="up" 
+            onClick={() => handleMobileControl('up')}
+          >
+            ↑
+          </ControlButton>
+          <ControlButton 
+            $isLight={isLightMode} 
+            $position="left" 
+            onClick={() => handleMobileControl('left')}
+          >
+            ←
+          </ControlButton>
+          <ControlButton 
+            $isLight={isLightMode} 
+            $position="right" 
+            onClick={() => handleMobileControl('right')}
+          >
+            →
+          </ControlButton>
+          <ControlButton 
+            $isLight={isLightMode} 
+            $position="down" 
+            onClick={() => handleMobileControl('down')}
+          >
+            ↓
+          </ControlButton>
+        </MobileControls>
       </GameSection>
 
       <ProjectPopup show={showPopup} $isLight={isLightMode}>
