@@ -379,9 +379,10 @@ const AboutMe: React.FC = () => {
           <CategoryTitle>Programming Languages</CategoryTitle>
           <SkillList>
             <SkillItem>Python</SkillItem>
+            <SkillItem>TypeScript</SkillItem>
+            <SkillItem>JavaScript</SkillItem>
             <SkillItem>C</SkillItem>
             <SkillItem>Java</SkillItem>
-            <SkillItem>JavaScript</SkillItem>
             <SkillItem>HTML/CSS</SkillItem>
             <SkillItem>SQL/NoSQL</SkillItem>
             <SkillItem>R</SkillItem>
@@ -392,42 +393,61 @@ const AboutMe: React.FC = () => {
         <SkillCategory>
           <CategoryTitle>Technologies and Tools</CategoryTitle>
           <SkillList>
-            <SkillItem>Visual Studio</SkillItem>
-            <SkillItem>Linux</SkillItem>
-            <SkillItem>SQL</SkillItem>
-            <SkillItem>GIT</SkillItem>
-            <SkillItem>Office 360 Suite</SkillItem>
-            <SkillItem>Next.js</SkillItem>
+            <SkillItem>Next.js 14/15</SkillItem>
+            <SkillItem>React 19</SkillItem>
             <SkillItem>Node.js</SkillItem>
-            <SkillItem>React</SkillItem>
-            <SkillItem>Tailwind CSS</SkillItem>
+            <SkillItem>Express.js</SkillItem>
+            <SkillItem>Firebase</SkillItem>
             <SkillItem>Firestore</SkillItem>
+            <SkillItem>MongoDB</SkillItem>
+            <SkillItem>Tailwind CSS</SkillItem>
+            <SkillItem>Framer Motion</SkillItem>
+            <SkillItem>Visual Studio Code</SkillItem>
+            <SkillItem>Linux</SkillItem>
+            <SkillItem>GIT</SkillItem>
           </SkillList>
         </SkillCategory>
         
         <SkillCategory>
-          <CategoryTitle>Other Skills</CategoryTitle>
+          <CategoryTitle>AI & Data Science</CategoryTitle>
           <SkillList>
-            <SkillItem>Algorithms</SkillItem>
-            <SkillItem>Data Manipulation</SkillItem>
-            <SkillItem>Model Refinement and Deployment</SkillItem>
+            <SkillItem>Machine Learning</SkillItem>
+            <SkillItem>Multi-Agent Architecture</SkillItem>
+            <SkillItem>Model Context Protocol (MCP)</SkillItem>
+            <SkillItem>OpenAI GPT-4 Integration</SkillItem>
             <SkillItem>Open Source LLM Models</SkillItem>
-            <SkillItem>RAG</SkillItem>
+            <SkillItem>RAG (Retrieval-Augmented Generation)</SkillItem>
+            <SkillItem>Natural Language Processing</SkillItem>
+            <SkillItem>Data Analytics & Visualization</SkillItem>
+            <SkillItem>Pattern Recognition</SkillItem>
           </SkillList>
         </SkillCategory>
         
         <SkillCategory>
-          <CategoryTitle>APIs and Libraries</CategoryTitle>
+          <CategoryTitle>Libraries & UI Components</CategoryTitle>
           <SkillList>
-            <SkillItem>Moodle API (Python)</SkillItem>
+            <SkillItem>TanStack Query</SkillItem>
+            <SkillItem>Radix UI</SkillItem>
+            <SkillItem>shadcn/ui</SkillItem>
+            <SkillItem>Recharts</SkillItem>
+            <SkillItem>Chart.js</SkillItem>
             <SkillItem>Discord.py</SkillItem>
+            <SkillItem>Pandas</SkillItem>
+            <SkillItem>PyPDF2</SkillItem>
+            <SkillItem>Multiprocessing</SkillItem>
+          </SkillList>
+        </SkillCategory>
+        
+        <SkillCategory>
+          <CategoryTitle>APIs & External Services</CategoryTitle>
+          <SkillList>
             <SkillItem>OpenAI API</SkillItem>
+            <SkillItem>Planifium API</SkillItem>
             <SkillItem>Google Cloud Vision</SkillItem>
             <SkillItem>Mathpix</SkillItem>
             <SkillItem>Wolfram Alpha</SkillItem>
-            <SkillItem>PyPDF2</SkillItem>
-            <SkillItem>Pandas</SkillItem>
-            <SkillItem>Multiprocessing</SkillItem>
+            <SkillItem>Moodle API</SkillItem>
+            <SkillItem>REST APIs</SkillItem>
           </SkillList>
         </SkillCategory>
       </SkillGrid>
