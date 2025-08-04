@@ -85,15 +85,28 @@ const PageTitle = styled.h1`
   position: relative;
   display: inline-block;
   text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: auto;
   
   @media (max-width: 768px) {
     font-size: 2rem;
     text-align: center;
+    letter-spacing: 0.8px;
+    line-height: 1.1;
   }
   
   @media (max-width: 480px) {
     font-size: 1.6rem;
     letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+  
+  /* Chrome-specific font improvements */
+  @supports (-webkit-appearance: none) and (not (-webkit-overflow-scrolling: touch)) {
+    font-weight: 600;
+    letter-spacing: 0.8px;
   }
   
   @media (min-width: 768px) {

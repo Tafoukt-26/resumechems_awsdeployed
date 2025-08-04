@@ -270,18 +270,32 @@ body {
 
 /* Chrome-specific fixes to match Safari rendering */
 @supports (-webkit-appearance: none) and (not (-webkit-overflow-scrolling: touch)) {
-  /* Chrome-specific flexbox fixes */
+  /* Chrome-specific font rendering to match Safari */
   * {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-  }
-  
-  /* Ensure consistent font rendering in Chrome */
-  body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "kern" 1;
     text-rendering: optimizeLegibility;
+    font-kerning: auto;
+    font-variant-ligatures: common-ligatures;
+  }
+  
+  /* Force Safari-like font rendering in Chrome */
+  body {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility !important;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  
+  /* Improve text sharpness in Chrome */
+  h1, h2, h3, h4, h5, h6, p, span, div {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
   }
   
   /* Fix Chrome's different flexbox behavior */
@@ -290,6 +304,11 @@ body {
     -webkit-flex-shrink: 0;
     flex-shrink: 0;
   }
+  
+  /* Chrome spacing adjustments to match Safari's compact layout */
+  div, section, header, main {
+    line-height: 1.5 !important;
+  }
 }
 
 /* Cross-browser consistency fixes */
@@ -297,9 +316,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
 }
 
-/* Ensure consistent spacing across browsers */
+/* Chrome-specific adjustments for Safari-like spacing */
 @media screen and (max-width: 768px) {
   /* Chrome tends to handle flexbox gap differently */
   [style*="gap:"] {
@@ -311,5 +331,62 @@ body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+  }
+  
+  /* Force Chrome to use Safari-like line heights */
+  p, li, span {
+    line-height: 1.4 !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+  }
+}
+
+/* Force Chrome to match Safari's compact rendering */
+@media screen and (max-width: 768px) {
+  /* Reduce Chrome's default spacing to match Safari */
+  div[style*="padding"] {
+    padding: calc(var(--original-padding, 20px) * 0.9) !important;
+  }
+  
+  div[style*="margin"] {
+    margin: calc(var(--original-margin, 20px) * 0.9) !important;
+  }
+}
+
+/* Final Chrome adjustments for Safari-like quality */
+@supports (-webkit-appearance: none) and (not (-webkit-overflow-scrolling: touch)) {
+  /* Force Chrome to use Safari-like font metrics */
+  body, html {
+    font-synthesis: none !important;
+    -webkit-locale: "en-US" !important;
+    font-stretch: normal !important;
+    font-style: normal !important;
+  }
+  
+  /* Make Chrome text as crisp as Safari */
+  * {
+    -webkit-font-feature-settings: "kern" 1, "liga" 1, "calt" 1 !important;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1 !important;
+    -webkit-text-stroke: 0.01em transparent !important;
+  }
+  
+  /* Chrome-specific spacing to match Safari's compactness */
+  @media (max-width: 768px) {
+    h1, h2, h3 {
+      margin-top: calc(1em * 0.8) !important;
+      margin-bottom: calc(0.5em * 0.8) !important;
+    }
+    
+    p {
+      margin-bottom: calc(1em * 0.8) !important;
+    }
+    
+    div {
+      padding-top: calc(var(--padding-top, 1em) * 0.85) !important;
+      padding-bottom: calc(var(--padding-bottom, 1em) * 0.85) !important;
+    }
   }
 }
