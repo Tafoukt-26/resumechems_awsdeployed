@@ -115,16 +115,6 @@ const ContactInfo = styled.div`
   flex-wrap: wrap;
   gap: 15px;
   margin-bottom: 30px;
-  justify-content: center;
-  
-  @media (max-width: 768px) {
-    justify-content: center;
-    gap: 10px;
-  }
-  
-  @media (min-width: 768px) {
-    justify-content: flex-start;
-  }
 `;
 
 const ContactItem = styled.div`
@@ -135,23 +125,6 @@ const ContactItem = styled.div`
   border-radius: 6px;
   transition: transform 0.2s;
   color: white;
-  font-size: 14px;
-  
-  @media (max-width: 768px) {
-    font-size: 13px;
-    padding: 8px 12px;
-  }
-  
-  @media (max-width: 480px) {
-    font-size: 12px;
-    padding: 6px 10px;
-    
-    &:nth-child(1), &:nth-child(2), &:nth-child(3) {
-      flex: 1;
-      justify-content: center;
-      min-width: calc(50% - 5px);
-    }
-  }
   
   &:hover {
     transform: translateY(-2px);
@@ -160,10 +133,6 @@ const ContactItem = styled.div`
   i {
     margin-right: 10px;
     color: white;
-    
-    @media (max-width: 480px) {
-      margin-right: 6px;
-    }
   }
 `;
 
