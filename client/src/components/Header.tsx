@@ -14,6 +14,8 @@ const HeaderContainer = styled.header`
   box-shadow: var(--shadow-soft);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
+  width: 100%;
+  box-sizing: border-box;
 `;
 
 const HeaderContent = styled.div`

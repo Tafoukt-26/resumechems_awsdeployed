@@ -32,12 +32,21 @@ const ProfileSection = styled.div`
   background-color: var(--color-accent);
   border-radius: 10px;
   box-shadow: var(--shadow-soft);
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
   
   @media (min-width: 768px) {
     -webkit-flex-direction: row;
     flex-direction: row;
     -webkit-align-items: flex-start;
     align-items: flex-start;
+  }
+  
+  @media (max-width: 768px) {
+    margin-bottom: 40px;
+    padding: 20px;
   }
 `;
 
@@ -205,13 +214,18 @@ const SkillCategory = styled.div`
   max-width: calc(25% - 15px);
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
   
   @media (max-width: 1200px) {
     max-width: calc(50% - 10px);
+    min-width: 200px;
   }
   
   @media (max-width: 768px) {
     max-width: 100%;
+    min-width: 100%;
+    margin-bottom: 15px;
   }
   
   &:hover {
@@ -249,6 +263,8 @@ const LanguageContainer = styled.div`
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
   margin-top: 30px;
+  width: 100%;
+  box-sizing: border-box;
   
   @media (max-width: 768px) {
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -311,14 +327,20 @@ const HobbySection = styled.div`
 `;
 
 const HobbyContainer = styled.div`
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 20px;
+  -webkit-justify-content: center;
   justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
   
   @media (max-width: 768px) {
     gap: 15px;
+    -webkit-justify-content: center;
     justify-content: center;
   }
   
@@ -381,11 +403,16 @@ const HobbyCard = styled.div`
 `;
 
 const SocialLinks = styled.div`
+  display: -webkit-flex;
   display: flex;
   margin-top: 15px;
+  -webkit-justify-content: center;
   justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
   
   @media (min-width: 768px) {
+    -webkit-justify-content: flex-start;
     justify-content: flex-start;
   }
 `;
