@@ -60,6 +60,21 @@ const PageTitle = styled.h1`
   text-transform: uppercase;
   position: relative;
   display: inline-block;
+  text-align: center;
+  
+  @media (max-width: 768px) {
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+  @media (min-width: 768px) {
+    text-align: left;
+  }
   
   &::after {
     content: '';
@@ -79,6 +94,20 @@ const ProfileDesc = styled.p`
   margin-bottom: 20px;
   font-family: 'Georgia', serif;
   letter-spacing: 0.3px;
+  text-align: center;
+  
+  @media (max-width: 768px) {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 1rem;
+  }
+  
+  @media (min-width: 768px) {
+    text-align: left;
+  }
 `;
 
 const ContactInfo = styled.div`
@@ -86,6 +115,16 @@ const ContactInfo = styled.div`
   flex-wrap: wrap;
   gap: 15px;
   margin-bottom: 30px;
+  justify-content: center;
+  
+  @media (max-width: 768px) {
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  @media (min-width: 768px) {
+    justify-content: flex-start;
+  }
 `;
 
 const ContactItem = styled.div`
@@ -96,6 +135,23 @@ const ContactItem = styled.div`
   border-radius: 6px;
   transition: transform 0.2s;
   color: white;
+  font-size: 14px;
+  
+  @media (max-width: 768px) {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+    padding: 6px 10px;
+    
+    &:nth-child(1), &:nth-child(2), &:nth-child(3) {
+      flex: 1;
+      justify-content: center;
+      min-width: calc(50% - 5px);
+    }
+  }
   
   &:hover {
     transform: translateY(-2px);
@@ -104,6 +160,10 @@ const ContactItem = styled.div`
   i {
     margin-right: 10px;
     color: white;
+    
+    @media (max-width: 480px) {
+      margin-right: 6px;
+    }
   }
 `;
 
@@ -117,6 +177,15 @@ const SectionTitle = styled.h2`
   font-weight: 600;
   letter-spacing: 1px;
   font-family: 'Trebuchet MS', sans-serif;
+  
+  @media (max-width: 768px) {
+    font-size: 1.8rem;
+    margin: 30px 0 15px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 1.6rem;
+  }
   
   &::after {
     content: '';
@@ -189,6 +258,16 @@ const LanguageContainer = styled.div`
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
   margin-top: 30px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
 `;
 
 const LanguageCard = styled.div`
@@ -245,6 +324,16 @@ const HobbyContainer = styled.div`
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 20px;
+  justify-content: center;
+  
+  @media (max-width: 768px) {
+    gap: 15px;
+    justify-content: center;
+  }
+  
+  @media (max-width: 480px) {
+    gap: 10px;
+  }
 `;
 
 const HobbyCard = styled.div`
@@ -258,6 +347,17 @@ const HobbyCard = styled.div`
   border-top-width: 3px;
   border-top-style: solid;
   
+  @media (max-width: 768px) {
+    width: 130px;
+    padding: 15px;
+  }
+  
+  @media (max-width: 480px) {
+    width: calc(50% - 5px);
+    min-width: 120px;
+    padding: 12px;
+  }
+  
   &:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-medium);
@@ -267,16 +367,36 @@ const HobbyCard = styled.div`
   i {
     font-size: 2rem;
     margin-bottom: 15px;
+    
+    @media (max-width: 768px) {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    
+    @media (max-width: 480px) {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
   }
   
   p {
     font-weight: 500;
+    font-size: 14px;
+    
+    @media (max-width: 480px) {
+      font-size: 13px;
+    }
   }
 `;
 
 const SocialLinks = styled.div`
   display: flex;
   margin-top: 15px;
+  justify-content: center;
+  
+  @media (min-width: 768px) {
+    justify-content: flex-start;
+  }
 `;
 
 const LinkedInButton = styled.a`
