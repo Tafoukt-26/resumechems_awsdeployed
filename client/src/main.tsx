@@ -29,8 +29,7 @@ function fixLinkedInBrowserLayout() {
     document.body.style.maxWidth = '100%';
     document.body.style.overflowX = 'hidden';
     
-    // Add "Open in Safari" button for LinkedIn popup
-    addOpenInSafariButton();
+
     
     // Force layout recalculation multiple times
     setTimeout(() => {
@@ -47,53 +46,7 @@ function fixLinkedInBrowserLayout() {
   }
 }
 
-// Add "Open in Safari" button for LinkedIn users
-function addOpenInSafariButton() {
-  // Don't add multiple buttons
-  if (document.getElementById('open-in-safari-btn')) return;
-  
-  const button = document.createElement('div');
-  button.id = 'open-in-safari-btn';
-  button.innerHTML = `
-    <div style="
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 10000;
-      background: #0A66C2;
-      color: white;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      border: 2px solid white;
-    ">
-      🌍 Open in Safari
-    </div>
-  `;
-  
-  button.onclick = function() {
-    const currentUrl = window.location.href;
-    // This will prompt the user to open in Safari
-    window.open(currentUrl, '_blank');
-  };
-  
-  document.body.appendChild(button);
-  
-  // Auto-hide after 10 seconds
-  setTimeout(() => {
-    if (button.parentNode) {
-      button.style.transition = 'opacity 0.5s';
-      button.style.opacity = '0';
-      setTimeout(() => {
-        button.remove();
-      }, 500);
-    }
-  }, 10000);
-}
+
 
 // Run the fix when DOM is ready
 if (document.readyState === 'loading') {
