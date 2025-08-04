@@ -26,11 +26,21 @@ const HeaderContent = styled.div`
   padding: 0 20px;
   max-width: 1200px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
   
   @media (max-width: 768px) {
     -webkit-flex-direction: column;
     flex-direction: column;
     gap: 15px;
+  }
+  
+  /* LinkedIn browser specific overrides */
+  .linkedin-context & {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
   }
 `;
 

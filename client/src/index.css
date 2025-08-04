@@ -213,6 +213,9 @@ body {
   /* Force proper rendering in LinkedIn's browser */
   -webkit-text-size-adjust: none !important;
   text-size-adjust: none !important;
+  width: 100vw !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
 }
 
 .linkedin-context * {
@@ -220,4 +223,47 @@ body {
   -webkit-transform: translateZ(0) !important;
   transform: translateZ(0) !important;
   -webkit-font-smoothing: antialiased !important;
+  box-sizing: border-box !important;
+}
+
+/* More aggressive LinkedIn browser fixes */
+.linkedin-context header,
+.linkedin-context main,
+.linkedin-context div,
+.linkedin-context section {
+  width: 100% !important;
+  max-width: 100% !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+
+/* Force proper flexbox behavior in LinkedIn browser */
+.linkedin-context [style*="display: flex"],
+.linkedin-context [style*="display:-webkit-flex"] {
+  -webkit-flex-wrap: wrap !important;
+  flex-wrap: wrap !important;
+  -webkit-flex-shrink: 1 !important;
+  flex-shrink: 1 !important;
+}
+
+/* Universal fallback for any embedded browser context */
+@media screen and (max-width: 768px) {
+  /* Apply fixes for any potential in-app browser */
+  html {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* Force all containers to respect mobile width */
+  div, section, header, main, article {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
 }

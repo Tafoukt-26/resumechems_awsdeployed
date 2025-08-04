@@ -8,6 +8,16 @@ const AboutContainer = styled.div`
   margin: 0 auto;
   padding: 40px 20px;
   color: var(--color-text);
+  width: 100%;
+  box-sizing: border-box;
+  
+  /* LinkedIn browser specific overrides */
+  .linkedin-context & {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px 10px !important;
+  }
 `;
 
 const ProfileSection = styled.div`
