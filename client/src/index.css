@@ -169,3 +169,55 @@
     outline: none;
   }
 }
+
+/* Fixes for LinkedIn in-app browser and iframe contexts */
+html {
+  width: 100% !important;
+  height: 100% !important;
+  overflow-x: hidden !important;
+}
+
+body {
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* Force proper layout in embedded contexts */
+#root {
+  width: 100% !important;
+  min-height: 100vh !important;
+  display: block !important;
+}
+
+/* LinkedIn in-app browser specific fixes */
+@media screen and (max-width: 768px) {
+  /* Force recalculation of layout */
+  * {
+    -webkit-transform: translate3d(0,0,0) !important;
+    transform: translate3d(0,0,0) !important;
+  }
+  
+  /* Ensure proper viewport handling */
+  html, body {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Specific styles for LinkedIn context */
+.linkedin-context {
+  /* Force proper rendering in LinkedIn's browser */
+  -webkit-text-size-adjust: none !important;
+  text-size-adjust: none !important;
+}
+
+.linkedin-context * {
+  /* Ensure all elements render properly */
+  -webkit-transform: translateZ(0) !important;
+  transform: translateZ(0) !important;
+  -webkit-font-smoothing: antialiased !important;
+}
