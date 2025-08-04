@@ -94,7 +94,6 @@ function addOpenInSafariButton() {
     }
   }, 10000);
 }
-}
 
 // Run the fix when DOM is ready
 if (document.readyState === 'loading') {
