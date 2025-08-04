@@ -106,11 +106,66 @@
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   body {
     @apply font-sans antialiased;
     background-color: var(--color-background);
     color: var(--color-text);
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Safari-specific fixes */
+@supports (-webkit-appearance: none) {
+  /* Fix flexbox issues in Safari */
+  .safari-flex-fix {
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+  }
+  
+  /* Fix sticky positioning in Safari */
+  .safari-sticky-fix {
+    position: -webkit-sticky;
+    position: sticky;
+  }
+  
+  /* Fix viewport height in Safari mobile */
+  .safari-vh-fix {
+    min-height: -webkit-fill-available;
+  }
+  
+  /* Fix transform and transition issues */
+  * {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
+
+/* Additional mobile Safari fixes */
+@media screen and (max-width: 768px) {
+  body {
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+  }
+  
+  /* Prevent zoom on form inputs in Safari iOS */
+  input, select, textarea, button {
+    font-size: 16px !important;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  
+  /* Fix button styles for Safari */
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    outline: none;
   }
 }

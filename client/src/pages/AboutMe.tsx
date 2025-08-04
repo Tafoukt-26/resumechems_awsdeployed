@@ -11,8 +11,11 @@ const AboutContainer = styled.div`
 `;
 
 const ProfileSection = styled.div`
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-align-items: center;
   align-items: center;
   margin-bottom: 60px;
   padding: 30px;
@@ -21,7 +24,9 @@ const ProfileSection = styled.div`
   box-shadow: var(--shadow-soft);
   
   @media (min-width: 768px) {
+    -webkit-flex-direction: row;
     flex-direction: row;
+    -webkit-align-items: flex-start;
     align-items: flex-start;
   }
 `;
@@ -168,10 +173,13 @@ const SectionTitle = styled.h2`
 `;
 
 const SkillGrid = styled.div`
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 30px;
+  -webkit-justify-content: space-between;
   justify-content: space-between;
 `;
 
@@ -181,9 +189,12 @@ const SkillCategory = styled.div`
   padding: 20px;
   box-shadow: var(--shadow-soft);
   transition: transform 0.3s, box-shadow 0.3s;
+  -webkit-flex: 1;
   flex: 1;
   min-width: 220px;
   max-width: calc(25% - 15px);
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
   
   @media (max-width: 1200px) {
     max-width: calc(50% - 10px);
@@ -194,6 +205,7 @@ const SkillCategory = styled.div`
   }
   
   &:hover {
+    -webkit-transform: translateY(-5px);
     transform: translateY(-5px);
     box-shadow: var(--shadow-medium);
   }

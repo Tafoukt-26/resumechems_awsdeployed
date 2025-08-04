@@ -7,21 +7,28 @@ const HeaderContainer = styled.header`
   background-color: var(--color-background);
   border-bottom: 1px solid var(--color-border);
   padding: 20px 0;
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 100;
   box-shadow: var(--shadow-soft);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 `;
 
 const HeaderContent = styled.div`
+  display: -webkit-flex;
   display: flex;
+  -webkit-justify-content: space-between;
   justify-content: space-between;
+  -webkit-align-items: center;
   align-items: center;
   padding: 0 20px;
   max-width: 1200px;
   margin: 0 auto;
   
   @media (max-width: 768px) {
+    -webkit-flex-direction: column;
     flex-direction: column;
     gap: 15px;
   }
@@ -57,13 +64,16 @@ const Logo = styled.div`
 `;
 
 const Nav = styled.nav`
+  display: -webkit-flex;
   display: flex;
   gap: 10px;
   
   @media (max-width: 768px) {
     gap: 5px;
     width: 100%;
+    -webkit-justify-content: center;
     justify-content: center;
+    -webkit-flex-wrap: wrap;
     flex-wrap: wrap;
   }
 `;
