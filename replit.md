@@ -36,6 +36,14 @@ An innovative interactive portfolio website that transforms professional project
 
 ## Recent Changes
 
+### January 22, 2025
+- **Updated CV Documents**: Replaced both English and French CV files with latest A25 versions
+  - Updated graduation date to August 2025 (from May 2025)
+  - Added Multi-Agent Chatbot Research Project experience (May 2025 - Present)
+  - Enhanced technical skills section with latest technologies: TypeScript, Next.js, Model Context Protocol (MCP)
+  - Updated project descriptions and work timeline
+  - CV download links now serve current resume versions automatically
+
 ### January 20, 2025
 - **Added Multi-Agent Chatbot (University Research Project)**: Created comprehensive project showcase for modular AI-powered academic assistant
   - Built detailed Project5.tsx component with pluggable architecture features
