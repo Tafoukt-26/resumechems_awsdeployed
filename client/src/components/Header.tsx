@@ -326,7 +326,7 @@ const Header = () => {
     };
   }, []);
   
-  const isProjectActive = location.pathname === '/project1' || location.pathname === '/project2' || location.pathname === '/project3' || location.pathname === '/project4' || location.pathname === '/project5';
+  const isProjectActive = location.pathname === '/project1' || location.pathname === '/project2' || location.pathname === '/project3' || location.pathname === '/project4' || location.pathname === '/project5' || location.pathname === '/project6';
   
   return (
     <HeaderContainer>
@@ -388,6 +388,12 @@ const Header = () => {
                   onClick={closeDropdown}
                 >
                   Multi-Agent Chatbot
+                </DropdownItem>
+                <DropdownItem 
+                  to="/project6" 
+                  onClick={closeDropdown}
+                >
+                  CV Tailor Pro
                 </DropdownItem>
               </DropdownMenu>
             </DropdownContainer>
@@ -470,6 +476,15 @@ const Header = () => {
                   }}
                 >
                   Multi-Agent Chatbot
+                </NavLink>
+                <NavLink 
+                  to="/project6" 
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileProjectsDropdownOpen(false);
+                  }}
+                >
+                  CV Tailor Pro
                 </NavLink>
               </MobileDropdownMenu>
             </MobileDropdownContainer>
