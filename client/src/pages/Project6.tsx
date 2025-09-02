@@ -297,17 +297,7 @@ const Project6 = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            A sophisticated document optimization platform that transforms generic CVs and cover letters into 
-            perfectly tailored job application materials. Using advanced AI algorithms and human-like content 
-            generation, the system analyzes job descriptions and creates customized documents that pass AI 
-            detection while maximizing application success rates.
-          </p>
-          <p>
-            <strong>AI Detection Avoidance Technology:</strong> Built with custom humanization algorithms that 
-            introduce natural variations, inconsistent formatting, and authentic writing patterns. The system 
-            employs multiple text processing techniques including phrase variations, natural typos, narrative 
-            elements, and structural diversity to ensure generated content appears genuinely human-written 
-            and bypasses automated AI detection systems.
+            This project presents an AI-powered job application optimization system that automatically tailors CVs and cover letters to specific job requirements. The platform utilizes advanced natural language processing to analyze job descriptions and generate personalized application materials with human-like writing patterns. The system incorporates anti-detection algorithms that produce authentic content variations, ensuring generated documents bypass automated screening tools. Preliminary results demonstrate improved application success rates through targeted document optimization and enhanced candidate-job matching capabilities.
           </p>
         </ProjectDescription>
 
