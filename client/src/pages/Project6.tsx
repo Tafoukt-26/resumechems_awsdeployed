@@ -297,7 +297,13 @@ const Project6 = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            This project presents an AI-powered job application optimization system that automatically tailors CVs and cover letters to specific job requirements. The platform utilizes advanced natural language processing to analyze job descriptions and generate personalized application materials with human-like writing patterns. The system incorporates anti-detection algorithms that produce authentic content variations, ensuring generated documents bypass automated screening tools. Preliminary results demonstrate improved application success rates through targeted document optimization and enhanced candidate-job matching capabilities.
+            This project presents an <strong>AI-powered job application optimization system</strong> that automatically tailors CVs and cover letters to specific job requirements. The platform utilizes advanced natural language processing to analyze job descriptions and generate personalized application materials with human-like writing patterns.
+          </p>
+          <p>
+            The system incorporates <strong>anti-detection algorithms</strong> that produce authentic content variations, ensuring generated documents bypass automated screening tools while maintaining professional quality and relevance.
+          </p>
+          <p>
+            Preliminary results demonstrate <strong>improved application success rates</strong> through targeted document optimization and enhanced candidate-job matching capabilities, providing measurable value for job seekers in competitive markets.
           </p>
         </ProjectDescription>
 
