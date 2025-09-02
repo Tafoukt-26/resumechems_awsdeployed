@@ -297,13 +297,13 @@ const Project6 = () => {
       <ProjectContent>
         <ProjectDescription>
           <p>
-            This project presents an <strong>AI-powered job application optimization system</strong> that automatically tailors CVs and cover letters to specific job requirements. The platform utilizes advanced natural language processing to analyze job descriptions and generate personalized application materials with human-like writing patterns.
+            This project presents a <strong>comprehensive AI-powered job application optimization system</strong> that automatically tailors CVs and cover letters to specific job requirements while providing detailed analytics for career development. The platform utilizes advanced natural language processing to analyze job descriptions and generate personalized application materials with human-like writing patterns.
           </p>
           <p>
-            The system incorporates <strong>anti-detection algorithms</strong> that produce authentic content variations, ensuring generated documents bypass automated screening tools while maintaining professional quality and relevance.
+            Beyond document generation, the system includes an <strong>intelligent Analytics engine</strong> that provides match score calculations, requirements analysis (met vs missing), improvement recommendations, and prioritized action items for career advancement. This transforms the tool from a simple document generator into a complete job application analyzer.
           </p>
           <p>
-            Preliminary results demonstrate <strong>improved application success rates</strong> through targeted document optimization and enhanced candidate-job matching capabilities, providing measurable value for job seekers in competitive markets.
+            The system incorporates <strong>anti-detection algorithms</strong> that produce authentic content variations, ensuring generated documents bypass automated screening tools while the analytics provide actionable insights for long-term career development and strategic job targeting.
           </p>
         </ProjectDescription>
 
@@ -312,6 +312,9 @@ const Project6 = () => {
           <FeatureList>
             <FeatureItem>Multi-step processing workflow with drag-and-drop CV upload</FeatureItem>
             <FeatureItem>AI-powered content optimization with Anthropic Claude integration</FeatureItem>
+            <FeatureItem>Comprehensive Analytics engine with match score calculation</FeatureItem>
+            <FeatureItem>Requirements analysis showing met vs missing job criteria</FeatureItem>
+            <FeatureItem>Improvement recommendations with prioritized action items</FeatureItem>
             <FeatureItem>Advanced humanization algorithms for AI detection avoidance</FeatureItem>
             <FeatureItem>Professional PDF generation with custom styling</FeatureItem>
             <FeatureItem>Real-time processing status with progress visualization</FeatureItem>
@@ -348,11 +351,17 @@ const Project6 = () => {
       </TechStack>
 
       <CoreArchitecture>
-        <SectionTitle>Intelligent Document Processing Engine</SectionTitle>
+        <SectionTitle>Intelligent Document Processing & Analytics Engine</SectionTitle>
         <p>
           I architected and developed a comprehensive document optimization system built on advanced AI-powered 
           analysis and generation. The multi-step processing pipeline analyzes uploaded CVs, extracts key skills 
-          and experiences, and cross-references them with job requirements to create perfectly tailored application documents.
+          and experiences, and cross-references them with job requirements to create perfectly tailored application 
+          documents alongside detailed career analytics.
+        </p>
+        <p>
+          The system generates comprehensive analytics including match score calculations, requirements analysis 
+          (met vs missing criteria), improvement recommendations, and prioritized career development action items. 
+          This transforms the platform from document generation into strategic career planning.
         </p>
         <p>
           Advanced humanization algorithms ensure all generated content appears naturally written, incorporating 
