@@ -343,7 +343,6 @@ const Project6 = () => {
             <FeatureItem>Generates professional PDF documents for download</FeatureItem>
             <FeatureItem>Offers real-time editing capabilities</FeatureItem>
             <FeatureItem>Multi-language support (English and French)</FeatureItem>
-            <FeatureItem>AI detection avoidance with human-like writing</FeatureItem>
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
