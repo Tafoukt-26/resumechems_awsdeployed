@@ -329,7 +329,7 @@ const Project6 = () => {
             The application <strong>uploads and analyzes your CV</strong> (PDF or Word documents), reads job descriptions and requirements, creates customized cover letters using AI, and provides job match analytics and recommendations. It generates professional PDF documents for download with real-time editing capabilities.
           </p>
           <p>
-            This transforms the tedious process of customizing job applications into a <strong>fast, intelligent, and professional experience</strong> that gives job seekers a real competitive advantage in today's market.
+            The AI generation system <strong>does not hallucinate or fabricate information</strong>, ensuring complete accuracy and authenticity in all generated content. It exclusively draws from the <strong>relevant experiences, skills, and qualifications</strong> provided in the user's uploaded CV, maintaining truthfulness while optimizing presentation for each specific job opportunity.
           </p>
         </ProjectDescription>
 
