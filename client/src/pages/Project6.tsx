@@ -284,7 +284,10 @@ const Screenshot = styled.img`
 `;
 
 const TryWebsiteButton = styled.a`
-  display: inline-block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
   color: white;
   padding: 16px 32px;
@@ -295,8 +298,7 @@ const TryWebsiteButton = styled.a`
   font-family: 'Nunito Sans', sans-serif;
   transition: all 0.3s ease;
   box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
-  margin-top: 30px;
-  position: relative;
+  z-index: 2;
   overflow: hidden;
   
   &:before {
@@ -311,7 +313,7 @@ const TryWebsiteButton = styled.a`
   }
   
   &:hover {
-    transform: translateY(-3px);
+    transform: translate(-50%, -50%) translateY(-3px);
     box-shadow: 0 12px 30px rgba(139, 92, 246, 0.6);
     background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
     text-decoration: none;
@@ -323,7 +325,7 @@ const TryWebsiteButton = styled.a`
   }
   
   &:active {
-    transform: translateY(-1px);
+    transform: translate(-50%, -50%) translateY(-1px);
   }
 `;
 
@@ -486,22 +488,20 @@ const Project6 = () => {
 
       <ScreenshotSection>
         <SectionTitle>Try CV Tailor Pro</SectionTitle>
-        <p>Here's what you'll see when you enter the website:</p>
         
         <ScreenshotContainer>
           <Screenshot 
             src={websiteScreenshot} 
             alt="CV Tailor Pro Interface - Upload CV step showing drag and drop functionality"
           />
+          <TryWebsiteButton 
+            href="https://cv-tailor-pro-Tahazak.replit.app" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
+            Let's Try the Website
+          </TryWebsiteButton>
         </ScreenshotContainer>
-        
-        <TryWebsiteButton 
-          href="https://cv-tailor-pro-Tahazak.replit.app" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >
-          Let's Try the Website
-        </TryWebsiteButton>
       </ScreenshotSection>
 
     </ProjectContainer>
