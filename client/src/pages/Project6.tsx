@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import websiteScreenshot from '@assets/image_1757973464671.png';
 
 const ProjectContainer = styled.div`
   max-width: 1200px;
@@ -256,6 +257,76 @@ const StepDescription = styled.p`
   line-height: 1.5;
 `;
 
+const ScreenshotSection = styled.div`
+  margin-top: 50px;
+  text-align: center;
+`;
+
+const ScreenshotContainer = styled.div`
+  position: relative;
+  max-width: 900px;
+  margin: 30px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+`;
+
+const Screenshot = styled.img`
+  width: 100%;
+  height: auto;
+  display: block;
+`;
+
+const TryWebsiteButton = styled.a`
+  display: inline-block;
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Nunito Sans', sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+  margin-top: 30px;
+  position: relative;
+  overflow: hidden;
+  
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.6);
+    background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+    text-decoration: none;
+    color: white;
+    
+    &:before {
+      left: 100%;
+    }
+  }
+  
+  &:active {
+    transform: translateY(-1px);
+  }
+`;
+
 const BenefitsSection = styled.div`
   margin-top: 50px;
 `;
@@ -413,6 +484,25 @@ const Project6 = () => {
         </UsageSteps>
       </ApplicationSection>
 
+      <ScreenshotSection>
+        <SectionTitle>Try CV Tailor Pro</SectionTitle>
+        <p>Here's what you'll see when you enter the website:</p>
+        
+        <ScreenshotContainer>
+          <Screenshot 
+            src={websiteScreenshot} 
+            alt="CV Tailor Pro Interface - Upload CV step showing drag and drop functionality"
+          />
+        </ScreenshotContainer>
+        
+        <TryWebsiteButton 
+          href="https://cv-tailor-pro-Tahazak.replit.app" 
+          target="_blank" 
+          rel="noopener noreferrer"
+        >
+          Let's Try the Website
+        </TryWebsiteButton>
+      </ScreenshotSection>
 
     </ProjectContainer>
   );
