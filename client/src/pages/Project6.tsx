@@ -56,24 +56,28 @@ const ButtonContainer = styled.div`
   }
 `;
 
-const StatusBadge = styled.div<{ $isDark?: boolean }>`
+const TestProjectButton = styled.a`
   display: inline-block;
-  background: ${props => props.$isDark 
-    ? 'linear-gradient(135deg, #2d1b69 0%, #4c1d95 100%)' 
-    : 'linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%)'
-  };
-  color: ${props => props.$isDark ? '#c4b5fd' : '#7c3aed'};
-  border: ${props => props.$isDark 
-    ? '1px solid rgba(196, 181, 253, 0.2)' 
-    : '1px solid rgba(124, 58, 237, 0.2)'
-  };
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  color: white;
   padding: 12px 24px;
   border-radius: 25px;
+  text-decoration: none;
   font-size: 16px;
   font-weight: 600;
+  font-family: 'Nunito Sans', sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
   min-width: 140px;
   text-align: center;
-  cursor: default;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.6);
+    background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+    text-decoration: none;
+    color: white;
+  }
 `;
 
 const BackgroundPattern = styled.div`
@@ -306,7 +310,13 @@ const Project6 = () => {
         </ProjectSubtitle>
         
         <ButtonContainer>
-          <StatusBadge>Production Ready</StatusBadge>
+          <TestProjectButton 
+            href="https://cv-tailor-pro-Tahazak.replit.app" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
+            Test the Project
+          </TestProjectButton>
         </ButtonContainer>
       </ProjectHeader>
 
