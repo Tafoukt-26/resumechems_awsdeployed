@@ -206,67 +206,83 @@ const TechTag = styled.span`
   }
 `;
 
-const CoreArchitecture = styled.div`
+const ApplicationSection = styled.div`
   margin-top: 50px;
 `;
 
-const CodeSection = styled.div`
-  background-color: var(--color-accent);
+const UsageSteps = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+`;
+
+const StepCard = styled.div`
+  background: var(--color-accent);
+  padding: 25px;
+  border-radius: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 20px;
-  margin: 20px 0;
-  overflow-x: auto;
+  text-align: center;
 `;
 
-const CodeHeader = styled.div`
+const StepNumber = styled.div`
+  background: var(--color-primary);
+  color: var(--color-button-text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 auto 15px;
+`;
+
+const StepTitle = styled.h4`
+  font-size: 1.1rem;
+  color: var(--color-heading);
+  margin-bottom: 10px;
+  font-family: 'Playfair Display', serif;
+`;
+
+const StepDescription = styled.p`
+  color: var(--color-text);
   font-size: 14px;
-  color: var(--color-text);
-  margin-bottom: 15px;
-  font-weight: 600;
-`;
-
-const CodeBlock = styled.pre`
-  margin: 0;
-  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-  font-size: 13px;
   line-height: 1.5;
-  color: var(--color-text);
-  white-space: pre-wrap;
-  word-break: break-word;
 `;
 
-const ProgressSection = styled.div`
+const BenefitsSection = styled.div`
   margin-top: 50px;
 `;
 
-const ProgressGrid = styled.div`
+const BenefitsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
   margin-top: 30px;
 `;
 
-const ProgressColumn = styled.div`
+const BenefitColumn = styled.div`
   background: var(--color-accent);
   padding: 25px;
   border-radius: 10px;
   border: 1px solid var(--color-border);
 `;
 
-const ProgressTitle = styled.h4`
+const BenefitTitle = styled.h4`
   font-size: 1.2rem;
   color: var(--color-heading);
   margin-bottom: 15px;
   font-family: 'Playfair Display', serif;
 `;
 
-const ProgressList = styled.ul`
+const BenefitList = styled.ul`
   list-style-type: none;
   margin: 0;
 `;
 
-const ProgressItem = styled.li`
+const BenefitItem = styled.li`
   margin-bottom: 12px;
   padding: 8px 0;
   color: var(--color-text);
@@ -285,40 +301,39 @@ const Project6 = () => {
         <BackgroundPattern />
         <ProjectTitle>CV Tailor Pro</ProjectTitle>
         <ProjectSubtitle>
-          AI-powered job application document optimizer with human-like content generation - 
-          intelligently tailors CVs and cover letters to match specific job requirements
+          Smart web application that helps job seekers customize their CVs and create personalized cover letters 
+          for specific job applications using AI technology to analyze and generate tailored documents
         </ProjectSubtitle>
         
         <ButtonContainer>
-          <StatusBadge>Active Development</StatusBadge>
+          <StatusBadge>Production Ready</StatusBadge>
         </ButtonContainer>
       </ProjectHeader>
 
       <ProjectContent>
         <ProjectDescription>
           <p>
-            This project presents a <strong>comprehensive AI-powered job application optimization system</strong> that automatically tailors CVs and cover letters to specific job requirements while providing detailed analytics for career development. The platform utilizes advanced natural language processing to analyze job descriptions and generate personalized application materials with human-like writing patterns.
+            CV Tailor Pro is a <strong>smart web application</strong> that helps job seekers customize their CVs and create personalized cover letters for specific job applications. The app uses AI technology to analyze your existing CV against any job posting and generates tailored documents that match what employers are looking for.
           </p>
           <p>
-            Beyond document generation, the system includes an <strong>intelligent Analytics engine</strong> that provides match score calculations, requirements analysis (met vs missing), improvement recommendations, and prioritized action items for career advancement. This transforms the tool from a simple document generator into a complete job application analyzer.
+            The application <strong>uploads and analyzes your CV</strong> (PDF or Word documents), reads job descriptions and requirements, creates customized cover letters using AI, and provides job match analytics and recommendations. It generates professional PDF documents for download with real-time editing capabilities.
           </p>
           <p>
-            The system incorporates <strong>anti-detection algorithms</strong> that produce authentic content variations, ensuring generated documents bypass automated screening tools while the analytics provide actionable insights for long-term career development and strategic job targeting.
+            This transforms the tedious process of customizing job applications into a <strong>fast, intelligent, and professional experience</strong> that gives job seekers a real competitive advantage in today's market.
           </p>
         </ProjectDescription>
 
         <ProjectFeatures>
-          <SectionTitle>Key Features</SectionTitle>
+          <SectionTitle>Main Features</SectionTitle>
           <FeatureList>
-            <FeatureItem>Multi-step processing workflow with drag-and-drop CV upload</FeatureItem>
-            <FeatureItem>AI-powered content optimization with Anthropic Claude integration</FeatureItem>
-            <FeatureItem>Comprehensive Analytics engine with match score calculation</FeatureItem>
-            <FeatureItem>Requirements analysis showing met vs missing job criteria</FeatureItem>
-            <FeatureItem>Improvement recommendations with prioritized action items</FeatureItem>
-            <FeatureItem>Advanced humanization algorithms for AI detection avoidance</FeatureItem>
-            <FeatureItem>Professional PDF generation with custom styling</FeatureItem>
-            <FeatureItem>Real-time processing status with progress visualization</FeatureItem>
-            <FeatureItem>Multiple document formats support (PDF/DOCX)</FeatureItem>
+            <FeatureItem>Uploads and analyzes your CV (PDF or Word documents)</FeatureItem>
+            <FeatureItem>Reads job descriptions and requirements</FeatureItem>
+            <FeatureItem>Creates customized cover letters using AI</FeatureItem>
+            <FeatureItem>Provides job match analytics and recommendations</FeatureItem>
+            <FeatureItem>Generates professional PDF documents for download</FeatureItem>
+            <FeatureItem>Offers real-time editing capabilities</FeatureItem>
+            <FeatureItem>Multi-language support (English and French)</FeatureItem>
+            <FeatureItem>AI detection avoidance with human-like writing</FeatureItem>
           </FeatureList>
         </ProjectFeatures>
       </ProjectContent>
@@ -326,123 +341,120 @@ const Project6 = () => {
       <TechStack>
         <TechTitle>Technology Stack</TechTitle>
         <TechTags>
-          <TechTag>React 18</TechTag>
+          <TechTag>React</TechTag>
           <TechTag>TypeScript</TechTag>
           <TechTag>Vite</TechTag>
-          <TechTag>Express.js</TechTag>
-          <TechTag>Anthropic Claude API</TechTag>
-          <TechTag>AI Content Generation</TechTag>
-          <TechTag>Document Processing</TechTag>
-          <TechTag>Human-like Text Generation</TechTag>
-          <TechTag>AI Detection Avoidance</TechTag>
           <TechTag>Tailwind CSS</TechTag>
           <TechTag>shadcn/ui</TechTag>
+          <TechTag>Wouter</TechTag>
           <TechTag>React Query</TechTag>
-          <TechTag>Zod Validation</TechTag>
-          <TechTag>PDFKit</TechTag>
+          <TechTag>React Hook Form</TechTag>
+          <TechTag>Zod</TechTag>
+          <TechTag>Tiptap Editor</TechTag>
+          <TechTag>Express.js</TechTag>
           <TechTag>Multer</TechTag>
-          <TechTag>File Processing</TechTag>
-          <TechTag>PDF/DOCX Parsing</TechTag>
-          <TechTag>PostgreSQL</TechTag>
+          <TechTag>PDFKit</TechTag>
           <TechTag>Drizzle ORM</TechTag>
-          <TechTag>Professional Document Design</TechTag>
-          <TechTag>REST API Architecture</TechTag>
+          <TechTag>PostgreSQL</TechTag>
+          <TechTag>pdf-parse</TechTag>
+          <TechTag>mammoth</TechTag>
+          <TechTag>Anthropic Claude API</TechTag>
+          <TechTag>AI Detection Avoidance</TechTag>
         </TechTags>
       </TechStack>
 
-      <CoreArchitecture>
-        <SectionTitle>Intelligent Document Processing & Analytics Engine</SectionTitle>
+      <ApplicationSection>
+        <SectionTitle>How to Use the Application</SectionTitle>
+        <UsageSteps>
+          <StepCard>
+            <StepNumber>1</StepNumber>
+            <StepTitle>Upload Your CV</StepTitle>
+            <StepDescription>
+              Drag and drop or select your CV file (PDF or Word format). Maximum file size: 10MB. 
+              The system extracts and analyzes your experience, skills, and background.
+            </StepDescription>
+          </StepCard>
+          
+          <StepCard>
+            <StepNumber>2</StepNumber>
+            <StepTitle>Enter Job Details</StepTitle>
+            <StepDescription>
+              Input the job title you're applying for, add the company name, paste the complete job description, 
+              and optionally add specific key skills mentioned in the posting.
+            </StepDescription>
+          </StepCard>
+          
+          <StepCard>
+            <StepNumber>3</StepNumber>
+            <StepTitle>AI Processing</StepTitle>
+            <StepDescription>
+              The system analyzes your CV against the job requirements, generates a personalized cover letter, 
+              creates detailed job match analytics, and shows real-time progress during processing.
+            </StepDescription>
+          </StepCard>
+          
+          <StepCard>
+            <StepNumber>4</StepNumber>
+            <StepTitle>Review & Download</StepTitle>
+            <StepDescription>
+              Review your generated cover letter, edit content using the built-in rich text editor, 
+              view detailed analytics about your job match, and download professional PDF documents.
+            </StepDescription>
+          </StepCard>
+        </UsageSteps>
+      </ApplicationSection>
+
+      <ApplicationSection>
+        <SectionTitle>AI Integration</SectionTitle>
         <p>
-          I architected and developed a comprehensive document optimization system built on advanced AI-powered 
-          analysis and generation. The multi-step processing pipeline analyzes uploaded CVs, extracts key skills 
-          and experiences, and cross-references them with job requirements to create perfectly tailored application 
-          documents alongside detailed career analytics.
+          The application utilizes <strong>Anthropic Claude API (claude-3-7-sonnet-20250219)</strong> as the main AI engine that 
+          analyzes CV content and job descriptions, generates personalized cover letters, creates job match analytics, 
+          and provides improvement recommendations. It supports both English and French languages with AI detection 
+          avoidance through custom algorithms to make generated content appear human-written.
         </p>
         <p>
-          The system generates comprehensive analytics including match score calculations, requirements analysis 
-          (met vs missing criteria), improvement recommendations, and prioritized career development action items. 
-          This transforms the platform from document generation into strategic career planning.
+          Additional services include language detection that automatically detects content language for proper formatting, 
+          ensuring a seamless experience regardless of the user's preferred language.
         </p>
-        <p>
-          Advanced humanization algorithms ensure all generated content appears naturally written, incorporating 
-          authentic writing patterns, subtle variations, and natural imperfections that help content bypass AI 
-          detection systems. Modular architecture enables seamless integration of new AI models, document formats, 
-          and optimization strategies without system-wide changes.
-        </p>
+      </ApplicationSection>
 
-        <CodeSection>
-          <CodeHeader>Advanced document processing with AI-powered optimization</CodeHeader>
-          <CodeBlock>{`export class DocumentProcessor {
-  private anthropicService: AnthropicService
-  private humanizationEngine: HumanizationEngine
-  private pdfGenerator: PDFGenerator
-  private textExtractor: TextExtractor
+      <BenefitsSection>
+        <SectionTitle>What the App Brings to the World</SectionTitle>
+        <BenefitsGrid>
+          <BenefitColumn>
+            <BenefitTitle>For Job Seekers</BenefitTitle>
+            <BenefitList>
+              <BenefitItem><strong>Time Saving</strong> - Eliminates hours of manual cover letter writing</BenefitItem>
+              <BenefitItem><strong>Better Job Matching</strong> - Shows exactly how well you fit a specific role</BenefitItem>
+              <BenefitItem><strong>Professional Quality</strong> - Creates polished, employer-ready documents</BenefitItem>
+              <BenefitItem><strong>Skill Gap Analysis</strong> - Identifies what skills you need to develop</BenefitItem>
+              <BenefitItem><strong>Competitive Advantage</strong> - Tailored applications perform better than generic ones</BenefitItem>
+            </BenefitList>
+          </BenefitColumn>
 
-  async processApplication(applicationId: number): Promise<ProcessingResult> {
-    // 1. Extract and analyze original CV content
-    const cvContent = await this.textExtractor.extractText(originalCV)
-    
-    // 2. Generate tailored CV with AI optimization
-    const tailoredContent = await this.anthropicService.generateTailoredCV(
-      cvContent, jobTitle, companyName, jobDescription, keySkills
-    )
-    
-    // 3. Apply humanization algorithms for AI detection avoidance
-    const humanizedContent = this.humanizationEngine.humanizeText(tailoredContent.content)
-    
-    // 4. Generate professional PDF with custom styling
-    const pdfBuffer = await this.pdfGenerator.createPDF(humanizedContent, {
-      documentType: 'cv',
-      title: \`\${jobTitle} - Tailored CV\`
-    })
-    
-    // 5. Create cover letter with matching optimization
-    const coverLetter = await this.generateCoverLetter(cvContent, jobDetails)
-    
-    return { tailoredCV: pdfBuffer, coverLetter, highlights }
-  }
-}`}</CodeBlock>
-        </CodeSection>
-      </CoreArchitecture>
+          <BenefitColumn>
+            <BenefitTitle>For the Job Market</BenefitTitle>
+            <BenefitList>
+              <BenefitItem><strong>Reduced Application Noise</strong> - Better-matched applications mean less time wasted for recruiters</BenefitItem>
+              <BenefitItem><strong>Improved Hiring Quality</strong> - More relevant candidates apply for appropriate roles</BenefitItem>
+              <BenefitItem><strong>Career Development Support</strong> - Helps people understand skill requirements better</BenefitItem>
+              <BenefitItem><strong>Accessibility</strong> - Makes professional application writing accessible to everyone</BenefitItem>
+            </BenefitList>
+          </BenefitColumn>
 
-      <ProgressSection>
-        <SectionTitle>Development Progress</SectionTitle>
-        <ProgressGrid>
-          <ProgressColumn>
-            <ProgressTitle>Completed Features</ProgressTitle>
-            <ProgressList>
-              <ProgressItem>Multi-format document upload and processing (PDF/DOCX)</ProgressItem>
-              <ProgressItem>AI-powered CV and cover letter generation with Claude integration</ProgressItem>
-              <ProgressItem>Advanced humanization engine with multiple text processing techniques</ProgressItem>
-              <ProgressItem>Professional PDF generation with custom styling and typography</ProgressItem>
-              <ProgressItem>Real-time processing status with animated progress indicators</ProgressItem>
-              <ProgressItem>Responsive web interface with dark/light theme support</ProgressItem>
-              <ProgressItem>Comprehensive form validation and error handling</ProgressItem>
-            </ProgressList>
-          </ProgressColumn>
-
-          <ProgressColumn>
-            <ProgressTitle>In Progress</ProgressTitle>
-            <ProgressList>
-              <ProgressItem>Enhanced template library with industry-specific designs</ProgressItem>
-              <ProgressItem>Advanced analytics dashboard for optimization tracking</ProgressItem>
-              <ProgressItem>Batch processing capabilities for multiple applications</ProgressItem>
-              <ProgressItem>Integration with popular job boards and application systems</ProgressItem>
-              <ProgressItem>Mobile-responsive document preview and editing</ProgressItem>
-            </ProgressList>
-          </ProgressColumn>
-
-          <ProgressColumn>
-            <ProgressTitle>Most Impactful Next Steps</ProgressTitle>
-            <ProgressList>
-              <ProgressItem><strong>Enterprise Integration</strong> - Direct API integration with major job boards and ATS systems</ProgressItem>
-              <ProgressItem><strong>ML-Powered Analytics</strong> - Success rate tracking and optimization suggestions based on application outcomes</ProgressItem>
-              <ProgressItem><strong>Advanced Personalization</strong> - Industry-specific templates and writing style adaptation</ProgressItem>
-              <ProgressItem><strong>Collaborative Features</strong> - Multi-user workspaces and document sharing capabilities</ProgressItem>
-            </ProgressList>
-          </ProgressColumn>
-        </ProgressGrid>
-      </ProgressSection>
+          <BenefitColumn>
+            <BenefitTitle>Key Benefits Summary</BenefitTitle>
+            <BenefitList>
+              <BenefitItem>Save hours on each job application</BenefitItem>
+              <BenefitItem>Increase interview callback rates</BenefitItem>
+              <BenefitItem>Understand exactly what employers want</BenefitItem>
+              <BenefitItem>Get actionable career development advice</BenefitItem>
+              <BenefitItem>Create professional-quality documents instantly</BenefitItem>
+              <BenefitItem>Fast, modern web technology with secure document processing</BenefitItem>
+            </BenefitList>
+          </BenefitColumn>
+        </BenefitsGrid>
+      </BenefitsSection>
 
     </ProjectContainer>
   );
