@@ -413,57 +413,6 @@ const Project6 = () => {
         </UsageSteps>
       </ApplicationSection>
 
-      <ApplicationSection>
-        <SectionTitle>AI Integration</SectionTitle>
-        <p>
-          The application utilizes <strong>Anthropic Claude API (claude-3-7-sonnet-20250219)</strong> as the main AI engine that 
-          analyzes CV content and job descriptions, generates personalized cover letters, creates job match analytics, 
-          and provides improvement recommendations. It supports both English and French languages with AI detection 
-          avoidance through custom algorithms to make generated content appear human-written.
-        </p>
-        <p>
-          Additional services include language detection that automatically detects content language for proper formatting, 
-          ensuring a seamless experience regardless of the user's preferred language.
-        </p>
-      </ApplicationSection>
-
-      <BenefitsSection>
-        <SectionTitle>What the App Brings to the World</SectionTitle>
-        <BenefitsGrid>
-          <BenefitColumn>
-            <BenefitTitle>For Job Seekers</BenefitTitle>
-            <BenefitList>
-              <BenefitItem><strong>Time Saving</strong> - Eliminates hours of manual cover letter writing</BenefitItem>
-              <BenefitItem><strong>Better Job Matching</strong> - Shows exactly how well you fit a specific role</BenefitItem>
-              <BenefitItem><strong>Professional Quality</strong> - Creates polished, employer-ready documents</BenefitItem>
-              <BenefitItem><strong>Skill Gap Analysis</strong> - Identifies what skills you need to develop</BenefitItem>
-              <BenefitItem><strong>Competitive Advantage</strong> - Tailored applications perform better than generic ones</BenefitItem>
-            </BenefitList>
-          </BenefitColumn>
-
-          <BenefitColumn>
-            <BenefitTitle>For the Job Market</BenefitTitle>
-            <BenefitList>
-              <BenefitItem><strong>Reduced Application Noise</strong> - Better-matched applications mean less time wasted for recruiters</BenefitItem>
-              <BenefitItem><strong>Improved Hiring Quality</strong> - More relevant candidates apply for appropriate roles</BenefitItem>
-              <BenefitItem><strong>Career Development Support</strong> - Helps people understand skill requirements better</BenefitItem>
-              <BenefitItem><strong>Accessibility</strong> - Makes professional application writing accessible to everyone</BenefitItem>
-            </BenefitList>
-          </BenefitColumn>
-
-          <BenefitColumn>
-            <BenefitTitle>Key Benefits Summary</BenefitTitle>
-            <BenefitList>
-              <BenefitItem>Save hours on each job application</BenefitItem>
-              <BenefitItem>Increase interview callback rates</BenefitItem>
-              <BenefitItem>Understand exactly what employers want</BenefitItem>
-              <BenefitItem>Get actionable career development advice</BenefitItem>
-              <BenefitItem>Create professional-quality documents instantly</BenefitItem>
-              <BenefitItem>Fast, modern web technology with secure document processing</BenefitItem>
-            </BenefitList>
-          </BenefitColumn>
-        </BenefitsGrid>
-      </BenefitsSection>
 
     </ProjectContainer>
   );
