@@ -523,38 +523,6 @@ export class ChatOrchestrator {
         </CodeBlock>
       </FeatureSection>
 
-      <ProgressSection>
-        <ProgressCard $isDark={isDark}>
-          <ProgressTitle $isDark={isDark}>Completed Features</ProgressTitle>
-          <ProgressList $isDark={isDark}>
-            <li>Core conversational AI with GPT-4 integration</li>
-            <li>Real-time course search and program exploration</li>
-            <li>Advanced schedule conflict detection</li>
-            <li>Responsive chat interface with persistent state</li>
-            <li>Multi-language support and entity extraction</li>
-          </ProgressList>
-        </ProgressCard>
-
-        <ProgressCard $isDark={isDark}>
-          <ProgressTitle $isDark={isDark}>In Progress</ProgressTitle>
-          <ProgressList $isDark={isDark}>
-            <li>Enhanced calendar integration with external systems</li>
-            <li>Advanced analytics for academic planning insights</li>
-            <li>Mobile app development for cross-platform access</li>
-            <li>Integration with additional university databases</li>
-          </ProgressList>
-        </ProgressCard>
-
-        <ProgressCard $isDark={isDark}>
-          <ProgressTitle $isDark={isDark}>Most Impactful Next Steps</ProgressTitle>
-          <ProgressList $isDark={isDark}>
-            <li>University System Integration - Direct registration and transcript integration</li>
-            <li>Predictive Academic Analytics - ML models for optimal course sequencing</li>
-            <li>Collaborative Features - Shared planning sessions and peer reviews</li>
-            <li>AI-powered degree completion planning</li>
-          </ProgressList>
-        </ProgressCard>
-      </ProgressSection>
     </ProjectContainer>
   );
 };
