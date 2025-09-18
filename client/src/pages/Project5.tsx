@@ -354,13 +354,13 @@ const Project5: React.FC = () => {
 
       <ProjectContent>
         <ProjectDescription>
-          <p>
-            A <strong>plug-and-play AI framework</strong> that evolved from university-specific needs into a knowledge-agnostic solution. The agent-based architecture enables complete customization of knowledge sources, response formats, and conversation flows across any domain.
-          </p>
-          
-          <p>
-            <strong>Model Context Protocol (MCP) Integration:</strong> Built on the open MCP standard that standardizes AI-system interactions with external tools and data sources. MCP acts as a universal translator, enabling seamless communication between AI models and various systems. Our implementation leverages MCP to create robust, scalable connections between multiple AI agents and external knowledge bases, delivering enhanced contextual understanding and task performance.
-          </p>
+          <ul>
+            <li><strong>Easy to use:</strong> Drop into any app without changes</li>
+            <li><strong>Works anywhere:</strong> Started for universities, now fits any topic</li>
+            <li><strong>Fully customizable:</strong> Change data sources, chat style, and responses</li>
+            <li><strong>Smart connections:</strong> Uses MCP standard to link AI agents with different systems</li>
+            <li><strong>Better performance:</strong> Multiple agents work together for smarter answers</li>
+          </ul>
 
           <TechStackContainer>
             <TechTitle>Technology Stack</TechTitle>
