@@ -1,0 +1,350 @@
+Here's a comprehensive prompt you can give to an AI agent with code access:
+
+---
+
+# 🔐 Portfolio Website GitHub Preparation Prompt
+
+**Please perform the following security audit and preparation steps to make my portfolio website ready for GitHub. Execute each step carefully and report your findings.**
+
+---
+
+## **STEP 1: Project Analysis & Sensitive Information Audit**
+
+Scan all files in this project and identify:
+
+1. **Hardcoded Credentials:**
+   - API keys (look for patterns like: `sk-`, `api_key=`, `apiKey:`, `API_KEY`)
+   - Database connection strings (MongoDB, PostgreSQL, MySQL URLs)
+   - Secret tokens or authentication tokens
+   - Email/SMTP credentials (passwords, app passwords)
+   - OAuth client secrets
+   - Encryption keys
+   - Any strings that look like: `xxxxx-xxxxx-xxxxx-xxxxx`
+
+2. **Configuration Files:**
+   - Check all `.env`, `.env.local`, `config.js`, `config.py`, `settings.py` files
+   - Look in `main.py`, `app.py`, `server.js`, `index.js` files
+   - Examine any database configuration files
+
+3. **Provide a report** listing:
+   - **File path** where sensitive data was found
+   - **Line number**
+   - **Type of sensitive data** (e.g., "API Key", "Database URL")
+   - **First 5 characters** only (e.g., "sk-12..." for safety)
+
+---
+
+## **STEP 2: Refactor Code to Use Environment Variables**
+
+For **each sensitive value** you found:
+
+1. **Replace the hardcoded value** with environment variable syntax:
+   
+   **Python:**
+   ```python
+   import os
+   
+   # Replace this:
+   # api_key = "sk-1234567890abcdef"
+   
+   # With this:
+   api_key = os.getenv('OPENAI_API_KEY')
+   # or
+   api_key = os.environ.get('OPENAI_API_KEY')
+   ```
+
+   **JavaScript/Node.js:**
+   ```javascript
+   // Replace this:
+   // const apiKey = "sk-1234567890abcdef";
+   
+   // With this:
+   const apiKey = process.env.OPENAI_API_KEY;
+   ```
+
+2. **Keep track** of all environment variable names you create
+
+3. **Test that the code still works** (if possible, verify imports and syntax)
+
+---
+
+## **STEP 3: Create .gitignore File**
+
+Create a file named **`.gitignore`** in the root directory with this content:
+
+```plaintext
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+*.env
+
+# Replit specific
+.replit
+.config/
+.upm/
+.cache/
+replit.nix
+.breakpoints
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.npm
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Build files
+dist/
+build/
+*.log
+logs/
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Uploaded files (if applicable)
+uploads/
+media/
+
+# Misc
+.history/
+```
+
+**After creating the file, confirm it exists in the root directory.**
+
+---
+
+## **STEP 4: Create .env.example File**
+
+Create a file named **`.env.example`** in the root directory containing **all** environment variables needed (with placeholder values):
+
+```plaintext
+# .env.example - Copy this to .env and fill in your actual values
+
+# API Keys
+OPENAI_API_KEY=your_openai_api_key_here
+GOOGLE_API_KEY=your_google_api_key_here
+
+# Database
+DATABASE_URL=your_database_connection_string_here
+DB_NAME=your_database_name
+
+# Email/SMTP
+EMAIL_USER=your_email@example.com
+EMAIL_PASSWORD=your_email_app_password_here
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+
+# Application Secrets
+SECRET_KEY=your_secret_key_here
+JWT_SECRET=your_jwt_secret_here
+
+# External Services
+STRIPE_SECRET_KEY=your_stripe_secret_key_here
+STRIPE_PUBLIC_KEY=your_stripe_public_key_here
+
+# Application Settings
+PORT=3000
+NODE_ENV=development
+DEBUG=false
+```
+
+**Customize this based on the environment variables YOU created in Step 2.**
+
+---
+
+## **STEP 5: Create/Update README.md**
+
+Create or update a **`README.md`** file with this template (customize the placeholders):
+
+```markdown
+# Portfolio Website
+
+A modern, responsive portfolio website showcasing my projects and skills.
+
+## 🚀 Features
+
+- [List key features of your portfolio]
+- Responsive design
+- Interactive UI
+- Contact form
+- [Add more features]
+
+## 🛠️ Technologies Used
+
+- **Frontend:** [HTML, CSS, JavaScript, React, etc.]
+- **Backend:** [Python/Flask, Node.js/Express, etc.]
+- **Database:** [MongoDB, PostgreSQL, SQLite, etc.]
+- **Deployment:** Replit
+
+## 📦 Installation & Setup
+
+### Prerequisites
+
+- [Python 3.x / Node.js version]
+- [Any other requirements]
+
+### Steps
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/portfolio-website.git
+   cd portfolio-website
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   # For Python
+   pip install -r requirements.txt
+   
+   # For Node.js
+   npm install
+   ```
+
+3. **Set up environment variables:**
+   - Copy `.env.example` to `.env`
+   - Fill in your actual API keys and credentials
+   ```bash
+   cp .env.example .env
+   ```
+
+4. **Run the application:**
+   ```bash
+   # Your run command here
+   python main.py
+   # or
+   npm start
+   ```
+
+5. **Open in browser:**
+   ```
+   http://localhost:PORT
+   ```
+
+## 🔐 Environment Variables
+
+This project requires the following environment variables. See `.env.example` for the complete list:
+
+- `OPENAI_API_KEY` - Your OpenAI API key
+- `DATABASE_URL` - Database connection string
+- [Add all required variables]
+
+## 🌐 Live Demo
+
+[Portfolio Website](https://resume-chems.replit.app/)
+
+## 📝 License
+
+MIT License - feel free to use this project for your own portfolio!
+
+## 📧 Contact
+
+Your Name - your.email@example.com
+
+Project Link: [https://github.com/YOUR_USERNAME/portfolio-website](https://github.com/YOUR_USERNAME/portfolio-website)
+```
+
+---
+
+## **STEP 6: Security Audit Checklist**
+
+Before finishing, verify and confirm:
+
+✅ **All sensitive data removed from code:**
+- [ ] No API keys hardcoded in any `.py`, `.js`, `.html` files
+- [ ] No database credentials in code
+- [ ] No passwords or tokens visible
+- [ ] All sensitive values replaced with `os.getenv()` or `process.env`
+
+✅ **Files created:**
+- [ ] `.gitignore` file exists in root directory
+- [ ] `.env.example` file exists with all required variables (placeholder values only)
+- [ ] `README.md` file exists with setup instructions
+
+✅ **Environment variable usage:**
+- [ ] All environment variables have descriptive names (UPPERCASE_WITH_UNDERSCORES)
+- [ ] Code properly imports and uses environment variables
+- [ ] No syntax errors introduced during refactoring
+
+✅ **Additional checks:**
+- [ ] No `.env` file will be committed (it's in `.gitignore`)
+- [ ] `.env.example` has NO real values (only placeholders)
+- [ ] Comments in code don't reveal sensitive information
+- [ ] No backup files with sensitive data (`.bak`, `.old`, etc.)
+
+---
+
+## **STEP 7: Additional Recommendations**
+
+1. **Create a requirements.txt (Python) or package.json (Node.js)** if not already present
+2. **Add a LICENSE file** (suggest MIT License for open source)
+3. **Scan for any commented-out code** that might contain old API keys
+4. **Check for console.log() or print()** statements that might log sensitive data
+5. **Review any external file references** (uploaded files, images with metadata)
+
+---
+
+## **STEP 8: Final Report**
+
+Provide a summary report with:
+
+1. **Number of sensitive items found** and refactored
+2. **List of all environment variables** created
+3. **Files modified** during the process
+4. **Any warnings or issues** that need manual review
+5. **Confirmation** that all checklist items are complete
+6. **List of exact environment variable names** I need to add to Replit Secrets
+
+---
+
+## **IMPORTANT NOTES:**
+
+- **DO NOT** delete or modify the actual sensitive values - I'll need them to add to Replit Secrets
+- **DO NOT** create an actual `.env` file - that stays local/on Replit only
+- **BE THOROUGH** - check every file, even HTML files might have API keys in script tags
+- **FLAG ANYTHING SUSPICIOUS** - if you're not sure if something is sensitive, tell me
+
+---
+
+**When you're done, provide:**
+1. A detailed report of all changes made
+2. A list of environment variables I need to manually add to Replit Secrets (with their names only, not values)
+3. Confirmation that the project is ready for GitHub
