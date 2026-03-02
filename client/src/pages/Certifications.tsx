@@ -226,6 +226,33 @@ const SkillTag = styled.span`
   font-weight: 500;
 `;
 
+const CourseList = styled.ul`
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+`;
+
+const CourseItem = styled.li`
+  font-size: 0.85rem;
+  color: var(--color-text);
+  padding: 6px 12px;
+  background-color: var(--color-background);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::before {
+    content: '▸';
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+`;
+
 const certifications = [
   {
     title: 'Yoga Teacher Training',
@@ -238,12 +265,21 @@ const certifications = [
   },
   {
     title: 'Google: Deploy and Manage Generative AI Models',
-    issuer: 'Google Cloud',
+    issuer: 'Google Cloud Skills',
     date: 'January 2026 - Ongoing',
     status: 'ongoing' as const,
     icon: '🤖',
-    description: 'Training on deploying, managing, and scaling generative AI models on Google Cloud Platform, including best practices for production-ready AI systems.',
-    skills: ['Google Cloud', 'Generative AI', 'Model Deployment', 'MLOps', 'Cloud Infrastructure'],
+    description: 'Comprehensive learning path covering MLOps for generative AI, model evaluation with Vertex AI, responsible AI practices (fairness, bias, interpretability, transparency, privacy & safety), AI security, and Model Armor for securing AI deployments. 7 courses totaling 18+ hours of training.',
+    skills: ['MLOps', 'Vertex AI', 'Generative AI', 'Responsible AI', 'Model Evaluation', 'AI Security', 'Model Armor', 'Google Cloud'],
+    courses: [
+      'MLOps for Generative AI',
+      'MLOps with Vertex AI: Model Evaluation',
+      'Responsible AI: Fairness & Bias',
+      'Responsible AI: Interpretability & Transparency',
+      'Responsible AI: Privacy & Safety',
+      'Introduction to Security in the World of AI',
+      'Model Armor: Securing AI Deployments',
+    ],
   },
   {
     title: 'AWS Certification',
@@ -287,6 +323,13 @@ const Certifications = () => {
                   </StatusTag>
                 </div>
                 <CertDescription>{cert.description}</CertDescription>
+                {'courses' in cert && cert.courses && (
+                  <CourseList>
+                    {cert.courses.map((course, i) => (
+                      <CourseItem key={i}>{course}</CourseItem>
+                    ))}
+                  </CourseList>
+                )}
                 <SkillTags>
                   {cert.skills.map((skill, i) => (
                     <SkillTag key={i}>{skill}</SkillTag>
