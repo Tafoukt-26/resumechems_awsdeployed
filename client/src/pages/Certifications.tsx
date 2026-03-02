@@ -255,13 +255,19 @@ const CourseItem = styled.li`
 
 const certifications = [
   {
-    title: 'Yoga Teacher Training',
-    issuer: 'Certified Yoga School',
+    title: 'Yoga Teacher Training — 200hr Foundation',
+    issuer: 'Naada Yoga (Yoga Alliance Certified)',
     date: 'October 2025 - Ongoing',
     status: 'ongoing' as const,
     icon: '🧘',
-    description: 'Comprehensive yoga teacher training program covering anatomy, philosophy, teaching methodology, and hands-on practice to become a certified yoga instructor.',
-    skills: ['Teaching', 'Anatomy', 'Mindfulness', 'Wellness', 'Communication'],
+    description: 'In-studio 200-hour Foundation program at Naada Yoga, Montreal. A bilingual Yoga Alliance certified training designed to make the deeper aspects of yoga accessible to people of all ages and abilities. Curriculum covers 4 intensive modules with 80+ hours of lecture and practice.',
+    skills: ['Yoga Alliance RYT-200', 'Asana', 'Anatomy', 'Philosophy', 'Teaching Methodology', 'Accessibility', 'Mindfulness'],
+    courses: [
+      'NYTT 201 — Accessible Asana: Foundations, Methods, and Practice',
+      'NYTT 202 — Functional Anatomy: Biomechanics of Movement',
+      'NYTT 203 — Progressive Asana: Beyond the Basics',
+      'NYTT 204 — Yoga Philosophy: History and Culture',
+    ],
   },
   {
     title: 'Google: Deploy and Manage Generative AI Models',
