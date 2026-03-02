@@ -398,6 +398,7 @@ const Header = () => {
               </DropdownMenu>
             </DropdownContainer>
             
+            <NavLink to="/certifications" $active={location.pathname === '/certifications'}>Certifications</NavLink>
             <NavLink to="/about" $active={location.pathname === '/about'}>About Me</NavLink>
           </Nav>
           
@@ -489,6 +490,13 @@ const Header = () => {
               </MobileDropdownMenu>
             </MobileDropdownContainer>
             
+            <NavLink 
+              to="/certifications" 
+              $active={location.pathname === '/certifications'} 
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Certifications
+            </NavLink>
             <NavLink 
               to="/about" 
               $active={location.pathname === '/about'} 
