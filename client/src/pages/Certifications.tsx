@@ -44,15 +44,17 @@ const PageSubtitle = styled.p`
 
 const TimelineContainer = styled.div`
   position: relative;
-  max-width: 900px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 
   &::before {
     content: '';
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 24px;
     top: 0;
     bottom: 0;
     width: 3px;
@@ -62,28 +64,26 @@ const TimelineContainer = styled.div`
 
   @media (max-width: 768px) {
     &::before {
-      left: 20px;
+      left: 16px;
     }
   }
 `;
 
-const TimelineItem = styled.div<{ $side: 'left' | 'right' }>`
+const TimelineItem = styled.div`
   display: flex;
-  justify-content: ${props => props.$side === 'left' ? 'flex-start' : 'flex-end'};
-  padding: 20px 0;
+  align-items: flex-start;
   position: relative;
   width: 100%;
+  padding-left: 56px;
 
   @media (max-width: 768px) {
-    justify-content: flex-start;
-    padding-left: 50px;
+    padding-left: 44px;
   }
 `;
 
 const TimelineDot = styled.div<{ $status: 'completed' | 'ongoing' }>`
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 16px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -92,7 +92,7 @@ const TimelineDot = styled.div<{ $status: 'completed' | 'ongoing' }>`
     : 'transparent'};
   border: 3px solid var(--color-primary);
   z-index: 2;
-  top: 32px;
+  top: 24px;
 
   ${props => props.$status === 'ongoing' && `
     animation: pulse 2s ease-in-out infinite;
@@ -104,96 +104,70 @@ const TimelineDot = styled.div<{ $status: 'completed' | 'ongoing' }>`
   }
 
   @media (max-width: 768px) {
-    left: 20px;
+    left: 8px;
   }
 `;
 
-const CertCard = styled.div<{ $side: 'left' | 'right' }>`
-  width: 42%;
+const CertCard = styled.div`
+  width: 100%;
   background-color: var(--color-accent);
   border-radius: 12px;
-  padding: 28px;
+  padding: 24px;
   box-shadow: var(--shadow-soft);
   border: 1px solid var(--color-border);
   transition: all 0.3s ease;
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 30px;
-    ${props => props.$side === 'left' ? 'right: -10px;' : 'left: -10px;'}
-    width: 0;
-    height: 0;
-    border-top: 10px solid transparent;
-    border-bottom: 10px solid transparent;
-    ${props => props.$side === 'left'
-      ? 'border-left: 10px solid var(--color-accent);'
-      : 'border-right: 10px solid var(--color-accent);'}
-  }
 
   &:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-medium);
     border-color: var(--color-primary);
   }
-
-  @media (max-width: 768px) {
-    width: 100%;
-
-    &::after {
-      left: -10px;
-      right: auto;
-      border-left: none;
-      border-right: 10px solid var(--color-accent);
-    }
-  }
 `;
 
 const CertIcon = styled.div`
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
-  margin-bottom: 16px;
+  font-size: 20px;
+  margin-bottom: 12px;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   color: white;
 `;
 
 const CertTitle = styled.h3`
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   color: var(--color-heading);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-family: 'Playfair Display', serif;
   font-weight: 600;
 `;
 
 const CertIssuer = styled.p`
-  font-size: 1rem;
+  font-size: 0.88rem;
   color: var(--color-primary);
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 `;
 
 const CertDate = styled.span`
   display: inline-block;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   color: var(--color-text-light);
   background-color: var(--color-background);
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 20px;
   border: 1px solid var(--color-border);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 `;
 
 const StatusTag = styled.span<{ $status: 'completed' | 'ongoing' }>`
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 20px;
   margin-left: 8px;
   background: ${props => props.$status === 'completed'
@@ -203,10 +177,10 @@ const StatusTag = styled.span<{ $status: 'completed' | 'ongoing' }>`
 `;
 
 const CertDescription = styled.p`
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--color-text);
-  line-height: 1.7;
-  margin-top: 12px;
+  line-height: 1.6;
+  margin-top: 10px;
 `;
 
 const SkillTags = styled.div`
@@ -217,8 +191,8 @@ const SkillTags = styled.div`
 `;
 
 const SkillTag = styled.span`
-  font-size: 0.8rem;
-  padding: 4px 10px;
+  font-size: 0.72rem;
+  padding: 3px 8px;
   border-radius: 15px;
   background-color: var(--color-background);
   color: var(--color-text);
@@ -227,18 +201,18 @@ const SkillTag = styled.span`
 `;
 
 const CourseList = styled.ul`
-  margin-top: 14px;
+  margin-top: 12px;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 `;
 
 const CourseItem = styled.li`
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   color: var(--color-text);
-  padding: 6px 12px;
+  padding: 5px 10px;
   background-color: var(--color-background);
   border-radius: 8px;
   border: 1px solid var(--color-border);
@@ -314,11 +288,10 @@ const Certifications = () => {
 
       <TimelineContainer>
         {certifications.map((cert, index) => {
-          const side = index % 2 === 0 ? 'left' : 'right';
           return (
-            <TimelineItem key={index} $side={side}>
+            <TimelineItem key={index}>
               <TimelineDot $status={cert.status} />
-              <CertCard $side={side}>
+              <CertCard>
                 <CertIcon>{cert.icon}</CertIcon>
                 <CertTitle>{cert.title}</CertTitle>
                 <CertIssuer>{cert.issuer}</CertIssuer>
