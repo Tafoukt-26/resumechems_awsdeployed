@@ -74,3 +74,9 @@ media/
 # Misc
 .history/
 *.tar.gz
+
+# Local Cursor/skills cache (do not publish)
+.local/
+
+# AWS static deploy (local infra IDs — do not commit)
+.aws-deploy-state.json

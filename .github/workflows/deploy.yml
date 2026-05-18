@@ -1,0 +1,73 @@
+# Deploy static site (Vite client → dist/public) to private S3 + CloudFront.
+#
+# Prerequisites (one-time, run locally):
+#   python3 scripts/aws_static_deploy.py bootstrap
+# Copy bucket name + distribution id into repo Secrets (see below).
+#
+# Required GitHub Secrets:
+#   AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY — IAM user with s3:PutObject on the bucket
+#     and cloudfront:CreateInvalidation (scoped policies recommended).
+#   AWS_STATIC_SITE_BUCKET — S3 bucket name from .aws-deploy-state.json
+#   CLOUDFRONT_DISTRIBUTION_ID — Distribution Id (e.g. E123...)
+#   AWS_STATIC_SITE_REGION — Region where the bucket lives (e.g. us-east-1). Optional if same as AWS_REGION.
+#
+# Optional: AWS_REGION — defaults to us-east-1 in the deploy script if unset (prefer setting explicitly).
+
+name: Deploy static site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-static-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build client (static assets)
+        run: npm run build:client
+
+      - name: Install boto3
+        run: pip install -r scripts/requirements-aws-deploy.txt
+
+      - name: Sync to S3 and invalidate CloudFront
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          AWS_STATIC_SITE_BUCKET: ${{ secrets.AWS_STATIC_SITE_BUCKET }}
+          AWS_STATIC_SITE_REGION: ${{ secrets.AWS_STATIC_SITE_REGION }}
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: python3 scripts/deploy.py
+
+      - name: Print CloudFront URL
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: python3 scripts/aws_static_deploy.py print-url
